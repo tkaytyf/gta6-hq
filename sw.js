@@ -1,7 +1,15 @@
-// Gatorline service worker: network-first for pages, cache-first for assets. Offline: checklist, map, guides.
-const V='gl-c4a7e2b1',PRE=["./", "index.html", "checklist.html", "map.html", "collectibles.html", "dashboard.html", "answers.html", "offline.html", "first-10-hours.html", "money.html", "missions.html", "heists.html", "secrets.html", "activities.html", "wanted.html", "shops.html", "properties.html", "characters.html", "radio.html", "trophies.html", "compare.html", "walkthroughs.html", "guides.html", "styles.css", "app.js", "data.js", "js/hq-data.js", "assets/vendor/leaflet/leaflet.css", "assets/vendor/leaflet/leaflet.js", "assets/favicon.svg", "manifest.webmanifest", "assets/fonts/BigShouldersDisplay.woff2", "assets/fonts/Manrope.woff2", "assets/fonts/IBMPlexMono-500.woff2", "assets/img/hero-800.webp", "assets/img/activities-800.webp", "assets/img/cars-800.webp", "assets/img/characters-800.webp", "assets/characters/jason.webp", "assets/characters/lucia.webp", "assets/img/community-800.webp", "assets/img/database-800.webp", "assets/img/guides-800.webp", "assets/img/map-800.webp", "assets/img/missions-800.webp", "assets/img/money-800.webp", "assets/img/properties-800.webp", "assets/img/radio-800.webp", "assets/img/secrets-800.webp", "assets/img/tools-800.webp", "assets/img/wanted-800.webp", "assets/img/weapons-800.webp"];
+// Gatorline service worker. Precache the app shell only; pages are network-first and
+// everything else (images, page scripts, vendor files) is cached the first time it loads.
+const V='gl-v13-cine-1',RT=V+'-rt',RT_MAX=80,
+PRE=["./","index.html","offline.html","styles.css","app.js","data.js","js/hq-data.js","manifest.webmanifest","assets/favicon.svg","assets/fonts/BigShouldersDisplay.woff2","assets/fonts/Manrope.woff2","tracker.html","tracker.css","tracker.js","js/tracker-data.js"];
+const trim=(name,max)=>caches.open(name).then(c=>c.keys().then(ks=>ks.length>max?Promise.all(ks.slice(0,ks.length-max).map(k=>c.delete(k))):0));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- if(r.mode==='navigate'||r.destination==='document'||r.url.endsWith('.json')){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||(r.mode==='navigate'?caches.match('offline.html'):undefined))));return}
- e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&/\.(css|js|woff2|webp|jpg|svg|png)$/.test(new URL(r.url).pathname)){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==RT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
+ if(r.mode==='navigate'||r.destination==='document'||u.pathname.endsWith('.json')){
+  e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(RT).then(c=>c.put(r,cp)).then(()=>trim(RT,RT_MAX))}return res})
+   .catch(()=>caches.match(r).then(m=>m||(r.mode==='navigate'?caches.match('offline.html'):undefined))));return}
+ if(/\.(css|js)$/.test(u.pathname)&&PRE.some(p=>u.pathname.endsWith('/'+p))){
+  // shell CSS/JS: serve cached copy fast, refresh it in the background
+  e.respondWith(caches.match(r).then(m=>{const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>m);return m||net}));return}
+ e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&/\.(css|js|woff2|webp|avif|jpg|jpeg|svg|png|ogg|m4a)$/.test(u.pathname)){const cp=res.clone();caches.open(RT).then(c=>c.put(r,cp)).then(()=>trim(RT,RT_MAX))}return res})))});

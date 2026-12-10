@@ -3,8 +3,8 @@
  "short_name": "Gatorline",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#09100e",
- "theme_color": "#09100e",
+ "background_color": "#0a0a0b",
+ "theme_color": "#0a0a0b",
  "icons": [
   {
    "src": "assets/favicon.svg",

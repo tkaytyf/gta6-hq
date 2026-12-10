@@ -1,0 +1,17 @@
+/*! ==== GATORLINE DESIGN TOKENS: v2 "cinematic minimal" ====
+   Near-black base, one warm sunset accent, photos do the talking.
+   Tracker and every page read these. */
+:root{
+  --c-bg:#0a0a0b;--c-bg-2:#111113;--c-surface:#151517;--c-surface-2:#1c1c1f;
+  --c-line:rgba(255,255,255,.09);--c-line-2:rgba(255,255,255,.16);
+  --c-text:#f1ede6;--c-text-2:#b9b5ae;--c-text-3:#9a968f;
+  --c-acc:#ff9a4a;--c-acc-ink:#140b04;
+  --c-ok:#7fd1a0;--c-warn:#f2c46b;--c-bad:#ff7a6b;
+  --f-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --f-sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:112px;
+  --r:12px;--r-lg:18px;--tap:44px;--maxw:1200px;--hdr:64px;--side:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --bg:var(--c-bg);--ink:var(--c-text);--ink2:var(--c-text-2);--mut:var(--c-text-2);--line:var(--c-line);--line2:var(--c-line-2);--acc:var(--c-acc);--acc-ink:var(--c-acc-ink);--cond:var(--f-display);--body:var(--f-sans);--surface:var(--c-surface);--surface2:var(--c-surface-2);--paper:var(--c-surface)
+}

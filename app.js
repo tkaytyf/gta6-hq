@@ -114,8 +114,8 @@ if($('#roll')&&H.challenge){const C=H.challenge,pick=a=>a[Math.floor(Math.random
  $('#roll').onclick=roll;$('#roll-copy').onclick=()=>copy(`Gatorline challenge: ${cur.who}. ${cur.rule}. Goal: ${cur.goal}. Twist: ${cur.twist}.`);roll()}
 // ---- rank card (canvas)
 if($('#rk-canvas')){const cv=$('#rk-canvas'),x=cv.getContext('2d');const img=new Image();img.src='assets/hero-lucia-jason.jpg';
- const draw=()=>{const g=id=>$('#rk-'+id).value,F='"Barlow Condensed", "Arial Narrow", sans-serif';x.fillStyle='#0f1713';x.fillRect(0,0,1200,630);
-  const pg=x.createLinearGradient(560,0,1200,630);pg.addColorStop(0,'#22302a');pg.addColorStop(1,'#1d1229');x.fillStyle=pg;x.fillRect(560,0,640,630);
+ const draw=()=>{const g=id=>$('#rk-'+id).value,F='"Barlow Condensed", "Arial Narrow", sans-serif';x.fillStyle='#0b0b0c';x.fillRect(0,0,1200,630);
+  const pg=x.createLinearGradient(560,0,1200,630);pg.addColorStop(0,'#2a2522');pg.addColorStop(1,'#141414');x.fillStyle=pg;x.fillRect(560,0,640,630);
   if(img.complete&&img.naturalWidth)x.drawImage(img,560,630-358,640,358);
   x.fillStyle='#ffc5b8';x.font='700 30px '+F;x.fillText('Gatorline · RANK CARD',64,90,470);
   x.fillStyle='#fff9cb';x.font='700 88px '+F;x.fillText(String(g('name')||'Player').toUpperCase().slice(0,20),64,186,470);
@@ -141,15 +141,15 @@ const bd=$('#cboard');if(bd){const links=JSON.parse(bd.dataset.links),svg=bd.que
 if($('#leomap')&&window.L&&H.pins){const W=800,Hh=1200,cx=c=>(c-.5)/8*W,cy=r=>(r-.5)/12*Hh;
  const map=L.map('leomap',{crs:L.CRS.Simple,minZoom:-1,maxZoom:2,zoomSnap:.25,attributionControl:true});map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
  const toLL=(x,y)=>L.latLng(Hh-y,x);const bounds=L.latLngBounds(toLL(0,Hh),toLL(W,0));
- const cols='12345678',rows='ABCDEFGHIJKL';let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}"><rect width="${W}" height="${Hh}" fill="#0c1411"/>`;
- for(let i=0;i<=8;i++)svg+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="${Hh}" stroke="#1a2620" stroke-width="1"/>`;for(let j=0;j<=12;j++)svg+=`<line x1="0" y1="${j*100}" x2="${W}" y2="${j*100}" stroke="#1a2620" stroke-width="1"/>`;
- for(let i=0;i<8;i++)svg+=`<text x="${i*100+50}" y="22" fill="#5f7363" font-size="16" text-anchor="middle" font-family="Arial">${cols[i]}</text>`;for(let j=0;j<12;j++)svg+=`<text x="14" y="${j*100+56}" fill="#5f7363" font-size="16" font-family="Arial">${rows[j]}</text>`;
- const RC={'Mount Kalaga':'#3f6b4f','Port Gellhorn':'#7a5a3a','Ambrosia':'#6b5a2f','Vice City':'#6b4a2a','Grassrivers':'#2f6a5a','Leonida Keys':'#2f5f7a'};
- H.regions.forEach(([n,c,r,sq])=>{const rx=n==='Leonida Keys'?170:(n==='Port Gellhorn'||n==='Ambrosia'?95:120),ry=n==='Leonida Keys'?62:80;svg+=`<ellipse cx="${cx(c)}" cy="${cy(r)}" rx="${rx}" ry="${ry}" fill="${RC[n]}" fill-opacity=".55" stroke="#fff9cb" stroke-opacity=".35"/><text x="${cx(c)}" y="${cy(r)-ry-26}" fill="#fff9cb" font-size="24" font-weight="700" text-anchor="middle" font-family="Arial Narrow,Arial">${n.toUpperCase()}</text><text x="${cx(c)}" y="${cy(r)-ry-8}" fill="#efe2c8" font-size="14" text-anchor="middle" font-family="Arial">Grid ${sq}</text>`});
+ const cols='12345678',rows='ABCDEFGHIJKL';let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}"><rect width="${W}" height="${Hh}" fill="#0e0e0f"/>`;
+ for(let i=0;i<=8;i++)svg+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="${Hh}" stroke="#232325" stroke-width="1"/>`;for(let j=0;j<=12;j++)svg+=`<line x1="0" y1="${j*100}" x2="${W}" y2="${j*100}" stroke="#232325" stroke-width="1"/>`;
+ for(let i=0;i<8;i++)svg+=`<text x="${i*100+50}" y="22" fill="#8a8a8f" font-size="16" text-anchor="middle" font-family="Arial">${cols[i]}</text>`;for(let j=0;j<12;j++)svg+=`<text x="14" y="${j*100+56}" fill="#8a8a8f" font-size="16" font-family="Arial">${rows[j]}</text>`;
+ const RC={'Mount Kalaga':'#3f6b4f','Port Gellhorn':'#7a5a3a','Ambrosia':'#6b5a2f','Vice City':'#8a4a2a','Grassrivers':'#2f6a5a','Leonida Keys':'#2f5f7a'};
+ H.regions.forEach(([n,c,r,sq])=>{const rx=n==='Leonida Keys'?170:(n==='Port Gellhorn'||n==='Ambrosia'?95:120),ry=n==='Leonida Keys'?62:80;svg+=`<ellipse cx="${cx(c)}" cy="${cy(r)}" rx="${rx}" ry="${ry}" fill="${RC[n]}" fill-opacity=".55" stroke="#f4efe6" stroke-opacity=".45"/><text x="${cx(c)}" y="${cy(r)-ry-26}" fill="#fff9cb" font-size="24" font-weight="700" text-anchor="middle" font-family="Arial Narrow,Arial">${n.toUpperCase()}</text><text x="${cx(c)}" y="${cy(r)-ry-8}" fill="#efe2c8" font-size="14" text-anchor="middle" font-family="Arial">Grid ${sq}</text>`});
  svg+='</svg>';L.imageOverlay('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),bounds,{alt:'Schematic grid map of Leonida regions'}).addTo(map);map.fitBounds(bounds);map.setMaxBounds(bounds.pad(.2));
- const CAT={weapon:['#ffb2c6','Weapons'],car:['#ffdf9e','Cars'],secret:['#f0a24b','Secrets'],store:['#9be3c3','Stores'],money:['#ffd4a8','Money'],wildlife:['#8fd3ff','Wildlife'],collectible:['#ffffff','Collectibles']};
+ const CAT={weapon:['#ffb2c6','Weapons'],car:['#ffdf9e','Cars'],secret:['#ff8a3d','Secrets'],store:['#9be3c3','Stores'],money:['#ffd4a8','Money'],wildlife:['#8fd3ff','Wildlife'],collectible:['#ffffff','Collectibles']};
  const reg=Object.fromEntries(H.regions.map(r=>[r[0],r]));const per={};const on=Object.fromEntries(Object.keys(CAT).map(k=>[k,true]));
- const mk=H.pins.map((p,i)=>{const r=reg[p.r],n=per[p.r]=(per[p.r]||0)+1,ang=n*2.399,rad=Math.min(1,Math.sqrt(n)/3.4);const sx=r[0]==='Leonida Keys'?150:(r[0]==='Port Gellhorn'||r[0]==='Ambrosia'?78:100),sy=r[0]==='Leonida Keys'?48:64;const m=L.circleMarker(toLL(cx(r[1])+Math.cos(ang)*rad*sx,cy(r[2])+Math.sin(ang)*rad*sy),{radius:7,color:'#0f1713',weight:2,fillColor:CAT[p.c][0],fillOpacity:1});
+ const mk=H.pins.map((p,i)=>{const r=reg[p.r],n=per[p.r]=(per[p.r]||0)+1,ang=n*2.399,rad=Math.min(1,Math.sqrt(n)/3.4);const sx=r[0]==='Leonida Keys'?150:(r[0]==='Port Gellhorn'||r[0]==='Ambrosia'?78:100),sy=r[0]==='Leonida Keys'?48:64;const m=L.circleMarker(toLL(cx(r[1])+Math.cos(ang)*rad*sx,cy(r[2])+Math.sin(ang)*rad*sy),{radius:7,color:'#12041f',weight:2,fillColor:CAT[p.c][0],fillOpacity:1});
   m.bindPopup(`<b>${esc(p.n)}</b><br><small>${esc(CAT[p.c][1])} · ${esc(p.r)} · ${esc(p.st)}</small><p>${esc(p.d)}</p><small>Source: ${srcLink(p.src)}</small>`);m.addTo(map);return{m,p,i}});
  $('#pin-filters').innerHTML=Object.entries(CAT).map(([k,[c,l]])=>`<button type="button" class="on" data-c="${k}" aria-pressed="true"><i style="background:${c}"></i>${l} <small>${H.pins.filter(p=>p.c===k).length}</small></button>`).join('');
  const draw=()=>{const q=$('#pin-q').value.trim().toLowerCase();const vis=mk.filter(({p})=>on[p.c]&&(!q||(p.n+' '+p.d+' '+p.r).toLowerCase().includes(q)));mk.forEach(o=>{const v=vis.includes(o);if(v&&!map.hasLayer(o.m))o.m.addTo(map);if(!v&&map.hasLayer(o.m))map.removeLayer(o.m)});
@@ -234,11 +234,11 @@ if($('#ask')){const QA=JSON.parse(($('#ask-qa')||{}).textContent||'[]');let IDX=
 // ---- shareable tip cards (canvas, downloaded or shared; nothing uploaded)
 $$('.feat[id^="tip-"] .feat-text').forEach(ft=>{const b=document.createElement('button');b.type='button';b.className='bp bp-ghost sm share-card';b.innerHTML='Share card';ft.appendChild(b);
  b.onclick=async()=>{const cv=document.createElement('canvas');cv.width=1200;cv.height=630;const x=cv.getContext('2d');await document.fonts.ready;
-  x.fillStyle='#09100e';x.fillRect(0,0,1200,630);const g=x.createRadialGradient(1100,0,0,1100,0,700);g.addColorStop(0,'rgba(240,162,75,.22)');g.addColorStop(1,'rgba(240,162,75,0)');x.fillStyle=g;x.fillRect(0,0,1200,630);
-  x.fillStyle='#f0a24b';x.fillRect(72,72,96,4);const lab=(ft.querySelector('.case span')||{}).textContent||'Tip line';x.font='500 22px "IBM Plex Mono", monospace';x.fillStyle='#8fa886';x.fillText(lab.toUpperCase(),72,128);
-  const title=(ft.querySelector('h2')||{}).innerText||'';x.fillStyle='#f2eee4';x.font='800 84px "Big Shoulders Display", sans-serif';title.toUpperCase().split('\n').slice(0,2).forEach((l,i)=>x.fillText(l,72,230+i*86,1056));
-  const body=((ft.querySelector('.body')||{}).innerText||'').split('\n')[0];x.font='400 28px Manrope, sans-serif';x.fillStyle='#b4bdae';const words=body.split(' ');let line='',y=420,n=0;for(const w of words){if(x.measureText(line+w).width>1000){x.fillText(line,72,y);y+=40;line='';if(++n>=3)break}line+=w+' '}if(n<3)x.fillText(line,72,y);
-  x.font='800 34px "Big Shoulders Display", sans-serif';x.fillStyle='#f2eee4';x.fillText('GATOR',72,572);const gw=x.measureText('GATOR').width;x.fillStyle='#f0a24b';x.fillText('LINE',72+gw,572);const lw=x.measureText('LINE').width;x.font='500 16px "IBM Plex Mono", monospace';x.fillStyle='#b4bdae';x.fillText('gatorlinehq.com',72+gw+lw+20,568);x.font='500 16px "IBM Plex Mono", monospace';x.fillStyle='#8fa886';x.textAlign='right';x.fillText('Unofficial fan site · not affiliated with Rockstar',1128,572);x.textAlign='left';const so=((ft.querySelector('.srcs')||{}).innerText||'').slice(0,90);if(so){x.fillStyle='#b4bdae';x.fillText(so,72,y+56)}
+  x.fillStyle='#0b0b0c';x.fillRect(0,0,1200,630);const g=x.createRadialGradient(1100,0,0,1100,0,700);g.addColorStop(0,'rgba(255,138,61,.18)');g.addColorStop(1,'rgba(255,138,61,0)');x.fillStyle=g;x.fillRect(0,0,1200,630);
+  x.fillStyle='#ff8a3d';x.fillRect(72,72,96,4);const lab=(ft.querySelector('.case span')||{}).textContent||'Tip line';x.font='500 22px "IBM Plex Mono", monospace';x.fillStyle='#a3a3a8';x.fillText(lab.toUpperCase(),72,128);
+  const title=(ft.querySelector('h2')||{}).innerText||'';x.fillStyle='#f4efe6';x.font='800 84px "Big Shoulders Display", sans-serif';title.toUpperCase().split('\n').slice(0,2).forEach((l,i)=>x.fillText(l,72,230+i*86,1056));
+  const body=((ft.querySelector('.body')||{}).innerText||'').split('\n')[0];x.font='400 28px Manrope, sans-serif';x.fillStyle='#b9b9be';const words=body.split(' ');let line='',y=420,n=0;for(const w of words){if(x.measureText(line+w).width>1000){x.fillText(line,72,y);y+=40;line='';if(++n>=3)break}line+=w+' '}if(n<3)x.fillText(line,72,y);
+  x.font='800 34px "Big Shoulders Display", sans-serif';x.fillStyle='#f4efe6';x.fillText('GATOR',72,572);const gw=x.measureText('GATOR').width;x.fillStyle='#ff8a3d';x.fillText('LINE',72+gw,572);const lw=x.measureText('LINE').width;x.font='500 16px "IBM Plex Mono", monospace';x.fillStyle='#b9b9be';x.fillText('gatorlinehq.com',72+gw+lw+20,568);x.font='500 16px "IBM Plex Mono", monospace';x.fillStyle='#a3a3a8';x.textAlign='right';x.fillText('Unofficial fan site · not affiliated with Rockstar',1128,572);x.textAlign='left';const so=((ft.querySelector('.srcs')||{}).innerText||'').slice(0,90);if(so){x.fillStyle='#b9b9be';x.fillText(so,72,y+56)}
   cv.toBlob(async bl=>{const file=new File([bl],'gatorline-tip.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Gatorline tip'});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='gatorline-tip.png';a.click()},'image/png')}});
 rank();
 
@@ -310,7 +310,7 @@ if(sov){
 }
 // --- reading progress (guides)
 const rb=$('.readbar i');
-if(rb&&document.body.classList.contains('guide')){document.documentElement.classList.add('has-readbar');const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;rb.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener('scroll',up,{passive:true});up()}
+if(rb&&document.body.classList.contains('guide')&&window.CSS&&CSS.supports('animation-timeline: scroll()'))document.documentElement.classList.add('has-readbar');
 // --- table of contents: scrollspy + mobile collapse
 const toc=$('.toc');
 if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
@@ -333,28 +333,24 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
     fig.setAttribute('data-tod',t);
     if(map[t]){
       var img=fig.querySelector('.tod-img'),v=fig.querySelector('.hero-vid');
-      if(img){
+      if(img&&img.hidden){
         img.srcset='assets/img/'+map[t]+'-800.webp 800w, assets/img/'+map[t]+'.webp 1600w';
         img.sizes='100vw';img.src='assets/img/'+map[t]+'.jpg';img.hidden=false;
         fig.classList.add('tod-still');
+      }
+      if(img&&!img.hidden){
         if(v){try{v.pause();}catch(e){}v.removeAttribute('autoplay');v.preload='none';}
       }
     }
   }
   var tr=document.getElementById('trace'),svg=tr&&tr.querySelector('.trace-map');
   if(!svg)return;
+  // Draw the route once when the section scrolls into view (no scroll listeners).
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
-  if(rm.matches){svg.style.setProperty('--p','1');return;}
-  var tick=false;
-  function upd(){
-    tick=false;
-    var r=tr.getBoundingClientRect(),span=tr.offsetHeight-window.innerHeight;
-    var p=span>0?Math.min(1,Math.max(0,-r.top/span)):1;
-    svg.style.setProperty('--p',p.toFixed(3));
-  }
-  svg.style.setProperty('--p','0');
-  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
-  window.addEventListener('resize',upd);upd();
+  if(rm.matches||!('IntersectionObserver' in window))return;
+  svg.classList.add('armed');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){svg.classList.add('in');io.disconnect();}});},{threshold:.35});
+  io.observe(svg);
 })();
 
 /* ===== v10b: sounds, breaking banner, lightbox, count-up, PWA ===== */
@@ -403,3 +399,6 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
   // PWA: offline for checklist, map and guides
   if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
+
+/* v2: reveal once */
+(function(){var els=document.querySelectorAll('.rv');if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('rvon');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})})();
