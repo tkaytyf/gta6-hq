@@ -225,3 +225,23 @@ html:has(.breaking) .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 44px + 3
 /* Photo upgrade: keep Jason and Cal inside the 100% Tracker (fishing) tile crop */
 .tile[href="tracker.html"] img{object-position:50% 12%}
 @media (max-width:760px){.tile[href="tracker.html"] img{object-position:19% 20%}}
+
+/* ---------- HQ dashboard title (Dec 11 mockup): smaller, tighter title + 1-line subtitle; replaces the 84px THE LEONIDA FIELD GUIDE ---------- */
+.homev2 .hv-dash .hv-h1,.homev2 .hv-dash .home-head-row .hv-h1{margin:0;font-size:clamp(40px,3.45vw,50px);line-height:.95;letter-spacing:.005em;white-space:nowrap}
+.homev2 .hv-dash .hv-h1 span{display:inline}
+.homev2 .hv-dash .hv-h1 span+span{margin-left:0}
+.hv-dash .hv-kick{margin-bottom:9px}
+.hv-dash .home-sub{margin:9px 0 0;font:500 15px/1.45 var(--f-sans,Manrope,sans-serif);letter-spacing:.005em;color:var(--hv-ink2)}
+@media (min-width:960px){
+ .hv-dash .home-head-row{align-items:center;margin-bottom:20px}
+ .hv-dash .hv-kick{margin-bottom:8px}
+}
+/* tablets (no Quick Jump row margin below 960px): keep a gap between the subtitle and the search bar */
+@media (max-width:959px){
+ .hv-dash .home-sub{margin-bottom:16px}
+}
+@media (max-width:640px){
+ .homev2 .hv-dash .hv-h1,.homev2 .hv-dash .home-head-row .hv-h1{font-size:38px;line-height:1;margin:0}
+ .hv-dash .hv-kick{margin-bottom:7px}
+ .hv-dash .home-sub{margin:7px 0 14px;font-size:13px;line-height:1.45}
+}
