@@ -1,5 +1,6 @@
 // Property & Business Payback Calculator (property-roi.html).
 // Runs in your browser. Cash, weekly hours, playstyle and owned garages are saved on this device only under localStorage key gl-property-roi-v1.
+// The page is a dashboard: a KPI/command bar, a ranked list and an inspector for whichever row you pick (S.sel; null follows the best next buy).
 // Every price comes from Gatorline's Properties & garages and Mansion locations pages. Earn rates reuse the Profit/Hour Calculator's
 // payout ranges (named outlets) with Gatorline's run-time and crew estimates, so payback times are planning estimates, not Rockstar numbers.
 // GTA 6 has no buyable houses or businesses and no property pays income (VGC, LootMapped), so garages show $0/hr and "payback" means play time to earn the price.
@@ -58,7 +59,7 @@
   var STYLES = { solo: 'Solo', crew: 'Co-op / Crew', passive: 'Passive Only' };
   var TOTAL = GARAGES.reduce(function (a, g) { return a + g.cost; }, 0);
 
-  var DEF = { cash: 10000, hrs: 8, style: 'solo', cat: 'all', ch: 4, eff: 100, gold: false, owned: {} };
+  var DEF = { cash: 10000, hrs: 8, style: 'solo', cat: 'all', ch: 4, eff: 100, gold: false, owned: {}, sel: null };
   var S = JSON.parse(JSON.stringify(DEF));
   try {
     var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -72,6 +73,7 @@
   S.eff = [100, 85, 70].indexOf(+S.eff) < 0 ? 100 : +S.eff;
   S.gold = !!S.gold;
   if (!S.owned || typeof S.owned !== 'object') S.owned = {};
+  if (typeof S.sel !== 'string') S.sel = null;
 
   var saveEl = $('pr-save');
   function save() {
@@ -118,7 +120,12 @@
   }
   function price(g) { return S.gold ? Math.round(g.cost * 0.8) : g.cost; }
 
-  var CARD = null;
+  var CARD = null, SUMMARY = '';
+  var mqDesk = window.matchMedia ? window.matchMedia('(min-width:960px)') : { matches: true };
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function cashShort(n) { return n >= 1e6 ? money(n) : full(n); }
+  function row(l, v, cls) { return '<div><dt>' + l + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</dd></div>'; }
+
   function render() {
     var ms = methods();
     var best = ms[0];
@@ -129,45 +136,37 @@
     var todo = gs.filter(function (x) { return !x.own; });
     var left = todo.reduce(function (a, x) { return a + x.cost; }, 0);
     var next = todo[0];
+    var ownN = gs.length - todo.length;
 
     function hoursFor(c) { var need = Math.max(0, c - cash); return need === 0 ? 0 : (rate > 0 ? need / rate : Infinity); }
+    function pbText(c) { var h = hoursFor(c); return cash >= c ? 'Affordable' : (h === Infinity ? 'No payback' : dur(h)); }
+    function pbSub(c) { var h = hoursFor(c); return cash >= c ? 'Your cash covers it now' : (h === Infinity ? 'No passive income exists' : days(h) + ' at ' + S.hrs + ' h/week'); }
 
-    // ---- best next buy
-    var b = $('pr-best');
-    if (!next) {
-      b.innerHTML = '<p class="pr-kick">Best next buy</p><h2 class="pr-bn">All 8 garages owned</h2><p class="pr-bs">That is every garage for sale, so the Little Boxes trophy should unlock. Nothing else in GTA 6 is for sale.</p>';
-    } else {
-      var h = hoursFor(next.cost), aff = cash >= next.cost;
-      var ptxt = aff ? 'Affordable' : (h === Infinity ? 'No payback' : dur(h));
-      var psub = aff ? 'Your cash covers it now' : (h === Infinity ? 'No passive income exists' : days(h) + ' at ' + S.hrs + ' h/week');
-      var after = todo[1];
-      b.innerHTML =
-        '<div class="pr-b1"><p class="pr-kick">Best next buy</p><span class="pr-ord">Buy order #' + next.order + ' of 8</span></div>' +
-        '<h2 class="pr-bn">' + esc(next.g.name) + '</h2>' +
-        '<p class="pr-bs">' + esc(next.g.area) + ' \u00b7 ' + esc(next.g.note) + '</p>' +
-        '<dl class="pr-bt">' +
-        '<div><dt>Payback</dt><dd class="' + (aff ? 'is-ok' : '') + '">' + esc(ptxt) + '</dd><small>' + esc(psub) + '</small></div>' +
-        '<div><dt>Est. $/hr</dt><dd>' + (rate > 0 ? money(rate) : '$0') + '</dd><small>' + (rate > 0 ? 'your earn rate' : 'passive only') + '</small></div>' +
-        '<div><dt>Cost</dt><dd>' + full(next.cost) + '</dd><small>' + (next.g.alt ? 'outlets differ: ' + esc(next.g.alt) : (S.gold ? '20% off applied' : 'garage pays $0/hr')) + '</small></div>' +
-        '</dl>' +
-        '<div class="pr-bf"><p class="pr-bm">' + (rate > 0 && best ? 'Earning with <b>' + esc(best.m.name) + '</b> (planning estimate)' : (S.style === 'passive' ? 'No GTA 6 property pays income, so Passive Only earns $0/hr.' : 'No method unlocked yet.')) + '</p>' +
-        '<button type="button" class="pr-own pr-own-b" data-own="' + next.g.id + '" aria-pressed="false">Mark owned</button></div>' +
-        (after ? '<p class="pr-then">Then: ' + esc(after.g.name) + ' \u00b7 ' + full(after.cost) + '</p>' : '');
-    }
-    // ---- little boxes meter
-    var ownN = gs.length - todo.length;
-    var lh = hoursFor(left);
-    $('pr-set').innerHTML = '<div class="pr-set1"><b>Little Boxes trophy</b><span>' + ownN + ' / 8 garages \u00b7 ' + (left === 0 ? 'done' : full(left) + ' to go') + '</span></div>' +
-      '<div class="pr-bar" role="img" aria-label="' + ownN + ' of 8 garages owned"><i style="width:' + (ownN / 8 * 100) + '%"></i></div>' +
-      (left > 0 ? '<p class="pr-set2">' + (cash >= left ? 'Your cash covers every garage left.' : (lh === Infinity ? 'No income in Passive Only, so no timeline.' : 'Earn the rest in ' + dur(lh) + ' of play (' + days(lh) + ')')) + '</p>' : '');
+    // ---- command bar (KPIs)
+    var nextPay = next ? pbText(next.cost) : 'Done';
+    setText('pr-k-name', next ? next.g.name : 'All 8 garages owned');
+    setText('pr-k-area', next ? next.g.area + ' \u00b7 Buy order #' + next.order + ' of 8' : 'Little Boxes trophy should unlock');
+    setText('pr-k-pay', nextPay);
+    setText('pr-k-pays', next ? pbSub(next.cost) : 'Nothing else is for sale');
+    $('pr-k-pay').className = next && cash >= next.cost ? 'is-ok' : '';
+    setText('pr-k-rate', (rate > 0 ? money(rate) : '$0') + '/hr');
+    setText('pr-k-rates', rate > 0 && best ? best.m.name : (S.style === 'passive' ? 'Passive only: no property pays income' : 'No method unlocked yet'));
+    setText('pr-k-cash', cashShort(cash));
+    setText('pr-k-cashs', S.hrs + ' h/week \u00b7 ' + STYLES[S.style] + (S.gold ? ' \u00b7 Gold' : ''));
+    $('pr-k-name').title = $('pr-k-name').textContent;
+    $('pr-k-name').classList.toggle('is-long', $('pr-k-name').textContent.length > 19);
+    $('pr-k-rates').title = $('pr-k-rates').textContent;
+
+    // ---- selection (null follows the best next buy)
+    var selId = S.sel;
+    var valid = function (id) {
+      return GARAGES.some(function (g) { return g.id === id; }) || PLACES.some(function (p) { return p.id === id; }) || ms.some(function (r) { return r.m.id === id; });
+    };
+    if (!selId || !valid(selId)) selId = next ? next.g.id : (best ? best.m.id : GARAGES[0].id);
 
     // ---- rows
-    var rows = [];
-    gs.forEach(function (x) {
-      var aff = !x.own && cash >= x.cost;
-      rows.push({ k: 'g', x: x, aff: aff, own: x.own });
-    });
-    var mrows = ms.map(function (r) { return { k: 'm', r: r }; });
+    var rows = gs.map(function (x) { return { k: 'g', x: x, aff: !x.own && cash >= x.cost, own: x.own }; });
+    var mrows = ms.map(function (r, i) { return { k: 'm', r: r, rank: i + 1 }; });
     var prows = PLACES.map(function (p) { return { k: 'p', p: p }; });
     var counts = { all: gs.length + mrows.length + prows.length, passive: 0, active: mrows.length, homes: prows.length, afford: gs.filter(function (x) { return !x.own && cash >= x.cost; }).length };
     var out = [];
@@ -176,7 +175,6 @@
     else if (S.cat === 'active') out = mrows;
     else if (S.cat === 'homes') out = prows;
     else if (S.cat === 'afford') out = gUn.filter(function (r) { return r.aff; });
-    else out = [];
 
     var html = '';
     var rank = 0;
@@ -189,30 +187,30 @@
         else if (hh === Infinity) { pb = 'No payback'; ps = 'no income'; }
         else { pb = dur(hh); ps = days(hh); }
         var pct = Math.min(100, x.cost > 0 ? cash / x.cost * 100 : 100);
-        html += '<li class="pr-row' + (x.own ? ' is-own' : '') + (o.aff ? ' is-aff' : '') + '" data-id="' + g.id + '">' +
+        html += '<li class="pr-row' + (x.own ? ' is-own' : '') + (o.aff ? ' is-aff' : '') + (g.id === selId ? ' is-sel' : '') + '" data-id="' + g.id + '">' +
           '<span class="pr-rk">' + x.order + '</span>' +
-          '<div class="pr-nm"><h3>' + esc(g.name) + '</h3><p>' + esc(g.area) + '<span class="pr-tg">' + esc(g.note) + (g.alt ? ' \u00b7 price differs by outlet' : '') + '</span></p></div>' +
+          '<div class="pr-nm"><h3><button type="button" class="pr-pick" data-pick="' + g.id + '"' + (g.id === selId ? ' aria-current="true"' : '') + ' aria-label="Inspect ' + esc(g.name) + '">' + esc(g.name) + '</button></h3><p><span class="pr-ar">' + esc(g.area) + '</span><span class="pr-tg">' + esc(g.note) + (g.alt ? ' \u00b7 price differs by outlet' : '') + '</span></p></div>' +
           '<dl class="pr-st"><div><dt>Cost</dt><dd>' + full(x.cost) + '</dd></div><div><dt>Net/hr</dt><dd class="pr-z">$0</dd><small>garage income</small></div><div><dt>Payback</dt><dd class="' + (o.aff ? 'is-ok' : '') + '">' + esc(pb) + '</dd><small>' + esc(ps) + '</small></div></dl>' +
-          '<div class="pr-pg" role="img" aria-label="' + Math.round(pct) + ' percent of the price in cash"><span class="pr-bar"><i style="width:' + pct.toFixed(1) + '%"></i></span><em>' + Math.round(pct) + '%</em></div>' +
+          '<div class="pr-pg" role="img" aria-label="' + Math.round(pct) + ' percent of the price in cash"><span class="pr-bar"><i style="width:' + pct.toFixed(1) + '%"></i></span></div>' +
           '<button type="button" class="pr-own" data-own="' + g.id + '" aria-pressed="' + x.own + '" aria-label="' + (x.own ? 'Unmark ' : 'Mark ') + esc(g.name) + ' as owned">' + (x.own ? 'Owned \u2713' : 'Own') + '</button></li>';
       } else if (o.k === 'm') {
         var r = o.r; rank++;
         var hf = left === 0 ? 0 : (S.style === 'passive' ? Infinity : Math.max(0, left - cash) / r.hr0);
         var w = maxHr > 0 ? Math.max(3, r.hr0 / maxHr * 100) : 0;
-        html += '<li class="pr-row pr-m" data-id="' + r.m.id + '">' +
+        html += '<li class="pr-row pr-m' + (r.m.id === selId ? ' is-sel' : '') + '" data-id="' + r.m.id + '">' +
           '<span class="pr-rk">' + rank + '</span>' +
-          '<div class="pr-nm"><h3>' + esc(r.m.name) + '</h3><p>' + esc(UNLOCK[r.m.id] || ('Ch. ' + Math.floor(r.m.un))) + '<span class="pr-tg">How you earn the cash</span></p></div>' +
+          '<div class="pr-nm"><h3><button type="button" class="pr-pick" data-pick="' + r.m.id + '"' + (r.m.id === selId ? ' aria-current="true"' : '') + ' aria-label="Inspect ' + esc(r.m.name) + '">' + esc(r.m.name) + '</button></h3><p><span class="pr-ar">' + esc(UNLOCK[r.m.id] || ('Ch. ' + Math.floor(r.m.un))) + '</span><span class="pr-tg">How you earn the cash</span></p></div>' +
           '<dl class="pr-st"><div><dt>Cost</dt><dd>$0</dd><small>no setup</small></div><div><dt>Net/hr</dt><dd class="' + (S.style === 'passive' ? 'pr-z' : 'is-gold') + '">' + (S.style === 'passive' ? '$0' : money(r.hr0)) + '</dd><small>' + (S.style === 'passive' ? 'Passive Only' : 'your share') + '</small></div>' +
           '<div><dt>Payback</dt><dd>' + (left === 0 ? 'Set done' : (hf === Infinity ? 'No payback' : dur(hf))) + '</dd><small>' + (left === 0 ? '' : 'all garages left') + '</small></div></dl>' +
-          '<div class="pr-pg"><span class="pr-bar"><i style="width:' + (S.style === 'passive' ? 0 : w.toFixed(1)) + '%"></i></span><em>' + (S.style === 'passive' ? '0%' : Math.round(r.hr0 / maxHr * 100) + '%') + '</em></div><span class="pr-own-sp"></span></li>';
+          '<div class="pr-pg" role="img" aria-label="' + (S.style === 'passive' ? 0 : Math.round(r.hr0 / maxHr * 100)) + ' percent of the best earn rate"><span class="pr-bar"><i style="width:' + (S.style === 'passive' ? 0 : w.toFixed(1)) + '%"></i></span></div><span class="pr-own-sp"></span></li>';
       } else {
         var p = o.p;
         var stl = p.st === 2 ? 'Reported by 2+ guides' : (p.st === 1 ? 'Single source' : 'Disputed');
-        html += '<li class="pr-row pr-p" data-id="' + p.id + '">' +
+        html += '<li class="pr-row pr-p' + (p.id === selId ? ' is-sel' : '') + '" data-id="' + p.id + '">' +
           '<span class="pr-rk">\u2013</span>' +
-          '<div class="pr-nm"><h3><a href="mansion-locations.html">' + esc(p.name) + '</a></h3><p>' + esc(p.area) + '<span class="pr-tg">' + esc(stl) + '</span></p></div>' +
+          '<div class="pr-nm"><h3><button type="button" class="pr-pick" data-pick="' + p.id + '"' + (p.id === selId ? ' aria-current="true"' : '') + ' aria-label="Inspect ' + esc(p.name) + '">' + esc(p.name) + '</button></h3><p><span class="pr-ar">' + esc(p.area) + '</span><span class="pr-tg">' + esc(stl) + '</span></p></div>' +
           '<dl class="pr-st"><div><dt>Cost</dt><dd class="' + (p.free ? 'is-ok' : 'pr-z') + '">' + (p.free ? 'Free' : 'Not for sale') + '</dd><small>' + esc(p.tag) + '</small></div><div><dt>Net/hr</dt><dd class="pr-z">$0</dd><small>no income</small></div><div><dt>Payback</dt><dd class="pr-z">\u2013</dd><small>' + (p.free ? 'comes with the story' : 'nothing to buy') + '</small></div></dl>' +
-          '<div class="pr-pg pr-pg0"></div><span class="pr-own-sp"></span></li>';
+          '<span class="pr-own-sp"></span></li>';
       }
     });
     $('pr-list').innerHTML = html;
@@ -225,7 +223,6 @@
     }
     $('pr-cols').hidden = !out.length;
     $('pr-list').hidden = !out.length;
-    // pills + counts
     Array.prototype.forEach.call(document.querySelectorAll('#pr-cats button'), function (btn) {
       var v = btn.getAttribute('data-v');
       btn.setAttribute('aria-pressed', v === S.cat ? 'true' : 'false');
@@ -233,7 +230,85 @@
       var sm = btn.querySelector('small'); if (sm) sm.textContent = counts[v];
     });
     $('pr-count').textContent = out.length + (out.length === 1 ? ' result' : ' results') + ' \u00b7 ' + ownN + '/8 garages owned';
-    // controls
+
+    // ---- inspector (the picked row): breakdown, payback math, verdict, trophy progress, source notes
+    var ins = '', kick, tag, nm, sub, tiles, math, vTitle, vText, vCls = '', vBtn = '', notes = [];
+    var gx = null;
+    gs.forEach(function (x) { if (x.g.id === selId) gx = x; });
+    var mr = null, mrank = 0;
+    ms.forEach(function (r, i) { if (r.m.id === selId) { mr = r; mrank = i + 1; } });
+    var pl = null;
+    PLACES.forEach(function (p) { if (p.id === selId) pl = p; });
+    var tile = function (l, v, s, cls) { return '<div><dt>' + l + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</dd><small>' + s + '</small></div>'; };
+    if (gx) {
+      var g1 = gx.g, h1 = hoursFor(gx.cost), aff1 = cash >= gx.cost;
+      kick = gx.g.id === (next && next.g.id) ? 'Best next buy' : 'Garage';
+      tag = 'Buy order #' + gx.order + ' of 8';
+      nm = g1.name; sub = g1.area + ' \u00b7 ' + g1.note;
+      tiles = tile('Payback', esc(gx.own ? 'Owned' : pbText(gx.cost)), esc(gx.own ? 'in your garage list' : pbSub(gx.cost)), aff1 || gx.own ? 'is-ok' : '') +
+        tile('Est. $/hr', rate > 0 ? money(rate) : '$0', rate > 0 ? 'your earn rate' : 'passive only') +
+        tile('Cost', full(gx.cost), g1.alt ? 'outlets differ: ' + esc(g1.alt) : (S.gold ? '20% off applied' : 'garage pays $0/hr'));
+      math = row('Price' + (S.gold ? ' (20% off)' : ''), full(gx.cost)) + row('Your cash', full(cash)) +
+        row('Still to earn', full(Math.max(0, gx.cost - cash))) +
+        row('Earn rate', rate > 0 && best ? money(rate) + '/hr' : '$0/hr') +
+        row('Play time needed', gx.own ? 'Owned' : (aff1 ? 'None' : (h1 === Infinity ? 'No payback' : dur(h1)))) +
+        row('At ' + S.hrs + ' h/week', gx.own ? '\u2013' : (aff1 ? 'Now' : (h1 === Infinity ? '\u2013' : days(h1)))) +
+        row(aff1 && !gx.own ? 'Cash left after buying' : 'Cash funded', aff1 && !gx.own ? full(cash - gx.cost) : Math.round(Math.min(100, gx.cost > 0 ? cash / gx.cost * 100 : 100)) + '%');
+      if (gx.own) { vTitle = 'Owned'; vText = 'You marked this garage as owned. Unmark it to plan it again.'; vCls = 'is-ok'; }
+      else if (aff1) {
+        vTitle = 'Buy now'; vCls = 'is-ok';
+        vText = 'Your cash covers ' + full(gx.cost) + ' with ' + full(cash - gx.cost) + ' to spare.' + (next && next.g.id !== g1.id ? ' Gatorline\u2019s buy order puts ' + next.g.name + ' first.' : '');
+      } else if (h1 === Infinity) { vTitle = 'No payback'; vText = 'Passive Only earns $0/hr, and no GTA 6 property pays income, so there is no timeline.'; vCls = 'is-na'; }
+      else { vTitle = 'Save up'; vText = 'Earn ' + full(gx.cost - cash) + ' more first: about ' + dur(h1) + ' of play (' + days(h1) + ' at ' + S.hrs + ' h/week).'; }
+      vBtn = '<button type="button" class="pr-own pr-own-b" data-own="' + g1.id + '" aria-pressed="' + gx.own + '">' + (gx.own ? 'Owned \u2713' : 'Mark owned') + '</button>';
+      notes.push('Garages only store cars. No GTA 6 property pays income (Video Games Chronicle, LootMapped), so payback is play time to earn the price.');
+      notes.push(g1.alt ? 'Outlets disagree on this price: one printed ' + g1.alt + '. Check the Vice City Real Estate app.' : 'Price follows Gatorline\u2019s Properties & garages page; check the in-game app before you buy.');
+      if (S.gold) notes.push('BuckMe Gold 20% off is reported by Family Savings and GTA6.house.');
+    } else if (mr) {
+      var m1 = mr.m, hf1 = left === 0 ? 0 : (S.style === 'passive' ? Infinity : Math.max(0, left - cash) / mr.hr0);
+      var Pm = S.style === 'crew' && m1.crew !== 'none' ? 2 : 1;
+      var f1 = m1.crew === 'team' ? (Pm === 1 ? 1 : m1.t2) : 1;
+      var runMin = m1.mins * f1, mid = (m1.lo + m1.hi) / 2, potm = mid * S.eff / 100;
+      kick = 'Money method'; tag = mrank === 1 ? 'Best earner' : '#' + mrank + ' by $/hr';
+      nm = m1.name; sub = (UNLOCK[m1.id] || ('Ch. ' + Math.floor(m1.un))) + ' \u00b7 How you earn the cash';
+      tiles = tile('Net/hr', S.style === 'passive' ? '$0' : money(mr.hr0), S.style === 'passive' ? 'Passive Only' : 'your share', S.style === 'passive' ? '' : 'is-ok') +
+        tile('Payout', money(m1.lo) + '\u2013' + money(m1.hi), 'reported range') +
+        tile('Run time', Math.round(runMin) + ' min', 'Gatorline estimate');
+      math = row('Midpoint payout', full(mid)) + row('Efficiency', S.eff + '%') + row('Pot after efficiency', full(potm)) +
+        row('Your share per run', full(m1.crew === 'team' ? potm / Pm : potm)) + row('Run time', Math.round(runMin) + ' min' + (Pm === 2 && m1.crew === 'team' ? ' (2-player)' : '')) +
+        row('Net/hr', S.style === 'passive' ? '$0' : money(mr.hr0) + '/hr') +
+        row('All garages left', left === 0 ? 'Set done' : (hf1 === Infinity ? 'No payback' : dur(hf1)));
+      vTitle = mrank === 1 ? 'Best earner' : '#' + mrank + ' earner'; vCls = mrank === 1 ? 'is-ok' : '';
+      vText = left === 0 ? 'Every garage is owned, so there is nothing left to fund.' : (S.style === 'passive' ? 'Passive Only earns $0/hr, so there is no timeline.' : 'At this pace the ' + full(left) + ' of garages still to buy takes ' + dur(hf1) + ' of play' + (cash > 0 ? ' after your cash' : '') + '.');
+      notes.push('Payouts come from named outlets listed on the Profit/Hour Calculator and Money pages.');
+      notes.push('Run time and crew speed-ups are Gatorline planning estimates, not Rockstar numbers.');
+    } else if (pl) {
+      var stl2 = pl.st === 2 ? 'Reported by 2+ guides' : (pl.st === 1 ? 'Single source' : 'Disputed');
+      kick = pl.free ? 'Free story home' : 'Raid, not for sale'; tag = stl2;
+      nm = pl.name; sub = pl.area + ' \u00b7 ' + pl.tag;
+      tiles = tile('Cost', pl.free ? 'Free' : 'Not for sale', esc(pl.tag), pl.free ? 'is-ok' : '') + tile('Net/hr', '$0', 'no income') + tile('Payback', '\u2013', pl.free ? 'comes with the story' : 'nothing to buy');
+      math = row('Price', pl.free ? 'Free' : 'Not for sale') + row('Net/hr', '$0') + row('Reports', stl2) + row('Where', esc(pl.area));
+      vTitle = pl.free ? 'Free' : 'Not for sale'; vCls = pl.free ? 'is-ok' : 'is-na';
+      vText = pl.free ? 'This home comes with the story, so there is nothing to pay back.' : 'GTA 6 has no buyable houses or mansions. This spot is listed for raids and exploring, not for sale.';
+      vBtn = '<a class="pr-own pr-own-b pr-lnk" href="mansion-locations.html">Mansion locations</a>';
+      notes.push('Location comes from Gatorline\u2019s Mansion locations page; the status label shows how many guides report it' + (pl.st === 0 ? ' (this one is disputed).' : '.'));
+      notes.push('You cannot buy houses or businesses in GTA 6 (Video Games Chronicle, LootMapped).');
+    }
+    var setLine = left === 0 ? 'done' : full(left) + ' to go';
+    var lh = hoursFor(left);
+    var setMsg = left > 0 ? (cash >= left ? 'Your cash covers every garage left.' : (lh === Infinity ? 'No income in Passive Only, so no timeline.' : 'Earn the rest in ' + dur(lh) + ' of play (' + days(lh) + ')')) : 'Every garage is owned.';
+    ins = '<div class="pr-i-h"><div class="pr-i-top"><p class="pr-kick">' + esc(kick) + '</p><span class="pr-ord">' + esc(tag) + '</span></div>' +
+      '<h2 class="pr-bn">' + esc(nm) + '</h2><p class="pr-bs">' + esc(sub) + '</p><dl class="pr-bt">' + tiles + '</dl></div>' +
+      '<div class="pr-i-s"><h3 class="pr-k">Payback math</h3><dl class="pr-mx">' + math + '</dl></div>' +
+      '<div class="pr-i-s pr-vd ' + vCls + '"><h3 class="pr-k">Buy now or save up</h3><div class="pr-v"><div><p class="pr-v1">' + esc(vTitle) + '</p><p class="pr-v2">' + esc(vText) + '</p></div>' + vBtn + '</div></div>' +
+      '<div class="pr-i-s"><div class="pr-set1"><h3 class="pr-k">Little Boxes trophy</h3><span><b>' + ownN + ' / 8</b> garages \u00b7 ' + setLine + '</span></div>' +
+      '<div class="pr-bar" role="img" aria-label="' + ownN + ' of 8 garages owned"><i style="width:' + (ownN / 8 * 100) + '%"></i></div><p class="pr-set2">' + esc(setMsg) + '</p></div>' +
+      '<div class="pr-i-s pr-i-src"><h3 class="pr-k">Source notes</h3><ul class="pr-sn">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+      '<a class="pr-srcl" href="#pr-more" data-more>All prices &amp; sources</a></div>';
+    var insEl = $('pr-insp');
+    if (insEl.getAttribute('data-sig') !== ins) { insEl.innerHTML = ins; insEl.setAttribute('data-sig', ins); }
+
+    // ---- controls
     var cin = $('pr-cash'); if (document.activeElement !== cin) cin.value = cash.toLocaleString('en-US');
     $('pr-cash-r').value = Math.min(cash, +$('pr-cash-r').max);
     $('pr-hrs').value = S.hrs; $('pr-hrs-o').textContent = S.hrs + ' h';
@@ -243,12 +318,14 @@
     CARD = {
       cash: full(cash), hours: S.hrs, style: STYLES[S.style] + (S.gold ? ' + Gold' : ''), rate: rate > 0 ? money(rate) : '$0',
       owned: ownN, total: gs.length,
-      next: next ? { name: next.g.name, area: next.g.area, note: next.g.note, cost: full(next.cost), payback: cash >= next.cost ? 'Affordable' : (hoursFor(next.cost) === Infinity ? 'No payback' : dur(hoursFor(next.cost))) } : null,
+      next: next ? { name: next.g.name, area: next.g.area, note: next.g.note, cost: full(next.cost), payback: pbText(next.cost) } : null,
       items: todo.slice(0, 5).map(function (x, i) {
-        var hh = hoursFor(x.cost);
-        return { rank: x.order, name: x.g.name, sub: x.g.area, cost: full(x.cost), payback: cash >= x.cost ? 'Affordable' : (hh === Infinity ? 'No payback' : dur(hh)), pct: x.cost > 0 ? Math.min(1, cash / x.cost) : 1, hl: i === 0 };
+        return { rank: x.order, name: x.g.name, sub: x.g.area, cost: full(x.cost), payback: pbText(x.cost), pct: x.cost > 0 ? Math.min(1, cash / x.cost) : 1, hl: i === 0 };
       })
     };
+    SUMMARY = 'Gatorline Property Payback: ' + full(cash) + ' cash, ' + S.hrs + ' h/week, ' + STYLES[S.style] + (S.gold ? ' + BuckMe Gold' : '') + '. ' +
+      (next ? 'Best next buy: ' + next.g.name + ' (' + full(next.cost) + '), payback ' + pbText(next.cost) + '. ' : 'All 8 garages owned. ') +
+      'Earn rate ' + (rate > 0 ? money(rate) : '$0') + '/hr (planning estimate). Little Boxes: ' + ownN + '/8 garages' + (left > 0 ? ', ' + full(left) + ' to go' : '') + '. https://gatorlinehq.com/property-roi.html';
     $('pr-note').textContent = S.style === 'passive'
       ? 'Passive Only: no GTA 6 property or business pays income, so every payback reads $0/hr.'
       : 'Payback = play time to earn the price at ' + (best ? money(best.hr0) : '$0') + '/hr (' + STYLES[S.style] + ', Ch. ' + Math.min(S.ch, 5) + (S.ch >= 5 ? '+' : '') + ' methods). Planning estimate, not a Rockstar number.';
@@ -267,13 +344,44 @@
   $('pr-ch').addEventListener('change', function (e) { S.ch = +e.target.value; save(); render(); });
   $('pr-eff').addEventListener('change', function (e) { S.eff = +e.target.value; save(); render(); });
   $('pr-gold').addEventListener('change', function (e) { S.gold = e.target.checked; save(); render(); });
-  $('pr-reset').addEventListener('click', function () { S = JSON.parse(JSON.stringify(DEF)); save(); render(); });
+  $('pr-reset').addEventListener('click', function () { S = JSON.parse(JSON.stringify(DEF)); save(); render(); flash('pr-reset', 'Reset \u2713', 'Planner reset to defaults.'); });
+  var flashT = {};
+  function flash(id, label, msg) {
+    var b = $(id), lab = b && (b.querySelector('span') || b);
+    if (!lab) return;
+    if (!flashT[id]) flashT[id] = lab.textContent;
+    lab.textContent = label; setText('pr-msg', msg || label);
+    clearTimeout(flashT[id + 't']);
+    flashT[id + 't'] = setTimeout(function () { lab.textContent = flashT[id]; delete flashT[id]; setText('pr-msg', ''); }, 1600);
+  }
+  $('pr-copy').addEventListener('click', function () {
+    var txt = SUMMARY, done = function (ok) { flash('pr-copy', ok ? 'Copied \u2713' : 'Copy failed', ok ? 'Summary copied to clipboard.' : 'Could not copy the summary.'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, fallback); else fallback();
+  });
+  function refocus(sel) { var el = root.querySelector(sel); if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) {} } }
   root.addEventListener('click', function (e) {
     var o = e.target.closest('[data-own]');
-    if (o) { var id = o.getAttribute('data-own'); if (S.owned[id]) delete S.owned[id]; else S.owned[id] = true; save(); render(); return; }
+    if (o) { var id = o.getAttribute('data-own'); if (S.owned[id]) delete S.owned[id]; else S.owned[id] = true; save(); render(); refocus('[data-own="' + id + '"]'); return; }
+    var pk = e.target.closest('[data-pick]');
+    if (pk) {
+      S.sel = pk.getAttribute('data-pick'); save(); render(); refocus('[data-pick="' + S.sel + '"]');
+      if (!mqDesk.matches) { var t = $('pr-insp'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+      return;
+    }
+    var mo = e.target.closest('a[data-more]');
+    if (mo) { var d = $('pr-more'); if (d) d.open = true; return; }
     var c = e.target.closest('a[data-cat]');
     if (c) { e.preventDefault(); S.cat = c.getAttribute('data-cat'); save(); render(); }
   });
+  // the Adjust panel sits open on desktop (three equal cells) and folds away on mobile
+  var adj = $('pr-adj');
+  function syncAdj() { if (adj && mqDesk.matches) adj.open = true; }
+  syncAdj();
+  if (mqDesk.addEventListener) mqDesk.addEventListener('change', syncAdj);
   render();
   if (window.GLShareCard && $('pr-card')) GLShareCard.attach('pr-card', function () { return GLShareCard.renderPropertyCard(CARD); }, 'gatorline-property-payback');
 })();

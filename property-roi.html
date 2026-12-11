@@ -17,7 +17,7 @@
 <link rel="alternate" type="application/rss+xml" title="Gatorline news (RSS)" href="feed.xml"><link rel="alternate" type="application/atom+xml" title="Gatorline news (Atom)" href="atom.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gatorlinehq.com/#org","name":"Gatorline","url":"https://gatorlinehq.com/","logo":"https://gatorlinehq.com/assets/icons/icon-512.png","founder":{"@type":"Person","name":"tkay"}},{"@type":"WebSite","@id":"https://gatorlinehq.com/#site","name":"Gatorline","url":"https://gatorlinehq.com/","publisher":{"@id":"https://gatorlinehq.com/#org"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://gatorlinehq.com/ask.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <link rel="preload" href="assets/fonts/BigShouldersDisplay.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/property-roi.css?v=1">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/property-roi.css?v=2">
 <link rel="stylesheet" href="css/studio-polish.css?v=1">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gatorlinehq.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://gatorlinehq.com/tools.html"},{"@type":"ListItem","position":3,"name":"Property & Garage Payback Calculator","item":"https://gatorlinehq.com/property-roi.html"}]}</script>
@@ -40,11 +40,26 @@
 <header class="pr-head">
   <nav class="pr-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="tools.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Property payback</span></nav>
   <h1 class="pr-h1">Property &amp; Business Payback</h1>
-  <p class="pr-status" id="quick-answer"><b>8 garages for sale</b><span>No property pays income</span></p>
+  <p class="pr-status" id="quick-answer"><b>8 garages for sale</b><span>No property pays income</span><span>Payback times are planning estimates</span></p>
 </header>
-<div class="pr-layout">
-<aside class="pr-panel" aria-label="Your numbers">
-  <section class="pr-ctl">
+<noscript><p class="pr-js">This calculator needs JavaScript. The full price list, sources and FAQ are at the bottom of the page.</p></noscript>
+<section class="pr-cmd" aria-label="Summary">
+  <div class="pr-kpis" aria-live="polite">
+    <div class="pr-kpi pr-kpi-best"><span>Best next buy</span><b id="pr-k-name">Mitchell Auto Center</b><small id="pr-k-area">Kelly County, east of Port Gellhorn</small></div>
+    <div class="pr-kpi"><span>Est. payback</span><b id="pr-k-pay">Affordable</b><small id="pr-k-pays">Your cash covers it now</small></div>
+    <div class="pr-kpi"><span>Earn rate</span><b id="pr-k-rate">$131K/hr</b><small id="pr-k-rates">planning estimate</small></div>
+    <div class="pr-kpi"><span>Cash &middot; Hours</span><b id="pr-k-cash">$10,000</b><small id="pr-k-cashs">8 h/week &middot; Solo</small></div>
+  </div>
+  <div class="pr-act">
+    <button type="button" class="pr-btn" id="pr-copy"><span>Copy summary</span></button>
+    <button type="button" class="pr-btn" id="pr-reset"><span>Reset</span></button>
+    <button type="button" class="pr-btn gold" id="pr-card" aria-label="Download Build Card (PNG)"><span>Build card</span></button>
+  </div>
+  <p class="sr" id="pr-msg" role="status" aria-live="polite"></p>
+</section>
+<div class="pr-sel" id="pr-cats" role="group" aria-label="Filter the ranked list"><button type="button" class="on" data-v="all" aria-pressed="true">All <small>34</small></button><button type="button" data-v="passive" aria-pressed="false">Passive <small>0</small></button><button type="button" data-v="active" aria-pressed="false">Active <small>0</small></button><button type="button" data-v="homes" aria-pressed="false">Mansions &amp; Safehouses <small>13</small></button><button type="button" data-v="afford" aria-pressed="false">Affordable Now <small>0</small></button></div>
+<div class="pr-work">
+  <section class="pr-ctl" aria-label="Your numbers">
     <div class="pr-pair">
       <div class="pr-f">
         <div class="pr-fh"><label for="pr-cash">Cash on hand</label></div>
@@ -58,31 +73,26 @@
       </div>
     </div>
     <div class="pr-seg" id="pr-style" role="group" aria-label="Playstyle"><button type="button" data-v="solo" aria-pressed="true">Solo</button><button type="button" data-v="crew" aria-pressed="false">Co-op / Crew</button><button type="button" data-v="passive" aria-pressed="false">Passive Only</button></div>
-    <details class="pr-adj">
+    <details class="pr-adj" id="pr-adj">
       <summary>Adjust</summary>
       <div class="pr-adjg">
         <label>Story progress<select id="pr-ch"><option value="2">Chapter 2</option><option value="3">Chapter 3</option><option value="4" selected>Chapter 4</option><option value="5">Chapter 5+ (vaults)</option></select></label>
         <label>Efficiency<select id="pr-eff"><option value="100" selected>100% (calculator pace)</option><option value="85">85% (some downtime)</option><option value="70">70% (casual)</option></select></label>
-        <label class="pr-chk"><input type="checkbox" id="pr-gold"><span>BuckMe Gold perk (20% off garages)</span></label>
-        <button type="button" class="pr-reset" id="pr-reset">Reset</button>
+        <label class="pr-chk">BuckMe Gold perk<span class="pr-chk-b"><input type="checkbox" id="pr-gold"><span>20% off garages</span></span></label>
       </div>
     </details>
   </section>
-  <section class="pr-best" id="pr-best" aria-label="Best next buy"><noscript>This calculator needs JavaScript. The full price list is at the bottom of the page.</noscript></section>
-  <section class="pr-set" id="pr-set" aria-label="Little Boxes trophy progress"></section>
-  <button type="button" class="pr-dl" id="pr-card" aria-label="Download Build Card (PNG)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Download Build Card (PNG)</span></button>
-</aside>
-<section class="pr-main" aria-label="Ranked payback list">
-  <div class="pr-pills" id="pr-cats" role="group" aria-label="Filter"><button type="button" class="on" data-v="all" aria-pressed="true">All <small>34</small></button><button type="button" data-v="passive" aria-pressed="false">Passive <small>0</small></button><button type="button" data-v="active" aria-pressed="false">Active <small>0</small></button><button type="button" data-v="homes" aria-pressed="false">Mansions &amp; Safehouses <small>13</small></button><button type="button" data-v="afford" aria-pressed="false">Affordable Now <small>0</small></button></div>
-  <p class="pr-note" id="pr-note" role="status"></p>
-  <div class="pr-cols" id="pr-cols" aria-hidden="true"><span>#</span><span>Property or method</span><span>Cost</span><span>Net/hr</span><span>Payback</span><span>Cash funded</span><span></span></div>
-  <ul class="pr-list" id="pr-list"></ul>
-  <p class="pr-empty" id="pr-empty" hidden></p>
-  <p class="pr-foot"><span id="pr-count" aria-live="polite"></span><span id="pr-save">Saved on this device only.</span></p>
-</section>
+  <aside class="pr-insp" id="pr-insp" aria-label="Selected property breakdown" aria-live="polite"><noscript>This calculator needs JavaScript. The full price list is at the bottom of the page.</noscript></aside>
+  <section class="pr-listc" aria-label="Ranked payback list" id="pr-listtop">
+    <p class="pr-note" id="pr-note" role="status"></p>
+    <div class="pr-cols" id="pr-cols" aria-hidden="true"><span>#</span><span>Property or method</span><span>Cost</span><span>Net/hr</span><span>Payback</span><span></span></div>
+    <ul class="pr-list" id="pr-list"></ul>
+    <p class="pr-empty" id="pr-empty" hidden></p>
+    <p class="pr-foot"><span id="pr-count" aria-live="polite"></span><span id="pr-save">Saved on this device only.</span></p>
+  </section>
 </div>
 <section class="pr-bot" aria-label="Details">
-  <details class="pr-more">
+  <details class="pr-more" id="pr-more">
     <summary>How it works, prices &amp; sources</summary>
     <h2>How payback works</h2>
     <ul class="pr-fk"><li><b>Garages pay $0/hr.</b> They only store cars. Payback here is the play time to earn the price, using your best unlocked money method.</li><li><b>Net/hr</b> for a method is your share per hour at the midpoint payout from the <a href="profit-calculator.html">Profit/Hour Calculator</a>. Run times and crew speed-ups are Gatorline estimates.</li><li><b>Days</b> assume you play your weekly hours evenly across seven days.</li><li><b>Mansions and safehouses</b> are listed so you can see none of them cost money. Raid spots come from <a href="mansion-locations.html">Mansion locations</a>.</li><li><b>Saved on this device only</b> under <code>gl-property-roi-v1</code>: your cash, hours, playstyle and owned garages.</li></ul>
@@ -94,9 +104,9 @@
     <h2>Sources</h2>
     <ul class="pr-srcs"><li><a href="https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/" target="_blank" rel="noopener">Video Games Chronicle: Can you buy houses in GTA 6? Property, garages and safehouses explained</a></li><li><a href="https://lootmapped.com/gta-6/map/properties/" target="_blank" rel="noopener">LootMapped: GTA 6 properties map</a></li><li><a href="https://gtaviceguides.com/guides/gta-6-best-garage-to-buy-first/" target="_blank" rel="noopener">GTA Vice Guides: best garage to buy first</a></li><li><a href="https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series" target="_blank" rel="noopener">GTABase: GTA 6 trophies list (Little Boxes)</a></li><li><a href="https://gta6.house/guides/gta-6-buckme-limits-family-savings-goals" target="_blank" rel="noopener">GTA6.house: BuckMe limits and Family Savings goals</a></li><li>Money-method payouts: named outlets listed on the <a href="profit-calculator.html">Profit/Hour Calculator</a> and <a href="money.html">Money</a> pages.</li></ul>
     <p class="pr-mut">Last checked December 11, 2026. Spotted a wrong price? Tell us on the <a href="contact.html">contact page</a>. Gatorline is not affiliated with Rockstar or Take-Two.</p>
-    <p class="pr-rel"><a href="properties.html">Properties &amp; garages</a><a href="mansion-locations.html">Mansion locations</a><a href="profit-calculator.html">Profit/Hour Calculator</a><a href="money.html">Money guide</a></p>
   </details>
 </section>
+<nav class="pr-relc" aria-label="Related pages"><h2 class="pr-k">Related pages</h2><p class="pr-rel"><a href="properties.html">Properties &amp; garages</a><a href="mansion-locations.html">Mansion locations</a><a href="garage-planner.html">Garage &amp; build planner</a><a href="money-glitches.html">Money &amp; glitch tracker</a><a href="profit-calculator.html">Profit/Hour Calculator</a><a href="money.html">Money guide</a></p></nav>
 </div>
 </main>
 <footer class="footer">
@@ -108,7 +118,7 @@
   </div>
 </footer>
 <a class="totop" href="#main" aria-label="Back to top">↑</a>
-<script src="js/share-card.js?v=1" defer></script><script src="js/property-roi.js?v=2" defer></script><script src="js/hq-data.js" defer></script><script src="app.js" defer></script>
+<script src="js/share-card.js?v=1" defer></script><script src="js/property-roi.js?v=3" defer></script><script src="js/hq-data.js" defer></script><script src="app.js" defer></script>
 <script data-goatcounter="https://gatorline.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
