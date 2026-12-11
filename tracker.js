@@ -96,7 +96,7 @@ function build(){var h='';
   $('#tk-jump').innerHTML=CATS.map(function(c){return '<a href="#'+c.id+'">'+esc(c.short)+'</a>'}).join('');
   var gid=0;$$('[data-ring]').forEach(function(el){el.innerHTML=ringSvg(++gid)});
 }
-function ringSvg(n){var r=42,C=2*Math.PI*r;return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tkg'+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset=".45" stop-color="#ff2d95"/><stop offset="1" stop-color="#7b2cff"/></linearGradient></defs>'+
+function ringSvg(n){var r=42,C=2*Math.PI*r;return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tkg'+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".55" stop-color="#ffb35c"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs>'+
   '<circle cx="50" cy="50" r="'+r+'" class="tk-rbg"/><circle cx="50" cy="50" r="'+r+'" class="tk-rfg" stroke="url(#tkg'+n+')" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+C.toFixed(2)+'" transform="rotate(-90 50 50)"/></svg><b class="tk-rnum">0%</b>'}
 function setRing(el,p){var c=el.querySelector('.tk-rfg');if(!c)return;var C=2*Math.PI*42;c.setAttribute('stroke-dashoffset',(C*(1-Math.min(100,p)/100)).toFixed(2));el.querySelector('.tk-rnum').textContent=pctTxt(p);el.classList.toggle('is-full',p>=100)}
 
@@ -127,7 +127,7 @@ function renderAll(){
     var allOpen=c.groups.every(isOpen);sec.querySelector('[data-all]').textContent=allOpen?'Collapse all':'Expand all';sec.querySelector('[data-all]').hidden=!!(q||f!=='all')});
   // rings
   CATS.forEach(function(c){var p=prog(catItems(c));$$('[data-ring="'+c.id+'"]').forEach(function(el){setRing(el,p.pct)});var s=$('[data-sum="'+c.id+'"]');if(s)s.textContent=p.done+' of '+p.total})
-  var o=overall();setRing($('#tk-ring-all'),o);var tot=0,dn=0;CATS.forEach(function(c){var p=prog(catItems(c));tot+=p.total;dn+=p.done});
+  var o=overall();setRing($('#tk-ring-all'),o);var ob=$('#tk-obar');if(ob)ob.style.transform='scaleX('+(Math.min(100,o)/100)+')';var tot=0,dn=0;CATS.forEach(function(c){var p=prog(catItems(c));tot+=p.total;dn+=p.done});
   $('#tk-all-sum').textContent=dn+' of '+tot+' done';
   // strangers counter
   var sfDone=0,sfMax=0;GROUPS_SF.forEach(function(g){if(g.sf==='y'){sfMax++;if(g.items.every(isDone))sfDone++}});
