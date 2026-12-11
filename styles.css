@@ -226,3 +226,21 @@ html.gl-lock{overflow:hidden}
 }
 @media (prefers-reduced-transparency:reduce){.phero .phero-text{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0d0d0f}}
 @media print{.phero .phero-text{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.phero .phero-text:before,.phero .phero-text:after,.phero h1:after,.phero:before{display:none!important}}
+
+/* ===== Minimal embeds (Dec 11 2026): tkay dislikes the thick orange left stripe =====
+   Hero panels, Quick Answer boxes and callouts use one uniform subtle 1px hairline. */
+.phero .phero-text{border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 70px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.phero .phero-text:before,.phero .phero-text:after{display:none}
+.phero:before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 50%,transparent)}
+.phero .mn-ans,.phero .pf-ans,.phero .gb-ans,.mn-ans,.pf-ans,.gb-ans,.ds-answer{border:1px solid rgba(255,255,255,.09)!important;background:rgba(255,255,255,.025)!important}
+.phero .mn-ans,.phero .pf-ans,.phero .gb-ans{background:rgba(6,6,8,.6)!important}
+.ds-answer{background:rgba(255,255,255,.025)!important}
+.answer-box{border:1px solid rgba(255,255,255,.09)}
+.answer:target .answer-box{border-color:rgba(255,255,255,.22);box-shadow:none}
+.alert{border:1px solid rgba(255,255,255,.09);background:var(--c-surface,#151517)}
+.note{border-left:1px solid rgba(255,255,255,.12)}
+.disclaimer{border-left:1px solid rgba(255,255,255,.12)}
+.wl-note,.mn-note,.gb-note,.fit-note,.ol-note,.ps-note-b{border-left:1px solid rgba(255,255,255,.12)!important}
+.ps-tldr li{border:1px solid rgba(255,255,255,.09)!important;border-radius:10px!important;background:rgba(255,255,255,.025)!important}
+.ol-big{border:1px solid rgba(255,255,255,.09)!important}
+@media print{.answer-box,.alert{border:1px solid #999!important}}
