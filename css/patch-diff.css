@@ -79,3 +79,6 @@
 .pd-search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]){background:transparent!important;border-color:transparent!important;border-radius:0!important}
 .pd-side p{max-width:none}
 @media (max-width:560px){.pd-patch{flex-basis:100%;order:3}.pd-pin{margin-left:auto}}
+
+/* Hero v2 (Grotti Cheetah interior at dusk): on tall mobile heroes the crop is narrow, so shift slightly left to keep the open door, dash and red seat framed together. */
+@media (max-width:760px){.phero .phero-media img{object-position:45% 50%}}
