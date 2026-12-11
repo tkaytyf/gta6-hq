@@ -56,7 +56,7 @@
 @media (max-width:900px){
  .o-split{grid-template-columns:1fr}
  .o-portrait{position:relative;top:0}
- .o-portrait img{aspect-ratio:16/10;object-position:center 30%}
+ .o-portrait img{aspect-ratio:16/10;object-position:center top}
  .vibes,.o-two,.o-sources{grid-template-columns:1fr}
 }
 @media (max-width:560px){
