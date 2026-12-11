@@ -1,0 +1,59 @@
+/* GTA 6 Online Hub (online.html). Kept separate from styles.css so the css-src build is untouched. Uses .ob/.o-card/.o-legend from outfits.css. */
+.ob-conf{background:rgba(166,255,92,.12);color:#d3ffb0;border-color:rgba(166,255,92,.55)}
+.ob-repc{background:rgba(120,190,255,.13);color:#c6e2ff;border-color:rgba(120,190,255,.6)}
+.ob-rum{background:rgba(239,138,111,.16);color:#ffc9b8;border-color:rgba(239,138,111,.7);border-style:dashed}
+.ob-na{background:#ffffff0d;color:var(--ink)}
+.ol-status{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s2);align-items:stretch}
+.ol-big{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--r);background:#00000038;padding:var(--s3);display:flex;flex-direction:column;gap:10px}
+.ol-big h3{margin:0;font-size:clamp(30px,4vw,46px);line-height:1}
+.ol-big p{margin:0;color:var(--ink2);line-height:1.55}
+.ol-big b{color:var(--ink)}
+.ol-facts{display:grid;gap:10px}
+.ol-fact{border:1px solid var(--line);border-radius:12px;background:#00000038;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center}
+.ol-fact span:first-child{font-weight:600;color:var(--ink)}
+.ol-fact small{display:block;font-weight:400;color:var(--ink2);font-size:13.5px;margin-top:2px}
+.ol-legend{margin-top:var(--s3)}
+.ol-legend .lg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ol-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ol-item{border:1px solid var(--line);border-radius:var(--r);background:#00000038;padding:var(--s3);display:grid;gap:8px;border-left:4px solid var(--line2)}
+.ol-item.s-conf{border-left-color:#a6ff5c}
+.ol-item.s-rep{border-left-color:#78beff}
+.ol-item.s-rum{border-left-color:#ef8a6f;border-left-style:dashed}
+.ol-item h3{margin:0;font-size:clamp(20px,2.2vw,25px);line-height:1.15}
+.ol-item p{margin:0;color:var(--ink2);line-height:1.55;font-size:15.5px}
+.ol-item p b{color:var(--ink)}
+.ol-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.ol-src{font-size:13.5px;color:var(--ink2)}
+.ol-src a{color:var(--pink);font-weight:600;overflow-wrap:anywhere}
+.ol-tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line2);display:grid;gap:18px}
+.ol-tl li{position:relative}
+.ol-tl li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid #0a0a0b}
+.ol-tl li.rum::before{background:#ef8a6f}
+.ol-tl li.rep::before{background:#78beff}
+.ol-tl time{display:block;font:700 13px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.ol-tl h3{margin:2px 0 6px;font-size:21px;line-height:1.15}
+.ol-tl p{margin:0;color:var(--ink2);line-height:1.5;font-size:15px}
+.ol-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.ol-table{width:100%;border-collapse:collapse;font-size:15px}
+.ol-table th,.ol-table td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.ol-table th{font:700 12.5px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ol-table td b{color:var(--ink)}
+.ol-table a{color:var(--pink);font-weight:600}
+.ol-note{margin:var(--s3) 0 0;font-size:14.5px;color:var(--ink2);border-left:2px solid var(--acc);padding-left:12px;line-height:1.5}
+.ol-note b{color:var(--ink)}
+.ol-faq details{border:1px solid var(--line);border-radius:12px;background:#00000038;padding:0 var(--s3);margin-bottom:10px}
+.ol-faq summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--ink);min-height:44px}
+.ol-faq details p{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ol-srcs{margin:0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ol-srcs li{font-size:14.5px;color:var(--ink2);line-height:1.45;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#00000038}
+.ol-srcs a{color:var(--pink);font-weight:600;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .ol-status,.ol-srcs{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ .ol-table thead{display:none}
+ .ol-table,.ol-table tbody,.ol-table tr,.ol-table td{display:block;width:100%}
+ .ol-table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 4px;background:#00000038}
+ .ol-table td{border-bottom:0;padding:6px 10px}
+ .ol-table td::before{content:attr(data-l);display:block;font:700 11.5px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+}

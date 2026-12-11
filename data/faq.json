@@ -401,8 +401,8 @@
    "id": "online",
    "q": "Is GTA 6 Online out?",
    "a": "No. Rockstar calls GTA VI \"a single-player experience\" and hasn't announced an online mode or date, so it's TBA. On December 9, 2026, Kotaku reported, citing unnamed sources, that the online mode is likely to arrive around summer 2027 or later. Rockstar has not announced this, so treat it as an unconfirmed report.",
-   "u": "dlc.html#online",
-   "p": "DLC & GTA Online",
+   "u": "online.html#status",
+   "p": "GTA 6 Online Hub",
    "k": "online multiplayer gta online out release date when online coming",
    "label": "unconfirmed"
   },
@@ -801,6 +801,48 @@
    "p": "Skills & Stats guide",
    "k": "permanent stat boost boosts max health stamina focus hidden missions shirley rum final flush mushroom trip strawberry ufo circles of hell project rumba",
    "label": "spoiler"
+  },
+  {
+   "id": "online-when",
+   "q": "When is GTA 6 Online coming out?",
+   "a": "No release date has been announced. Reports point to 2027: Bloomberg reported in October 2026 that the online component is expected in 2027, and on December 9, 2026 Kotaku reported, citing unnamed sources, that it likely won't arrive until summer 2027 or later, possibly as a beta. None of this is a Rockstar announcement.",
+   "u": "online.html#reported",
+   "p": "GTA 6 Online Hub",
+   "k": "when online coming release date online mode multiplayer 2027 summer online launch",
+   "label": "unconfirmed"
+  },
+  {
+   "id": "online-ps-plus",
+   "q": "Will GTA 6 Online need PS Plus?",
+   "a": "Rockstar hasn't said whether a future online mode would need PlayStation Plus or Game Pass. For the story you don't need PS Plus: PlayStation lists GTA VI as \"Offline play enabled\" and \"1 player\".",
+   "u": "online.html#platforms",
+   "p": "GTA 6 Online Hub",
+   "k": "ps plus playstation plus subscription online game pass need online multiplayer"
+  },
+  {
+   "id": "online-carry-over",
+   "q": "Will my story progress carry over to GTA 6 Online?",
+   "a": "Rockstar hasn't announced an online mode, and hasn't said whether story progress, or GTA Online characters, money or cars, will carry over to one. Nothing has been promised or ruled out.",
+   "u": "online.html#carryover",
+   "p": "GTA 6 Online Hub",
+   "k": "carry over transfer story progress gta online character money cars online mode"
+  },
+  {
+   "id": "online-price",
+   "q": "Will GTA 6 Online cost extra?",
+   "a": "Rockstar hasn't announced a price or said whether an online mode would be included with the game. A viral alleged leak claims it will be sold on its own for $40, but Forbes calls that leak unlikely to be legitimate.",
+   "u": "online.html#rumors",
+   "p": "GTA 6 Online Hub",
+   "k": "online price cost extra standalone 40 dollars free included online mode",
+   "label": "unverified"
+  },
+  {
+   "id": "online-crossplay",
+   "q": "Will GTA 6 Online have crossplay?",
+   "a": "Not announced. GTA VI has no online play today, and Rockstar hasn't said whether a future online mode will support crossplay or which platforms it will be on.",
+   "u": "online.html#platforms",
+   "p": "GTA 6 Online Hub",
+   "k": "crossplay cross play ps5 xbox online together friends multiplayer"
   }
  ]
 }
