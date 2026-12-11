@@ -29,6 +29,10 @@ function load(){var s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}c
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
 var wallPath=function(id,w,ext){return 'assets/img/v2/'+id+'-'+w+'.'+(ext||'webp')};
+/* wallpaper files: kind 'land' = existing 16:9 v2 image, 'port' = portrait crop in phone-walls, 'svg' = Gatorline original vector */
+function wFull(w){return w.kind==='port'?'assets/img/phone-walls/'+w.id+'-720.webp':w.kind==='svg'?'assets/img/phone-walls/'+w.id+'.svg':wallPath(w.id,1600)}
+function wThumb(w){return w.kind==='port'?'assets/img/phone-walls/'+w.id+'-240.webp':w.kind==='svg'?'assets/img/phone-walls/'+w.id+'.svg':wallPath(w.id,640)}
+function wGlow(w){return w.kind==='port'?'assets/img/phone-walls/'+w.id+'-240.webp':w.kind==='svg'?'assets/img/phone-walls/'+w.id+'.svg':wallPath(w.id,640)}
 
 /* ---------- clock ---------- */
 function tick(){var d=new Date(),t=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).replace(/\s?(AM|PM)$/i,'');
@@ -39,8 +43,11 @@ tick();setInterval(tick,20000);
 /* ---------- customization controls ---------- */
 function buildControls(host){
   var p=host.dataset.ctlHost,h='';
-  h+='<div class="ctl"><fieldset><legend>Wallpaper</legend><div class="walls">'+WALLS.map(function(w){
-    return '<label><input type="radio" name="wall-'+p+'" value="'+w.id+'" data-k="wall"><span class="wp"><img src="'+wallPath(w.id,640)+'" alt="" loading="lazy" decoding="async" width="640" height="360" style="object-position:'+w.pos+' 50%"><em>'+esc(w.label)+'</em></span><span class="ph-sr">'+esc(w.label)+' wallpaper</span></label>'}).join('')+'</div></fieldset></div>';
+  h+='<div class="ctl wctl"><div class="whead"><h3 id="wl-'+p+'">Wallpaper</h3><button type="button" class="btn btn-sm" data-act="shuffle" aria-label="Shuffle wallpaper">Shuffle</button></div><p class="wnow" data-wall-now></p>';
+  (CFG.cats||['All']).forEach(function(cat){var list=WALLS.filter(function(w){return !CFG.cats||w.cat===cat});if(!list.length)return;
+    h+='<fieldset class="wgroup"><legend>'+esc(cat)+(cat==='Gatorline originals'?' <small>made by Gatorline</small>':'')+'</legend><div class="walls">'+list.map(function(w){
+      return '<label><input type="radio" name="wall-'+p+'" value="'+w.id+'" data-k="wall"><span class="wp"><img data-src="'+wThumb(w)+'" alt="" loading="lazy" decoding="async" width="240" height="499" style="object-position:'+(w.pos||'50%')+' 50%"><em>'+esc(w.label)+'</em></span><span class="ph-sr">'+esc(w.label)+' wallpaper</span></label>'}).join('')+'</div></fieldset>'});
+  h+='</div>';
   h+='<div class="ctl"><fieldset><legend>Case color</legend><div class="cases">'+CASES.map(function(c){
     return '<label><input type="radio" name="case-'+p+'" value="'+c[0]+'" data-k="cs"><span class="sw" style="--c:'+c[0]+'"></span><span class="ph-sr">'+c[1]+'</span></label>'}).join('')+
     '<label class="custom"><input type="color" data-k="cscustom" aria-label="Pick a custom case color" value="#1a1a1d"><span>Custom</span></label></div></fieldset></div>';
@@ -50,15 +57,22 @@ function buildControls(host){
   h+='<div class="ctl"><div class="ctl-actions"><button type="button" class="btn btn-acc" data-act="test">Send test notification</button><button type="button" class="btn" data-act="reset">Reset to defaults</button></div><p class="ctl-msg" role="status" data-msg></p></div>';
   host.innerHTML=h}
 $$('[data-ctl-host]').forEach(buildControls);
+/* thumbnails load only when the picker is on screen (or its Settings app is opened) */
+var lazyIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target;i.src=i.dataset.src;i.removeAttribute('data-src');lazyIO.unobserve(i)}})},{rootMargin:'150px'}):null;
+function watchThumbs(root){$$('img[data-src]',root||document).forEach(function(i){
+    if(!root){var host=i.closest('[data-ctl-host]');if(host&&getComputedStyle(host).display==='none')return;var app=i.closest('.app');if(app&&!app.classList.contains('is-on'))return}
+    if(lazyIO)lazyIO.observe(i);else{i.src=i.dataset.src;i.removeAttribute('data-src')}})}
+watchThumbs();
 function msg(t){$$('[data-msg]').forEach(function(m){m.textContent=t});}
 function applyState(){
   var w=WALLS.filter(function(x){return x.id===state.wall})[0]||WALLS[0],img=$('#wall');
   if(img.dataset.id!==w.id){img.dataset.id=w.id;img.classList.add('swap');
-    var n=new Image();n.onload=n.onerror=function(){img.src=wallPath(w.id,1600);img.style.objectPosition=w.pos+' 50%';img.classList.remove('swap')};n.src=wallPath(w.id,1600);
-    if(RM.matches){img.src=wallPath(w.id,1600);img.style.objectPosition=w.pos+' 50%';img.classList.remove('swap')}}
-  document.querySelector('.ph').style.setProperty('--ph-glow','url("'+wallPath(w.id,640)+'")');
+    var n=new Image();n.onload=n.onerror=function(){img.src=wFull(w);img.style.objectPosition=(w.pos||'50%')+' 50%';img.classList.remove('swap')};n.src=wFull(w);
+    if(RM.matches){img.src=wFull(w);img.style.objectPosition=(w.pos||'50%')+' 50%';img.classList.remove('swap')}}
+  document.querySelector('.ph').style.setProperty('--ph-glow','url("'+wGlow(w)+'")');
   phone.style.setProperty('--case',state.cs);
   $$('[data-k=wall]').forEach(function(i){i.checked=i.value===state.wall});
+  $$('[data-wall-now]').forEach(function(e){e.textContent='Now: '+w.label+(w.cat?' · '+w.cat:'')});
   var preset=CASES.some(function(c){return c[0]===state.cs});
   $$('[data-k=cs]').forEach(function(i){i.checked=i.value===state.cs});
   $$('[data-k=cscustom]').forEach(function(i){i.value=state.cs});
@@ -73,7 +87,7 @@ document.addEventListener('change',function(e){var t=e.target,k=t.dataset&&t.dat
   save();applyState();msg('Saved on this device.')});
 document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.k==='cscustom'){state.cs=t.value.toLowerCase();phone.style.setProperty('--case',state.cs)}});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ctl-host] [data-act]');if(!b)return;var a=b.dataset.act;
-  if(a==='ring')playRing();else if(a==='notif')playNotif();else if(a==='test')testNotification();
+  if(a==='shuffle'){shuffleWall()}else if(a==='ring')playRing();else if(a==='notif')playNotif();else if(a==='test')testNotification();
   else if(a==='reset'){state={wall:DEF.wall,cs:DEF.cs,ring:DEF.ring,notif:DEF.notif,saved:[],fit:false};try{localStorage.removeItem(KEY)}catch(x){}applyState();renderFeed();msg('Reset to defaults. Saved posts were cleared too.')}});
 applyState();
 
@@ -115,6 +129,8 @@ function play(kind,type){if(kind==='off')return;var c=actx();if(!c)return;stopSo
     else if(kind==='pop'){voice(c,g,t,720,.14,{to:220,gain:.3,att:.004});len=.3}
     else{voice(c,g,t,987.77,.35,{gain:.22});voice(c,g,t+.16,739.99,.5,{gain:.2});len=.8}}
   cur={g:g,to:setTimeout(stopSound,len*1000)}}
+function shuffleWall(){var pool=WALLS.filter(function(w){return w.id!==state.wall});state.wall=pool[Math.floor(Math.random()*pool.length)].id;save();applyState();
+  var w=WALLS.filter(function(x){return x.id===state.wall})[0];msg('Shuffled to '+w.label+'.')}
 function playRing(){play(state.ring,'ring')}
 function playNotif(){play(state.notif,'notif')}
 
@@ -133,7 +149,7 @@ function openApp(id,from){var a=appEl(id);if(!a||openId===id)return;if(openId)cl
   a.inert=false;a.removeAttribute('aria-hidden');openId=id;openFrom=from||null;
   void a.offsetWidth;a.classList.add('is-on');scr.classList.add('app-open');
   $('.ph-home',scr).inert=true;
-  if(id==='feed')showFeed();if(id==='contacts')showContacts();if(id==='camera')camInit();
+  if(id==='feed')showFeed();if(id==='contacts')showContacts();if(id==='camera')camInit();if(id==='settings')watchThumbs($('#app-settings'));
   setTimeout(function(){var h=$('h2',a);if(h&&openId===id)h.focus({preventScroll:true})},RM.matches?0:380)}
 function closeApp(quick){if(!openId)return;var id=openId,a=appEl(id),from=openFrom;openId=null;
   a.classList.remove('is-on');scr.classList.remove('app-open');a.inert=true;
