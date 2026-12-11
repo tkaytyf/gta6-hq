@@ -438,3 +438,5 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
 
 /* ===== ux-polish loader: Spotlight search, My Gatorline drawer, hero depth (js/ux-polish.js) ===== */
 (function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/app\.js(\?.*)?$/,'js/ux-polish.js'):'js/ux-polish.js',s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s)})();
+/* ===== holiday loader: December-only Santa hat, snow and holiday links (js/holiday.js). Does nothing outside December. ===== */
+(function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/app\.js(\?.*)?$/,'js/holiday.js'):'js/holiday.js',s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s)})();
