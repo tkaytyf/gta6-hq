@@ -720,6 +720,46 @@
    "p": "GTA 6 Outfits",
    "k": "tommy vercetti shirt hawaiian teal palms vice city easter egg outfit",
    "label": "reported"
+  },
+  {
+   "id": "ps5-performance-mode",
+   "q": "Does GTA 6 have a performance mode or 60 fps on PS5?",
+   "a": "No. GTA 6 targets 30 fps on PS5 and PS5 Pro, and the Settings menu has no performance or quality mode. The PS5 Pro’s PSSR upscaling and ray-traced shadows turn on automatically.",
+   "u": "ps5-settings.html",
+   "p": "Best PS5 Settings",
+   "k": "performance mode 60 fps 60fps frame rate graphics mode quality mode ps5 pro fps"
+  },
+  {
+   "id": "ps5-motion-blur",
+   "q": "How do I turn off motion blur in GTA 6?",
+   "a": "Pause, open Settings, go to the Display tab and lower Motion Blur Strength (under Visual Effects) from its default of 3 to 0. Some players keep 1 or 2 if the 30 fps picture feels choppy.",
+   "u": "ps5-settings.html",
+   "p": "Best PS5 Settings",
+   "k": "motion blur turn off disable blurry blur strength"
+  },
+  {
+   "id": "ps5-targeting",
+   "q": "What is the best targeting or aim assist mode in GTA 6?",
+   "a": "Most guides keep Targeting on Partial with Aim Assist Strength at 4. Lock-On is the easiest, and Free Aim turns lock-on off for a harder game.",
+   "u": "ps5-settings.html",
+   "p": "Best PS5 Settings",
+   "k": "targeting aim assist lock on partial free aim best aim settings"
+  },
+  {
+   "id": "ps5-minimap",
+   "q": "How do I keep the minimap on screen all the time in GTA 6?",
+   "a": "In Settings, go to the UI tab, then Navigation, and set Minimap to On. The default, Dynamic, only shows it when gameplay needs it or when you press Down on the D-pad.",
+   "u": "ps5-settings.html",
+   "p": "Best PS5 Settings",
+   "k": "minimap always on keep minimap dynamic ui navigation"
+  },
+  {
+   "id": "ps5-fov",
+   "q": "Does GTA 6 have a field of view (FOV) setting?",
+   "a": "No FOV slider has been found in GTA 6’s Camera tab. Camera height is the closest option: set Height (On Foot) or Height (All Vehicles) to High to see more around you.",
+   "u": "ps5-settings.html",
+   "p": "Best PS5 Settings",
+   "k": "fov field of view camera height zoom"
   }
  ]
 }
