@@ -18,8 +18,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gatorlinehq.com/tracker.html#app","name":"GTA 6 100% Completion Tracker","url":"https://gatorlinehq.com/tracker.html","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free GTA 6 100% tracker: tick off 91 story missions, 55 PS5 trophies, the 100% checklist, side missions and collectibles. Spoiler-safe, saved on your device.","image":"https://gatorlinehq.com/assets/img/v2/og/tracker-v3.jpg","dateModified":"2026-12-10","publisher":{"@type":"Organization","@id":"https://gatorlinehq.com/#org","name":"Gatorline","url":"https://gatorlinehq.com/"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI","gamePlatform":["PlayStation 5","Xbox Series X|S"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gatorlinehq.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://gatorlinehq.com/tools.html"},{"@type":"ListItem","position":3,"name":"100% Completion Tracker","item":"https://gatorlinehq.com/tracker.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the 100% checklist in GTA 6?","acceptedAnswer":{"@type":"Answer","text":"It only shows up after the credits, at Progress › Stats › 100% Completion. Everything you do during the story already counts, and nothing on the list is missable (PowerPyx)."}},{"@type":"Question","name":"How many missions are in GTA 6?","acceptedAnswer":{"@type":"Answer","text":"PC Gamer counts 91 story missions across five chapters: 22, 11, 26, 25 and 7. Other sites list up to 119 because they count phone calls and optional steps as missions too."}},{"@type":"Question","name":"Are there missable trophies in GTA 6?","acceptedAnswer":{"@type":"Answer","text":"No. PowerPyx lists 0 missable trophies. The Chapter 1 balcony meditation was flagged early on, but it isn't needed for Positive Mental Attitude. A few optional side missions can be missed, and the tracker flags them."}},{"@type":"Question","name":"Is my progress saved online?","acceptedAnswer":{"@type":"Answer","text":"No. Your ticks are saved in this browser on this device only. There's no account and nothing is sent anywhere. Use Export or a share code to move your progress to another device."}}]}]}</script>
 <link rel="preload" href="assets/fonts/BigShouldersDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="tracker.css?v=3">
-<style>.tk-page{background:#0a0a0b}</style>
+<link rel="stylesheet" href="tracker.css?v=4">
+<style>.tk-page{background:#0a0a0d}</style>
 </head>
 <body class="hub-tools tk-page" data-page="tracker">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,23 +37,20 @@
 <header class="tk-hero">
   <div class="tk-wrap tk-head">
     <nav class="tk-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="tools.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">100% Tracker</span></nav>
-    <div class="tk-titlerow">
-      <h1 class="tk-h1"><span>GTA 6</span> <span><em>100%</em> Tracker</span></h1>
-      <p class="tk-priv"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Saved locally · No account</p>
-    </div>
-    <p class="tk-lead">Story, trophies, the 100% checklist and collectibles in one spoiler-safe list. <span class="tk-upd">Updated <time datetime="2026-12-10">Dec 10, 2026</time></span></p>
+    <h1 class="tk-h1"><span>GTA 6</span> <span><em>100%</em> Tracker</span></h1>
+    <p class="tk-lead">Missions, trophies, the 100% checklist and collectibles. Spoilers stay hidden.</p>
+    <p class="tk-metaline"><span class="tk-priv"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Saved on this device</span><span class="tk-upd">Updated <time datetime="2026-12-10">Dec 10, 2026</time></span></p>
   </div>
 </header>
 
 <div class="tk-wrap">
-  <div class="tk-board">
-    <section class="tk-panel tk-overall" aria-label="Overall progress">
+  <section class="tk-board" aria-label="Your progress">
+    <div class="tk-overall">
       <div class="tk-hring" role="group" aria-label="Overall progress"><span class="tk-ring" id="tk-ring-all" data-ring="all"></span><span class="tk-hring-t"><b>Overall</b><span id="tk-all-sum">0 done</span></span></div>
       <div class="tk-obar" aria-hidden="true"><i id="tk-obar"></i></div>
-      <p class="tk-onote">Story, trophies, 100% checklist, side content and collectibles combined.</p>
-    </section>
-    <section class="tk-panel tk-progress" aria-labelledby="tk-rings-h"><h2 class="tk-k" id="tk-rings-h">Your progress</h2><div class="tk-rings" id="tk-rings"></div></section>
-  </div>
+    </div>
+    <div class="tk-progress"><h2 class="tk-k" id="tk-rings-h">Your progress</h2><div class="tk-rings" id="tk-rings"></div></div>
+  </section>
   <div class="tk-dash">
     <section class="tk-panel tk-next" id="tk-next" aria-live="polite"></section>
     <section class="tk-panel tk-miss" id="tk-miss"></section>
@@ -110,7 +107,7 @@
 </footer>
 <a class="totop" href="#main" aria-label="Back to top">↑</a>
 <script src="js/hq-data.js" defer></script><script src="app.js" defer></script>
-<script src="js/tracker-data.js" defer></script><script src="tracker.js?v=3" defer></script>
+<script src="js/tracker-data.js" defer></script><script src="tracker.js?v=4" defer></script>
 <script data-goatcounter="https://gatorline.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
