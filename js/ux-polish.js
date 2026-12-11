@@ -242,6 +242,7 @@ function init(){trackPage();mountButtons();pxSync();
   },true);
   W.addEventListener('storage',function(e){if(openLayer==='dr'&&(!e.key||ours(e.key)))renderDrawer();paintHeaderBtn()});
   W.addEventListener('pageshow',function(e){if(e.persisted){trackPage();paintHeaderBtn()}});
-  W.GLUX={openSearch:openSpotlight,openDrawer:openDrawer}}
+  W.GLUX={openSearch:openSpotlight,openDrawer:openDrawer,summary:function(){var st=TOOLS.map(toolStatus);return{bookmarks:bmList(),recent:list(K_RP),started:st.filter(function(x){return x.on}).length,total:st.length,streak:streakInfo()}}};
+  try{W.dispatchEvent(new Event('glux:ready'))}catch(e){}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 })();
