@@ -113,7 +113,7 @@ if($('#roll')&&H.challenge){const C=H.challenge,pick=a=>a[Math.floor(Math.random
  const roll=()=>{cur={who:pick(C.who),rule:pick(C.rule),goal:pick(C.goal),twist:pick(C.twist)};$('#roll-card').innerHTML=`<p class="cat c-gold">What would Lucia do?</p><dl><div><dt>Who</dt><dd>${esc(cur.who)}</dd></div><div><dt>Rule</dt><dd>${esc(cur.rule)}</dd></div><div><dt>Goal</dt><dd>${esc(cur.goal)}</dd></div><div><dt>Twist</dt><dd>${esc(cur.twist)}</dd></div></dl>`};
  $('#roll').onclick=roll;$('#roll-copy').onclick=()=>copy(`Gatorline challenge: ${cur.who}. ${cur.rule}. Goal: ${cur.goal}. Twist: ${cur.twist}.`);roll()}
 // ---- rank card (canvas)
-if($('#rk-canvas')){const cv=$('#rk-canvas'),x=cv.getContext('2d');const img=new Image();img.src='assets/hero-lucia-jason.jpg';
+if($('#rk-canvas')){const cv=$('#rk-canvas'),x=cv.getContext('2d');const img=new Image();img.src='assets/rank-card-bg.jpg';
  const draw=()=>{const g=id=>$('#rk-'+id).value,F='"Barlow Condensed", "Arial Narrow", sans-serif';x.fillStyle='#0b0b0c';x.fillRect(0,0,1200,630);
   const pg=x.createLinearGradient(560,0,1200,630);pg.addColorStop(0,'#2a2522');pg.addColorStop(1,'#141414');x.fillStyle=pg;x.fillRect(560,0,640,630);
   if(img.complete&&img.naturalWidth)x.drawImage(img,560,630-358,640,358);

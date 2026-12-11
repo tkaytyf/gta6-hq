@@ -1,6 +1,6 @@
 // Gatorline service worker. Precache the app shell only; pages are network-first and
 // everything else (images, page scripts, vendor files) is cached the first time it loads.
-const V='gl-v16-photos-1',RT=V+'-rt',RT_MAX=80,TC='gl-map-tiles-1',
+const V='gl-v17-dedupe-1',RT=V+'-rt',RT_MAX=80,TC='gl-map-tiles-1',
 PRE=["./","index.html","offline.html","styles.css","app.js","data.js","js/hq-data.js","manifest.webmanifest","assets/favicon.svg","assets/fonts/BigShouldersDisplay.woff2","assets/fonts/Manrope.woff2","garage.html","garage.css","js/garage.js","tracker.html","tracker.css","tracker.js","js/tracker-data.js","js/map.js","js/map-data.js","assets/vendor/leaflet/leaflet.js","assets/vendor/leaflet/leaflet.css","ask.html","ask.js","ask.css","data/faq.json","search-index.json","wildlife.html","wildlife.css","wildlife.js","ps5-settings.html","ps5-settings.css","ps5-settings.js","photo-spots.html","photo-spots.css","photo-spots.js"];
 const trim=(name,max)=>caches.open(name).then(c=>c.keys().then(ks=>ks.length>max?Promise.all(ks.slice(0,ks.length-max).map(k=>c.delete(k))):0));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});

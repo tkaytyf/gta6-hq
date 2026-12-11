@@ -16,7 +16,7 @@ var CFG=JSON.parse($('#ph-cfg').textContent),WALLS=CFG.walls;
 var CASES=[['#1a1a1d','Obsidian'],['#3a3d42','Graphite'],['#ff9a4a','Sunset orange'],['#2fb6a8','Lagoon teal'],['#d4457a','Flamingo pink'],['#4a7c59','Swamp green'],['#e8e2d4','Bone']];
 var RINGS=[['chime','Gator Chime'],['pulse','Neon Pulse'],['bell','Swamp Bell'],['classic','Old Line'],['off','Silent']];
 var NOTIFS=[['ping','Ping'],['pop','Pop'],['drip','Drip'],['off','Silent']];
-var KEY='gl-phone-v1',DEF={wall:'hero',cs:'#1a1a1d',ring:'chime',notif:'ping',saved:[],fit:false};
+var KEY='gl-phone-v1',DEF={wall:'ph-cheetah',cs:'#1a1a1d',ring:'chime',notif:'ping',saved:[],fit:false};
 var state=load();
 function load(){var s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   var o={wall:DEF.wall,cs:DEF.cs,ring:DEF.ring,notif:DEF.notif,saved:[],fit:s.fit===true};
