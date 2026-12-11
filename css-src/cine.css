@@ -287,3 +287,11 @@ body:not(:has(.header)) main:has(.w-word){padding:clamp(72px,18vh,160px) 20px 40
    visible area. The negative margin keeps the header out of the layout, exactly as
    when it was fixed, so every page looks the same. */
 header.pills{position:-webkit-sticky;position:sticky;top:0;margin-bottom:calc(-1 * var(--hdr))}
+
+/* ==== Affiliate links (prepared Dec 10, 2026; no affiliate links live yet) ====
+   Usage: <a class="aff" href="..." rel="sponsored nofollow noopener" target="_blank">Product name<span class="aff-tag">affiliate</span></a>
+   The tag text is real text in the HTML, so screen readers and search engines see the label. */
+a.aff{text-decoration-thickness:1px}
+.aff-tag{display:inline-block;margin-left:6px;padding:3px 7px 2px;border:1px solid #ff9a4a8c;border-radius:999px;background:#ff9a4a1a;color:var(--c-acc);font:600 10px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;vertical-align:middle;white-space:nowrap}
+.aff-stmt{border-left:3px solid var(--c-acc);padding:4px 0 4px var(--s2);color:var(--c-text)!important;font-size:clamp(18px,2.2vw,24px);line-height:1.35}
+.aff-stmt b{font-weight:700}
