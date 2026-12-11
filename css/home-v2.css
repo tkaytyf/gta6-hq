@@ -6,11 +6,6 @@
 
 /* ---------- hero ---------- */
 .hv-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(780px,calc(100svh - 64px));padding:calc(64px + 72px) var(--hv-side) clamp(44px,7vh,76px);background:#050506}
-.hv-hero picture{position:absolute;inset:0;z-index:-3;overflow:hidden}
-.hv-hero .hv-hero-img{width:100%;height:100%;object-fit:cover;object-position:62% 42%}
-.hv-scrim{position:absolute;inset:0;z-index:-2;background:
- radial-gradient(90% 80% at 12% 70%,rgba(5,5,6,.9) 0%,rgba(5,5,6,.62) 42%,rgba(5,5,6,.1) 78%),
- linear-gradient(180deg,rgba(5,5,6,.7) 0%,rgba(5,5,6,.1) 24%,rgba(5,5,6,.2) 52%,rgba(10,10,11,.96) 92%,#0a0a0b 100%)}
 .hv-hero-in{width:100%;max-width:var(--hv-max);margin:0 auto;position:relative;z-index:2}
 .hv-kick{margin:0 0 16px;font:600 11.5px/1.3 var(--f-sans,Manrope,sans-serif);letter-spacing:.22em;text-transform:uppercase;color:var(--hv-gold2);text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .homev2 .hv-h1{margin:0 0 28px;font:800 clamp(54px,8.2vw,124px)/.86 var(--f-display,"Big Shoulders Display",sans-serif);letter-spacing:-.01em;text-transform:uppercase;color:#fff!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:0 2px 40px rgba(0,0,0,.5)}
@@ -19,7 +14,6 @@
 .hv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:18px 0 0;font:500 13px/1.4 var(--f-sans,Manrope,sans-serif);letter-spacing:.04em;color:var(--hv-ink2);text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .hv-meta a{color:var(--hv-ink2);text-decoration:none}.hv-meta a:hover{color:var(--hv-gold2)}
 .hv-meta i{font-style:normal;color:var(--hv-ink3)}
-.hv-cred{position:absolute;right:var(--hv-side);bottom:14px;margin:0;color:rgba(255,255,255,.42);font:500 11px/1 var(--f-sans,Manrope,sans-serif);letter-spacing:.06em;z-index:2}
 
 /* search */
 .hv-search{position:relative;max-width:640px;z-index:5}
@@ -133,15 +127,12 @@ a.hv-spot:hover .hv-spot-img img{transform:scale(1.03)}
 }
 @media (max-width:640px){
  .hv-hero{min-height:min(600px,calc(100svh - 150px));padding-top:calc(64px + 56px);padding-bottom:36px}
- .hv-hero .hv-hero-img{object-position:80% 30%}
- .hv-scrim{background:linear-gradient(180deg,rgba(5,5,6,.55) 0%,rgba(5,5,6,.05) 26%,rgba(5,5,6,.35) 48%,rgba(8,8,9,.93) 80%,#0a0a0b 100%)}
  .hv-kick{font-size:10.5px;letter-spacing:.18em;margin-bottom:12px}
  .homev2 .hv-h1{font-size:clamp(52px,16vw,72px);margin-bottom:22px}
  .hv-field{height:54px;padding:0 6px 0 16px;gap:10px;border-radius:12px}
  .homev2 .hv-field input[type=search]{font-size:16px}
  .hv-kbd{display:none}
  .hv-go{width:42px;height:42px;padding:0;justify-content:center;border-radius:9px}.hv-go span{display:none}.hv-go-i{display:block}
- .hv-cred{display:none}
  .hv-meta{margin-top:16px;font-size:12.5px}
  .hv-drop-foot .hv-keys{display:none}
  .hv-res li a{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
@@ -170,21 +161,47 @@ a.hv-spot:hover .hv-spot-img img{transform:scale(1.03)}
 .hv-note{max-width:none;width:100%}
 .hv-patch .hv-t{max-width:34ch}.hv-patch .hv-s{max-width:64ch}
 
-/* ---------- December holiday hero (annual; html.gl-hol-hero is set by the head script in index.html + js/holiday.js, off on Jan 1 or when Holiday Mode is turned off) ---------- */
-.hv-hero .hv-hero-hol{display:none}
-.gl-hol-hero .hv-hero .hv-hero-hol{display:block}
-.gl-hol-hero .hv-hero .hv-hero-norm{display:none}
-.gl-hol-hero .hv-hero .hv-hero-hol .hv-hero-img{object-position:58% 50%}
-/* the snowy daytime photo is far brighter than the Gas Station night shot: obsidian scrim keeps the kicker, title, search and stats sharp while murals, lights, palm and the blue car stay visible up top */
-.gl-hol-hero .hv-scrim{background:
- linear-gradient(90deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.8) 26%,rgba(5,5,6,.5) 44%,rgba(5,5,6,.12) 60%,rgba(5,5,6,0) 74%),
- linear-gradient(180deg,rgba(5,5,6,.6) 0%,rgba(5,5,6,.05) 20%,rgba(5,5,6,0) 62%,rgba(8,8,9,.72) 86%,#0a0a0b 100%)}
-.gl-hol-hero .hv-kick{text-shadow:0 1px 3px rgba(0,0,0,.9),0 1px 16px rgba(0,0,0,.8)}
-.gl-hol-hero .homev2 .hv-h1{text-shadow:0 2px 4px rgba(0,0,0,.55),0 2px 36px rgba(0,0,0,.7)}
-.gl-hol-hero .hv-meta{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+/* ---------- no-banner dashboard header (v6): plain obsidian, 1px hairlines, no hero photo ---------- */
+.hv-hero.hv-dash{display:block;min-height:0;justify-content:flex-start;isolation:auto;padding:calc(var(--hdr,64px) + 40px) var(--hv-side) 26px;background:radial-gradient(70% 120% at 0% 0%,rgba(230,200,138,.045),rgba(10,10,11,0) 60%),var(--hv-bg);border-bottom:1px solid var(--hv-line)}
+.hv-dash .hv-kick{margin:0 0 12px;font-size:11.5px;letter-spacing:.22em;text-shadow:none}
+.homev2 .hv-dash .hv-h1{margin:0 0 22px;font-size:clamp(56px,6.4vw,92px);line-height:.88;text-shadow:none}
+.hv-dash .hv-search{max-width:none}
+.hv-dash .hv-field{height:58px;background:var(--hv-box);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.hv-dash .hv-field:focus-within{border-color:var(--hv-line2);box-shadow:0 0 0 3px rgba(230,200,138,.1)}
+.hv-dash .hv-meta{margin:14px 0 0;text-shadow:none}
+.hv-dash .hv-drop{background:#0d0d0f}
+.homev2 .hv-dash + .hv-tabs{padding-top:22px}
+.hv-dash + .hv-tabs .hv-tablist{margin-bottom:22px}
+/* desktop: one-line title so the tabs and the full first Explore card sit above the fold */
+@media (min-width:900px){
+ .homev2 .hv-dash .hv-h1 span{display:inline}
+ .homev2 .hv-dash .hv-h1 span+span{margin-left:.22em}
+}
 @media (max-width:640px){
- /* phones: the hero is portrait, so the photo sits as a banner across the top and fades into obsidian before the title block (keeps the palm, murals and blue car in frame instead of hiding them behind the text) */
- .gl-hol-hero .hv-hero .hv-hero-hol{bottom:auto;height:400px;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.5) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.5) 84%,transparent 100%)}
- .gl-hol-hero .hv-hero .hv-hero-hol .hv-hero-img{object-position:56% 50%}
- .gl-hol-hero .hv-scrim{background:linear-gradient(180deg,rgba(5,5,6,.55) 0%,rgba(5,5,6,.02) 22%,rgba(5,5,6,.05) 40%,rgba(6,6,7,.5) 62%,rgba(8,8,9,.9) 80%,#0a0a0b 100%)}
+ .hv-hero.hv-dash{min-height:0;padding:calc(var(--hdr,64px) + 22px) var(--hv-side) 18px}
+ .hv-dash .hv-kick{font-size:10.5px;letter-spacing:.18em;margin-bottom:10px}
+ .homev2 .hv-dash .hv-h1{font-size:clamp(50px,15vw,64px);margin-bottom:18px}
+ .hv-dash .hv-field{height:54px}
+ .hv-dash .hv-meta{margin-top:12px}
+ .homev2 .hv-dash + .hv-tabs{padding-top:16px}
+ .hv-dash + .hv-tabs .hv-tablist{margin-bottom:16px}
+}
+/* breaking-news strip (fixed under the header, 44px) : keep the eyebrow clear of it */
+html:has(.breaking) .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 44px + 30px)}
+@media (max-width:640px){html:has(.breaking) .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 44px + 16px)}}
+/* phones: compact header + tighter map spotlight so the whole first Explore card clears the bottom tab bar */
+@media (max-width:640px){
+ .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 16px);padding-bottom:14px}
+ html:has(.breaking) .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 44px + 12px)}
+ .hv-dash .hv-kick{margin-bottom:8px}
+ .homev2 .hv-dash .hv-h1{font-size:clamp(46px,13.6vw,56px);margin-bottom:14px}
+ .hv-dash .hv-field{height:52px}
+ .hv-dash .hv-meta{margin-top:10px}
+ .homev2 .hv-dash + .hv-tabs{padding-top:12px}
+ .hv-dash + .hv-tabs .hv-tablist{margin-bottom:12px}
+ .hv-dash + .hv-tabs .hv-tab{height:40px}
+ #hubs .hv-spot .hv-spot-img{aspect-ratio:2.12/1}
+ #hubs .hv-spot .hv-spot-txt{padding:14px 18px 16px;gap:6px}
+ #hubs .hv-spot .hv-t{margin-top:4px}
+ #hubs .hv-spot .hv-cta{margin-top:6px}
 }
