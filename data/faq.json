@@ -861,6 +861,46 @@
    "k": "crossplay cross play ps5 xbox online together friends multiplayer"
   },
   {
+   "id": "cheats-exist",
+   "q": "Does GTA 6 have cheat codes?",
+   "a": "Yes. GTA 6 has 61 cheats on PS5 and Xbox, but each is locked until you finish the main story and complete that cheat's unlock challenge. You enter them as D-pad codes on the phone.",
+   "u": "cheat-codes.html#finder",
+   "p": "GTA 6 cheat codes",
+   "k": "cheats cheat codes does gta 6 have cheats ps5 xbox 61 cheats d-pad code"
+  },
+  {
+   "id": "cheats-enter",
+   "q": "How do you enter cheats in GTA 6?",
+   "a": "Press D-pad Up to open the phone, hold L1 and press R1 (LB and RB on Xbox), then enter the D-pad sequence. The cheat must already be unlocked in Progress > Cheats.",
+   "u": "cheat-codes.html#how",
+   "p": "GTA 6 cheat codes",
+   "k": "enter cheats use cheats how to cheat phone l1 r1 lb rb d-pad"
+  },
+  {
+   "id": "cheats-trophies",
+   "q": "Do cheats disable trophies and saving in GTA 6?",
+   "a": "Yes. Saving, PS5 trophies and Xbox achievements are off for the session once a cheat is active. Save manually first, then reload that save to get them back.",
+   "u": "cheat-codes.html#safety",
+   "p": "GTA 6 cheat codes",
+   "k": "cheats trophies achievements saving disable platinum save first"
+  },
+  {
+   "id": "cheats-money",
+   "q": "Is there a money cheat in GTA 6?",
+   "a": "Only one: Up, Right, Down, Left, Up, Left, Down, Right gives $250,000. You cannot save the cash, and there is no unlimited money cheat.",
+   "u": "cheat-codes.html#c-money-250k",
+   "p": "GTA 6 cheat codes",
+   "k": "money cheat 250000 cash cheat infinite money unlimited money"
+  },
+  {
+   "id": "cheats-godmode",
+   "q": "Is there a god mode cheat or cheat phone number in GTA 6?",
+   "a": "No to both. IGN says there is no invincibility cheat and no cheat phone numbers. Every cheat is a D-pad code entered with the phone open.",
+   "u": "cheat-codes.html#fakes",
+   "p": "GTA 6 cheat codes",
+   "k": "god mode invincibility phone numbers cheat numbers fake cheats hoax"
+  },
+  {
    "id": "profit-calculator",
    "q": "What is the fastest way to make money in GTA 6 per hour?",
    "a": "Outlets report bank vaults as the biggest earner at $65,000 to $205,000 each, unlocking at the end of Chapter 4. Before that, Chapter 3 jewelry stores, small banks and back-door robberies pay best. Our Profit/Hour Calculator ranks every method for Solo or crew play, using run times you can edit.",
