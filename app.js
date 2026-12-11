@@ -435,3 +435,6 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
   addEventListener('appinstalled',function(){deferred=null;hide(true)});
   if(iosSafari()&&!standalone()){if(document.readyState==='complete')later('ios');else addEventListener('load',function(){later('ios')})}
 })();
+
+/* ===== ux-polish loader: Spotlight search, My Gatorline drawer, hero depth (js/ux-polish.js) ===== */
+(function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/app\.js(\?.*)?$/,'js/ux-polish.js'):'js/ux-polish.js',s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s)})();
