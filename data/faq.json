@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "note": "Answers written only from what Gatorline's own pages say. Each links to its source page.",
  "items": [
   {
@@ -116,6 +116,22 @@
    "p": "Properties & garages",
    "k": "safehouse safehouses house home apartment hotel where do you live base",
    "label": "spoiler"
+  },
+  {
+   "id": "mansion-locations",
+   "q": "Where are the mansions in GTA 6?",
+   "a": "Guides report Andrew Node's mansion (south Starfish Island) and Dante Fresh's mansion (west Starfish Island), the Vespucci Mansion on Vespucci Island off Neptune Circle, and a cream villa by the cove in west Capri. You can't buy any of them. They are places you raid, mostly for their garages. The exact mansion for the Burnished Alvino bike is disputed.",
+   "u": "mansion-locations.html#locations",
+   "p": "GTA 6 mansion locations",
+   "k": "mansion mansions estate villa starfish island vespucci mansion andrew node dante fresh capri where are the mansions"
+  },
+  {
+   "id": "mansion-vespucci",
+   "q": "Where is the Vespucci Mansion in GTA 6?",
+   "a": "On the west side of Vespucci Island in the Rialto Islands, off Neptune Circle. It is an illegal operation with four Key Valuables: the Kingpin Heathen assault rifle, two cash safes and the Progen Royal Ruby Emerus parked out front.",
+   "u": "mansion-locations.html#notes",
+   "p": "GTA 6 mansion locations",
+   "k": "vespucci mansion kingpin heathen royal ruby emerus neptune circle illegal operation"
   },
   {
    "id": "marked-bills",
