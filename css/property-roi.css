@@ -191,3 +191,9 @@
 .pr .pr-in input#pr-cash{min-height:0!important;height:100%!important;background:transparent!important;background-color:transparent!important;border:0!important;border-radius:0!important;padding:0!important}
 .pr input.pr-chk-i,.pr .pr-chk input{min-height:0!important;height:18px!important;width:18px!important;padding:0!important}
 .pr .pr-adjg select{min-height:40px}
+
+/* share card button */
+.pr-dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;border:1px solid #d8b87880;border-radius:11px;background:#d8b87814;color:var(--pr-gold2);font:700 12.5px/1 var(--pr-sans);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+.pr-dl:hover{background:#d8b87826}
+.pr-dl[aria-busy=true]{opacity:.7;cursor:progress}
+.pr-dl svg{flex:none}

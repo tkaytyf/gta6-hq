@@ -40,7 +40,7 @@
 <section id="planner" class="db tint-navy">
   <div class="db-head"><p class="cat c-peach">Planner</p><h2>Build your loadout</h2></div>
   <div class="db-body"><form class="fgrid lo" id="lo"><label>Car<select id="lo-car"></select></label><label>Weapon 1<select id="lo-w1"></select></label><label>Weapon 2<select id="lo-w2"></select></label><label>Weapon 3<select id="lo-w3"></select></label><label>Character<select id="lo-who"><option>Lucia</option><option>Jason</option></select></label><label>Outfit (your own description)<input id="lo-fit" maxlength="60" placeholder="e.g. cap, sunglasses, spare jacket in trunk"></label></form>
-<div class="lo-card" id="lo-card" aria-live="polite"></div><div class="ctas"><button class="bp bp-light" type="button" id="lo-copy">Copy share link</button><span class="hint" id="lo-msg"></span></div><p class="note">Cars and weapons come from our databases. Outfit presets are <span class="soon-inline">coming soon</span>.</p></div>
+<div class="lo-card" id="lo-card" aria-live="polite"></div><div class="ctas"><button class="bp bp-light" type="button" id="lo-copy">Copy share link</button><button class="bp bp-light" type="button" id="lo-card-dl" aria-label="Download Build Card (PNG)"><span>Download Build Card (PNG)</span></button><span class="hint" id="lo-msg"></span></div><p class="note">Cars and weapons come from our databases. Outfit presets are <span class="soon-inline">coming soon</span>.</p></div>
 </section>
 <section id="related" class="db related"><div class="db-head"><p class="cat">Keep reading</p><h2>Related pages</h2></div><div class="db-body"><div class="hgrid"><a class="hcard" href="heist-planner.html"><small>Tools</small><h3>Heist planner</h3><span class="go">Open <svg class="ic-s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="hcard" href="challenge.html"><small>Tools</small><h3>Challenge generator</h3><span class="go">Open <svg class="ic-s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="hcard" href="rank-card.html"><small>Tools</small><h3>Rank card</h3><span class="go">Open <svg class="ic-s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
 </div>
@@ -54,7 +54,18 @@
   </div>
 </footer>
 <a class="totop" href="#main" aria-label="Back to top">↑</a>
-<script src="data.js" defer></script><script src="js/hq-data.js" defer></script><script src="app.js" defer></script>
+<script src="js/share-card.js?v=1" defer></script><script defer>
+document.addEventListener('DOMContentLoaded',function(){var q=function(s){return document.querySelector(s)};
+ if(!window.GLShareCard||!q('#lo-card-dl'))return;
+ GLShareCard.attach('lo-card-dl',function(){var c=q('#lo-card'),who=(q('#lo-card .cat')||{}).textContent||'Loadout',car=(q('#lo-card h3')||{}).textContent||'No car picked',
+  sub=(q('#lo-card h3+.hint')||{}).textContent||'',ws=[].slice.call(c.querySelectorAll('li')).filter(function(li){return li.querySelector('b')}),
+  fit=(function(){var p=[].slice.call(c.querySelectorAll('p')).filter(function(p){return /^Outfit:/.test(p.textContent)})[0];return p?p.textContent.replace(/^Outfit:\s*/,''):''})();
+  return GLShareCard.renderGenericCard({kicker:'Loadout planner',title:who.replace(/'s loadout$/i,'')+' loadout',subtitle:car+(sub?'  |  '+sub:''),
+   pills:[['Ride',car,'gold'],['Weapons',ws.length+' / 3'],['Outfit',fit||'Not set']],listTitle:'Weapons',
+   list:ws.map(function(li,i){return{rank:i+1,label:li.querySelector('b').textContent,sub:li.querySelector('.hint')?li.querySelector('.hint').textContent:'',hl:i===0}}),
+   footnote:'Cars and weapons come from the Gatorline databases.'})},function(){return 'gatorline-loadout-'+(q('#lo-card h3')||{}).textContent});
+});
+</script><script src="data.js" defer></script><script src="js/hq-data.js" defer></script><script src="app.js" defer></script>
 <script data-goatcounter="https://gatorline.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

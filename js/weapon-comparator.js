@@ -178,7 +178,22 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){var t=e.target;if(t.id==='wc-a'){S.a=+t.value;render()}
   if(t.id==='wc-b'){S.b=+t.value;render()}});
 
+
+/* ---------- share card (js/share-card.js) ---------- */
+function cardData(){var a=W[S.a],b=W[S.b],ea=eff(S.a,S.aa),eb=eff(S.b,S.ab),ttkMax=5;
+  function attTxt(att){return ATT.filter(function(x){return att[x[0]]}).map(function(x){return x[2]}).join(', ')}
+  function bar(label,sub,va,vb,ta,tb,hi,pa,pb){return{label:label,sub:sub,va:va,vb:vb,ta:ta,tb:tb,hi:hi,pa:pa,pb:pb}}
+  var bars=[bar('Damage','',ea.dmg,eb.dmg,ea.dmg.toFixed(1),eb.dmg.toFixed(1),true,ea.dmg/10,eb.dmg/10),
+   bar('Accuracy','',ea.acc,eb.acc,ea.acc.toFixed(1),eb.acc.toFixed(1),true,ea.acc/10,eb.acc/10),
+   bar('Range','',ea.rng,eb.rng,ea.rng.toFixed(1),eb.rng.toFixed(1),true,ea.rng/10,eb.rng/10),
+   bar('Handling','recoil control',ea.hnd,eb.hnd,ea.hnd.toFixed(1),eb.hnd.toFixed(1),true,ea.hnd/10,eb.hnd/10),
+   bar('Est. TTK','mid range, lower wins',ea.ttk,eb.ttk,ttkTxt(ea.ttk),ttkTxt(eb.ttk),false,1-ea.ttk/ttkMax,1-eb.ttk/ttkMax)];
+  return{a:{name:a[0],sub:a[2]+' \u00b7 '+a[9],att:attTxt(S.aa)},b:{name:b[0],sub:b[2]+' \u00b7 '+b[9],att:attTxt(S.ab)},
+   bands:[band('Close',ea.tClose,eb.tClose),band('Mid',ea.tMid,eb.tMid),band('Long',ea.tLong,eb.tLong)],bars:bars}}
+function initCard(){var btn=$('wc-card');if(!btn||!window.GLShareCard)return;
+  GLShareCard.attach(btn,function(){return GLShareCard.renderWeaponCard(cardData())},function(){return 'gatorline-'+W[S.a][0]+'-vs-'+W[S.b][0]})}
+
 window.addEventListener('hashchange',function(){if($('wc-a')){load();renderAll()}});
-function init(){if(!$('wc-a'))return;load();renderAll()}
+function init(){if(!$('wc-a'))return;load();renderAll();initCard()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

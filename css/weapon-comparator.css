@@ -61,6 +61,9 @@
 .wc-btn.gold:hover{background:#d8b87826}
 .wc-btn.done{background:var(--wc-gold);color:#14110a;border-color:var(--wc-gold)}
 .wc-btn svg{flex:none}
+.wc-dl{grid-column:1/-1;border-color:#d8b87880;background:#d8b87814;color:var(--wc-gold2)}
+.wc-dl:hover{background:#d8b87826}
+.wc-dl[aria-busy=true]{opacity:.7;cursor:progress}
 
 /* verdict */
 .wc-res{display:grid;gap:8px}
@@ -141,7 +144,8 @@
   .wc-pick{gap:12px}
   .wc-side{padding:12px;gap:8px}
   .wc-att{grid-template-columns:repeat(4,1fr)}
-  .wc-acts{grid-template-columns:repeat(3,minmax(0,200px));justify-content:start;margin:12px 0 14px}
+  .wc-acts{grid-template-columns:repeat(3,minmax(0,200px)) minmax(0,260px);justify-content:start;margin:12px 0 14px}
+  .wc-dl{grid-column:auto}
   .wc-res{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"v b" "f b";grid-template-rows:auto 1fr;align-items:start;gap:12px}
   .wc-verdict{grid-area:v}.wc-bars{grid-area:b}.wc-find{grid-area:f}
   .wc-verdict,.wc-bars{padding:14px}

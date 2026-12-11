@@ -118,6 +118,7 @@
   }
   function price(g) { return S.gold ? Math.round(g.cost * 0.8) : g.cost; }
 
+  var CARD = null;
   function render() {
     var ms = methods();
     var best = ms[0];
@@ -238,6 +239,16 @@
     $('pr-hrs').value = S.hrs; $('pr-hrs-o').textContent = S.hrs + ' h';
     Array.prototype.forEach.call(document.querySelectorAll('#pr-style button'), function (btn) { btn.setAttribute('aria-pressed', btn.getAttribute('data-v') === S.style ? 'true' : 'false'); });
     $('pr-ch').value = S.ch; $('pr-eff').value = S.eff; $('pr-gold').checked = S.gold;
+    // ---- share card data (js/share-card.js)
+    CARD = {
+      cash: full(cash), hours: S.hrs, style: STYLES[S.style] + (S.gold ? ' + Gold' : ''), rate: rate > 0 ? money(rate) : '$0',
+      owned: ownN, total: gs.length,
+      next: next ? { name: next.g.name, area: next.g.area, note: next.g.note, cost: full(next.cost), payback: cash >= next.cost ? 'Affordable' : (hoursFor(next.cost) === Infinity ? 'No payback' : dur(hoursFor(next.cost))) } : null,
+      items: todo.slice(0, 5).map(function (x, i) {
+        var hh = hoursFor(x.cost);
+        return { rank: x.order, name: x.g.name, sub: x.g.area, cost: full(x.cost), payback: cash >= x.cost ? 'Affordable' : (hh === Infinity ? 'No payback' : dur(hh)), pct: x.cost > 0 ? Math.min(1, cash / x.cost) : 1, hl: i === 0 };
+      })
+    };
     $('pr-note').textContent = S.style === 'passive'
       ? 'Passive Only: no GTA 6 property or business pays income, so every payback reads $0/hr.'
       : 'Payback = play time to earn the price at ' + (best ? money(best.hr0) : '$0') + '/hr (' + STYLES[S.style] + ', Ch. ' + Math.min(S.ch, 5) + (S.ch >= 5 ? '+' : '') + ' methods). Planning estimate, not a Rockstar number.';
@@ -264,4 +275,5 @@
     if (c) { e.preventDefault(); S.cat = c.getAttribute('data-cat'); save(); render(); }
   });
   render();
+  if (window.GLShareCard && $('pr-card')) GLShareCard.attach('pr-card', function () { return GLShareCard.renderPropertyCard(CARD); }, 'gatorline-property-payback');
 })();
