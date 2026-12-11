@@ -389,11 +389,14 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
    Android/Chromium: uses beforeinstallprompt. iOS Safari: shows the Share -> Add to Home Screen steps. */
 (function(){
   var KEY='gl-pwa-prompt-dismissed-v1',deferred=null,shown=false;
+  var mem=null;
   function ls(m,k,v){try{return m==='g'?localStorage.getItem(k):m==='s'?localStorage.setItem(k,v):0}catch(e){return null}}
+  function dismissed(){if(mem)return mem;if(ls('g',KEY))return true;try{if(sessionStorage.getItem(KEY))return true}catch(e){}try{if(document.cookie.indexOf(KEY+'=1')>-1)return true}catch(e){}return false}
+  function remember(){mem=true;ls('s',KEY,String(Date.now()));try{sessionStorage.setItem(KEY,'1')}catch(e){}try{document.cookie=KEY+'=1;path=/;max-age=31536000;SameSite=Lax'}catch(e){}}
   function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}
   function mobile(){return window.matchMedia&&matchMedia('(max-width: 820px)').matches}
   function iosSafari(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua)}
-  function blocked(){return location.protocol==='file:'||standalone()||!mobile()||ls('g',KEY)}
+  function blocked(){return location.protocol==='file:'||standalone()||!mobile()||dismissed()}
   function css(){
     if(document.getElementById('gl-pwa-css'))return;
     var s=document.createElement('style');s.id='gl-pwa-css';
@@ -405,13 +408,32 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
     +'.gl-pwa .gl-pwa-t{flex:1;min-width:0}'
     +'.gl-pwa button{font:inherit;cursor:pointer;border:0;border-radius:999px}'
     +'.gl-pwa .gl-pwa-go{flex:none;background:#ff9a4a;color:#1a1208;font-weight:700;padding:9px 14px}'
-    +'.gl-pwa .gl-pwa-x{flex:none;width:30px;height:30px;background:transparent;color:#b6b6b7;font-size:20px;line-height:1;padding:0}'
+    +'.gl-pwa{z-index:95;pointer-events:auto}'
+    +'.gl-pwa .gl-pwa-x{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:-4px -6px -4px 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)!important;color:#fff;font-size:24px;line-height:1;padding:0;position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);cursor:pointer}'
+    +'.gl-pwa .gl-pwa-x:active{background:rgba(255,255,255,.2)}'
     +'.gl-pwa .gl-pwa-x:hover{color:#fff}'
     +'.gl-pwa svg{width:15px;height:15px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
     +'@media (prefers-reduced-motion:reduce){.gl-pwa{transition:none}}';
     document.head.appendChild(s);
   }
-  function hide(remember){var el=document.getElementById('gl-pwa');if(remember)ls('s',KEY,String(Date.now()));if(!el)return;el.classList.remove('in');setTimeout(function(){el.remove()},400)}
+  function hide(rem){if(rem)remember();var el=document.getElementById('gl-pwa');if(!el)return;el.classList.remove('in');el.style.pointerEvents='none';el.setAttribute('aria-hidden','true');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},400)}
+  function place(el){
+    var tb=document.querySelector('.tabbar'),base=(tb&&tb.offsetHeight&&getComputedStyle(tb).display!=='none')?(tb.offsetHeight+10):null;
+    el.style.bottom=base!==null?base+'px':'calc(12px + env(safe-area-inset-bottom))';
+    try{
+      var hdr=document.querySelector('header.pills'),limit=(hdr?hdr.getBoundingClientRect().bottom:0)+8,brk=document.querySelector('.breaking');
+      if(brk){var bq=brk.getBoundingClientRect();if(bq.height&&bq.top<window.innerHeight/2)limit=Math.max(limit,bq.bottom+8)}
+      for(var i=0;i<4;i++){
+        var r=el.getBoundingClientRect(),top=null;
+        var all=document.querySelectorAll('a[href],button,input,select,summary,[role="button"]');
+        for(var j=0;j<all.length;j++){var a=all[j];if(el.contains(a)||(tb&&tb.contains(a)))continue;var q=a.getBoundingClientRect();if(!q.width||!q.height)continue;
+          if(q.bottom>r.top+1&&q.top<r.bottom-1&&q.right>r.left&&q.left<r.right){if(top===null||q.top<top)top=q.top}}
+        if(top===null)break;
+        var nb=window.innerHeight-top+10;if(window.innerHeight-nb-r.height<limit)break;
+        el.style.bottom=nb+'px';
+      }
+    }catch(e){}
+  }
   function show(kind){
     if(shown||blocked())return;shown=true;css();
     var el=document.createElement('div');el.id='gl-pwa';el.className='gl-pwa';el.setAttribute('role','region');el.setAttribute('aria-label','Install Gatorline');
@@ -419,10 +441,13 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
     el.innerHTML='<img src="images/icons/icon-192.png" alt="" width="40" height="40"><div class="gl-pwa-t"><b>Add Gatorline to your Home Screen</b>'+
       (kind==='ios'?'<span>Tap '+share+' Share, then <em style="font-style:normal;color:#fff">Add to Home Screen</em>.</span>':'<span>Open the map, tracker and guides like an app.</span>')+'</div>'+
       (kind==='ios'?'':'<button type="button" class="gl-pwa-go">Install</button>')+'<button type="button" class="gl-pwa-x" aria-label="Dismiss">&times;</button>';
-    var tb=document.querySelector('.tabbar');
-    el.style.bottom=(tb&&tb.offsetHeight)?(tb.offsetHeight+10)+'px':'calc(12px + env(safe-area-inset-bottom))';
-    document.body.appendChild(el);requestAnimationFrame(function(){el.classList.add('in')});
-    el.querySelector('.gl-pwa-x').addEventListener('click',function(){hide(true)});
+    document.body.appendChild(el);place(el);requestAnimationFrame(function(){el.classList.add('in')});
+    addEventListener('resize',function(){var e2=document.getElementById('gl-pwa');if(e2)place(e2)});[400,1200].forEach(function(t){setTimeout(function(){var e2=document.getElementById('gl-pwa');if(e2)place(e2)},t)});addEventListener('scroll',function(){var e2=document.getElementById('gl-pwa');if(e2)place(e2)},{passive:true});
+    (function(){var x=el.querySelector('.gl-pwa-x'),done=false;function dismiss(ev){if(ev){ev.stopPropagation()}if(done)return;done=true;hide(true)}
+      x.addEventListener('click',dismiss);
+      x.addEventListener('pointerup',function(ev){if(ev.pointerType!=='mouse')dismiss(ev)});
+      x.addEventListener('touchend',function(ev){dismiss(ev)},{passive:true});
+    })();
     var go=el.querySelector('.gl-pwa-go');
     if(go)go.addEventListener('click',function(){
       if(!deferred){hide(true);return}
@@ -430,7 +455,7 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
     });
   }
   function later(kind){setTimeout(function(){if(!blocked())show(kind)},9000)}
-  if(location.protocol==='file:'||ls('g',KEY))return;
+  if(location.protocol==='file:'||dismissed())return;
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(document.readyState==='complete')later('android');else addEventListener('load',function(){later('android')})});
   addEventListener('appinstalled',function(){deferred=null;hide(true)});
   if(iosSafari()&&!standalone()){if(document.readyState==='complete')later('ios');else addEventListener('load',function(){later('ios')})}
