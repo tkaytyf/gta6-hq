@@ -202,6 +202,11 @@ function init(){
   });
   $('#fit-save').addEventListener('click',saveFit);
   $('#fit-share-btn').addEventListener('click',shareFit);
+  $('#fit-crew').addEventListener('click',function(){
+    if(!fitList().length){msg('Add at least one item first, then make a Crew Card with it.');return}
+    fit.name=$('#fit-name').value.trim(); fit.character=$('#fit-char').value;
+    var u=shareUrl(); location.href='crew-card.html'+u.slice(u.indexOf('#'));
+  });
   $('#fit-clear').addEventListener('click',function(){fit.items={};renderFit();msg('Fit cleared.')});
   $('#fit-name').addEventListener('input',function(){fit.name=this.value});
   $('#fit-char').addEventListener('change',function(){fit.character=this.value});
