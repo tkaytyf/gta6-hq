@@ -1,6 +1,6 @@
 /* Leonida Chaos Bingo (chaos-bingo.html). Page styles only; sits on top of the premium layer in styles.css. */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.phero-media img{object-position:50% 22%}
+.phero-media img{object-position:50% 50%}
 #play,#how,#challenges,#faq{scroll-margin-top:84px}
 .cb-play .db-body{max-width:var(--maxw);margin:0 auto}
 .cb-app{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -104,3 +104,4 @@
 }
 @media (max-width:380px){.cb-t{font-size:9.4px}.cb-tile{padding:5px 2px}}
 @media (prefers-reduced-motion:reduce){.cb-tile,.cb-stamp,.cb-banner,.cb-toast{transition:none;animation:none}.cb-tile.pop{animation:none}}
+@media (max-width:760px){.phero-media img{object-position:35% 50%}}
