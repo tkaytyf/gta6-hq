@@ -1160,3 +1160,4 @@ html:has(.breaking){scroll-padding-top:134px}
     so an even last card ("GTA 5 vs 6 & Miami") sat in one ~17px column of the 12-column grid. */
  .hgrid>:last-child{grid-column:1/-1!important}
 }
+.track:focus-visible{outline:2px solid var(--acc);outline-offset:2px}

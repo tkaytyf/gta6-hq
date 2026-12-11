@@ -30,3 +30,4 @@
    visible area. The negative margin keeps the header out of the layout, exactly as
    when it was fixed, so every page looks the same. */
 header.pills{position:-webkit-sticky;position:sticky;top:0;margin-bottom:calc(-1 * var(--hdr))}
+.track:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
