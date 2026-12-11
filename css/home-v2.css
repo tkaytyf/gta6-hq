@@ -205,3 +205,19 @@ html:has(.breaking) .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 44px + 3
  #hubs .hv-spot .hv-t{margin-top:4px}
  #hubs .hv-spot .hv-cta{margin-top:6px}
 }
+
+/* ---------- Option 2 (tkay, Dec 11): desktop Quick Jump pills right of the title; hidden below 960px so phones/tablets keep the compact no-banner header ---------- */
+.home-quick-jump{display:none}
+@media (min-width:960px){
+ .hv-dash .home-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin:0 0 22px}
+ .hv-dash .home-head-left{min-width:0}
+ .homev2 .hv-dash .home-head-row .hv-h1{margin:0;font-size:clamp(60px,5.85vw,84px);white-space:nowrap}
+ .home-quick-jump{display:block;flex:none;width:clamp(330px,26.4vw,380px)}
+ .home-qj-label{margin:0 0 9px;font:700 10.5px/1 var(--f-sans,Manrope,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--hv-gold2)}
+ .home-qj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .home-qj-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;height:42px;padding:0 14px 0 16px;border:1px solid var(--hv-line);border-radius:11px;background:var(--hv-box);color:var(--hv-ink);text-decoration:none;font:600 13.5px/1 var(--f-sans,Manrope,sans-serif);white-space:nowrap;transition:border-color .18s var(--hv-ease),color .18s var(--hv-ease)}
+ .home-qj-pill svg{color:var(--hv-gold2);flex:none;transition:transform .18s var(--hv-ease)}
+ .home-qj-pill:hover,.home-qj-pill:focus-visible{border-color:var(--hv-line2);color:#fff}
+ .home-qj-pill:hover svg,.home-qj-pill:focus-visible svg{transform:translateX(2px)}
+ .home-qj-pill:focus-visible{outline:2px solid var(--hv-gold);outline-offset:2px}
+}
