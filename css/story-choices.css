@@ -109,3 +109,14 @@
  .phero .phero-text{padding:var(--s4,20px) var(--side,20px) var(--s5,28px)!important}
  .phero .phero-credit{z-index:1}
 }
+
+/* ===== Mobile polish (Dec 11 2026): same fix as cheat-codes =====
+   The shared hero-header v3 mobile rule (.phero-text margin-top:clamp(110px,30vw,190px))
+   assumes the photo sits behind the text. Here the 16:9 photo is a banner above the text,
+   so that margin left ~117px of empty black under it, and the frosted panel boxed the
+   whole title + Quick Answer. Mobile only; desktop unchanged. */
+@media (max-width:760px){
+ .phero{padding-bottom:30px!important}
+ .phero .phero-text{margin:-14px 0 0!important;padding:6px var(--side,20px) 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .phero .crumb{margin-bottom:12px!important}
+}

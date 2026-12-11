@@ -244,3 +244,7 @@ html.gl-lock{overflow:hidden}
 .ps-tldr li{border:1px solid rgba(255,255,255,.09)!important;border-radius:10px!important;background:rgba(255,255,255,.025)!important}
 .ol-big{border:1px solid rgba(255,255,255,.09)!important}
 @media print{.answer-box,.alert{border:1px solid #999!important}}
+
+/* ===== Breadcrumb alignment (Dec 11 2026): hero-header v3 gives crumb links padding:4px 0
+   but not the "/" separators or the current-page span, so those sat 4px higher. ===== */
+.phero .crumb>span{padding-top:4px;padding-bottom:4px}
