@@ -939,6 +939,30 @@
    "u": "story-choices.html#faq",
    "p": "GTA 6 story choices & endings",
    "k": "replay mission change choice manual save story choices missables point of no return"
+  },
+  {
+   "id": "gta6-down",
+   "q": "Is GTA 6 down right now?",
+   "a": "Gatorline can't tell live. Open Rockstar's Service Status page, then the PlayStation Network or Xbox Live status page for your console. GTA 6 is single-player and has no entry on Rockstar's page; licence checks and cloud saves depend on PlayStation or Xbox. When we last looked (Dec 11, 2026) Rockstar listed all services operational.",
+   "u": "server-status.html#status",
+   "p": "GTA 6 server status & error fixes",
+   "k": "is gta 6 down server status servers down outage rockstar status psn xbox live not working"
+  },
+  {
+   "id": "gta6-build",
+   "q": "What is the current GTA 6 version number?",
+   "a": "01.003.001 on PS5 and 1.0.3.1 on Xbox Series X|S, released Dec 8, 2026 (Rockstar's Title Update 930.087.001 notes). It fixes mission blockers in Fully Catered, Power Play and The Cartel Heist and improves autosaves.",
+   "u": "server-status.html#build",
+   "p": "GTA 6 server status & error fixes",
+   "k": "gta 6 version build number current update 01.003.001 1.0.3.1 latest patch title update"
+  },
+  {
+   "id": "ce-108255-1",
+   "q": "What does error CE-108255-1 mean in GTA 6?",
+   "a": "It's Sony's generic PS5 crash code, \"An error occurred with the game/application\". Sony only says to update the game. Update to 01.003.001, update the PS5, power-cycle it for 5 minutes, rebuild the database in Safe Mode, and reinstall last.",
+   "u": "server-status.html?q=CE-108255-1#errors",
+   "p": "GTA 6 server status & error fixes",
+   "k": "ce-108255-1 ce108255 crash crashing ps5 error code fix closes home screen"
   }
  ]
 }
