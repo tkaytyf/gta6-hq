@@ -18,7 +18,8 @@ var STORY=CATS[0],STORY_ITEMS=[];STORY.groups.forEach(function(g){g.items.forEac
 var capOf=function(k){var m=0;COUNT_ITEMS[k].forEach(function(it){m=Math.max(m,it.tot||0,it.u==='$'?1e9:it.tg*20)});return m||1e9};
 
 /* ---------- state ---------- */
-function fresh(){return{v:VER,d:{},n:{},p:{spoil:true,chap:'auto',col:{},f:'all'},t:0}}
+function fresh(){return{v:VER,d:{},n:{},m:{},p:{spoil:true,chap:'auto',col:{},f:'all'},t:0}}
+var SYNC=window.GLSync||null;
 function migrate(o){var s=fresh();if(!o||typeof o!=='object')return s;
   // v0 (unversioned) shape: {done:{id:true}} - accepted for safety
   if(!o.v&&o.done)o={v:1,d:o.done,n:o.counts||{},p:o.prefs||{}};
@@ -26,6 +27,8 @@ function migrate(o){var s=fresh();if(!o||typeof o!=='object')return s;
   if(o.n&&typeof o.n==='object')Object.keys(o.n).forEach(function(k){var v=Math.floor(Number(o.n[k]));if(COUNT_ITEMS[k]&&v>0)s.n[k]=Math.min(v,capOf(k))});
   if(o.p&&typeof o.p==='object'){if(typeof o.p.spoil==='boolean')s.p.spoil=o.p.spoil;if(o.p.chap==='auto'||/^[1-6]$/.test(String(o.p.chap)))s.p.chap=String(o.p.chap);
     if(o.p.col&&typeof o.p.col==='object')Object.keys(o.p.col).forEach(function(k){if(GROUP[k])s.p.col[k]=o.p.col[k]?1:0});if(/^(all|todo|done|miss)$/.test(o.p.f))s.p.f=o.p.f}
+  // map finds (shared with map.html via js/map-sync.js)
+  if(o.m&&typeof o.m==='object')s.m=SYNC?SYNC.cleanM(o.m):o.m;if(o.mh)s.mh=1;
   s.t=Number(o.t)||0;return s}
 function load(){try{var raw=localStorage.getItem(KEY);return migrate(raw?JSON.parse(raw):null)}catch(e){return fresh()}}
 var S=load(),canSave=true;
@@ -93,6 +96,7 @@ function build(){var h='';
   $('#tk-cats').innerHTML=h;
   // overview rings
   $('#tk-rings').innerHTML=CATS.map(function(c){return '<a class="tk-mini" href="#'+c.id+'"><span class="tk-ring tk-ring-s" data-ring="'+c.id+'"></span><span class="tk-mini-t"><b>'+esc(c.short)+'</b><small data-sum="'+c.id+'"></small></span></a>'}).join('');
+  if(SYNC&&SYNC.pins().length){$('#tk-rings').classList.add('has-map');$('#tk-rings').insertAdjacentHTML('beforeend','<a class="tk-mini tk-mini-map" href="#map-finds"><span class="tk-ring tk-ring-s" data-ring="map"></span><span class="tk-mini-t"><b>Map</b><small data-sum="map"></small></span></a>')}
   $('#tk-jump').innerHTML=CATS.map(function(c){return '<a href="#'+c.id+'">'+esc(c.short)+'</a>'}).join('');
   var gid=0;$$('[data-ring]').forEach(function(el){el.innerHTML=ringSvg(++gid)});
 }
@@ -127,6 +131,7 @@ function renderAll(){
     var allOpen=c.groups.every(isOpen);sec.querySelector('[data-all]').textContent=allOpen?'Collapse all':'Expand all';sec.querySelector('[data-all]').hidden=!!(q||f!=='all')});
   // rings
   CATS.forEach(function(c){var p=prog(catItems(c));$$('[data-ring="'+c.id+'"]').forEach(function(el){setRing(el,p.pct)});var s=$('[data-sum="'+c.id+'"]');if(s)s.textContent=p.done+' of '+p.total})
+  renderMap();
   var o=overall();setRing($('#tk-ring-all'),o);var ob=$('#tk-obar');if(ob)ob.style.transform='scaleX('+(Math.min(100,o)/100)+')';var tot=0,dn=0;CATS.forEach(function(c){var p=prog(catItems(c));tot+=p.total;dn+=p.done});
   $('#tk-all-sum').textContent=dn+' of '+tot+' done';
   // strangers counter
@@ -177,7 +182,7 @@ root.addEventListener('click',function(e){var b=e.target.closest('button,a');if(
   else if(b.dataset.goto){e.preventDefault();S.p.col[b.dataset.goto]=1;save();renderAll();var el=document.getElementById('tk-g-'+b.dataset.goto);var first=el&&el.querySelector('.tk-row:not(.is-done) .tk-in');if(first){first.closest('.tk-row').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});first.focus({preventScroll:true})}}
   else if(b.id==='tk-export')exportFile();
   else if(b.id==='tk-import')$('#tk-file').click();
-  else if(b.id==='tk-copy')copyCode();
+  else if(b.id==='tk-copy'||b.id==='ms-copy')copyCode();
   else if(b.id==='tk-load')loadCode($('#tk-code').value);
   else if(b.id==='tk-reset')openReset();
   else if(b.id==='tk-old')importOld();
@@ -189,14 +194,14 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&document.activeEleme
 /* ---------- export / import / share ---------- */
 function exportFile(){var o={app:'gatorline-tracker',v:VER,exported:new Date().toISOString(),data:S};var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
   a.download='gatorline-gta6-progress-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Progress file downloaded.')}
-function replaceWith(o,label){var next=migrate(o);next.p=Object.assign({},S.p,{f:'all'});S=next;save();renderAll();toast(label);say(label+' Overall '+Math.floor(overall())+'%.')}
+function replaceWith(o,label){if(o&&o.hasMap===false)o.m=S.m;var next=migrate(o);next.mh=S.mh;next.p=Object.assign({},S.p,{f:'all'});S=next;save();renderAll();toast(label);say(label+' Overall '+Math.floor(overall())+'%.')}
 function importFile(file){if(!file)return;if(file.size>500000){toast('That file is too big to be a Gatorline save.');return}var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);var d=o&&o.app==='gatorline-tracker'?o.data:(o&&o['gta6hq:tracker']?JSON.parse(o['gta6hq:tracker']):null);
    if(!d)throw 0;if(!confirm('Replace your progress on this device with the file?'))return;replaceWith(d,'Progress imported.')}catch(e){toast("That file isn't a Gatorline tracker save.")}};r.readAsText(file)}
 var b64=function(bytes){var s='';bytes.forEach(function(b){s+=String.fromCharCode(b)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 var unb64=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s),a=[];for(var i=0;i<bin.length;i++)a.push(bin.charCodeAt(i));return a};
-function encode(){var bytes=new Array(Math.ceil(CHECK_ORDER.length/8)).fill(0);CHECK_ORDER.forEach(function(id,i){if(S.d[id])bytes[i>>3]|=1<<(i&7)});
+function encode(){if(SYNC){var c=SYNC.encode(S);if(c)return c}var bytes=new Array(Math.ceil(CHECK_ORDER.length/8)).fill(0);CHECK_ORDER.forEach(function(id,i){if(S.d[id])bytes[i>>3]|=1<<(i&7)});
   while(bytes.length&&!bytes[bytes.length-1])bytes.pop();var counts=COUNT_KEYS.map(function(k){return S.n[k]?S.n[k].toString(36):''}).join('_').replace(/_+$/,'');return 'GL'+VER+'.'+b64(bytes)+'.'+counts}
-function decode(code){code=String(code||'').trim().replace(/^.*#import=/,'');var m=/^GL(\d+)\.([A-Za-z0-9_-]*)\.([0-9a-z_]*)$/.exec(code);if(!m||Number(m[1])!==1)return null;var bytes=unb64(m[2]),d={},n={};
+function decode(code){if(SYNC){var r=SYNC.decode(code);if(r||window.TK_DATA)return r}code=String(code||'').trim().replace(/^.*#import=/,'');var m=/^GL(\d+)\.([A-Za-z0-9_-]*)\.([0-9a-z_]*)$/.exec(code);if(!m||Number(m[1])!==1)return null;var bytes=unb64(m[2]),d={},n={};
   CHECK_ORDER.forEach(function(id,i){if((bytes[i>>3]||0)&(1<<(i&7)))d[id]=1});m[3].split('_').forEach(function(x,i){if(x&&COUNT_KEYS[i])n[COUNT_KEYS[i]]=parseInt(x,36)});return{v:1,d:d,n:n}}
 function copyCode(){var code=encode(),url='https://gatorlinehq.com/tracker.html#import='+code;$('#tk-code').value=code;
   var done=function(){toast('Share link copied. Open it on another device to load this progress.')};
@@ -213,8 +218,22 @@ function openReset(){var dlg=$('#tk-dlg');if(dlg&&dlg.showModal){dlg.showModal()
 function doReset(){var keep=S.p;S=fresh();S.p.spoil=keep.spoil;save();revealed={};renderAll();toast('Tracker reset.');say('All progress cleared.')}
 var dlg=$('#tk-dlg');if(dlg){dlg.addEventListener('click',function(e){if(e.target.dataset.cancel!=null||e.target===dlg)dlg.close();if(e.target.dataset.confirm!=null){dlg.close();doReset()}})}
 
+/* ---------- map finds (two-way sync with map.html) ---------- */
+var MAPBOX=$('#map-finds-list'),mapOpen={};
+function buildMap(){if(!SYNC||!MAPBOX)return;var by={};SYNC.pins().forEach(function(p){if(p.ok)(by[p.c]=by[p.c]||[]).push(p)});
+  MAPBOX.innerHTML=Object.keys(SYNC.CAT).filter(function(k){return by[k]}).map(function(k){var C=SYNC.CAT[k];
+    return '<details class="ms-cat" data-c="'+k+'"><summary><i class="ms-dot" style="background:'+C[0]+'" aria-hidden="true"></i><span class="ms-cn">'+esc(C[1])+'</span><span class="ms-cnum" data-mc="'+k+'"></span><span class="ms-cbar" aria-hidden="true"><i data-mb="'+k+'"></i></span></summary><ul class="ms-list" role="list">'+
+      by[k].map(function(p){return '<li class="ms-row" data-pin="'+p.id+'"><label class="ms-lab"><input type="checkbox" class="ms-in" data-pin="'+p.id+'"><span class="tk-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ms-txt"><b>'+esc(p.n)+'</b><small>'+esc((p.sub||C[1])+' · '+p.at)+(p.st!=='sourced'?' · '+(p.st==='disputed'?'Disputed':'Unverified'):'')+'</small></span></label><a class="ms-go" href="map.html#pin='+p.id+'" aria-label="Show '+esc(p.n)+' on the map">Map</a></li>'}).join('')+'</ul></details>'}).join('');
+  MAPBOX.addEventListener('change',function(e){var t=e.target;if(!t.classList.contains('ms-in'))return;var p=SYNC.pin(t.dataset.pin);SYNC.setFound(t.dataset.pin,t.checked);say((p?p.n:'Pin')+(t.checked?' marked found.':' unmarked.'))});
+  SYNC.onChange(function(m){S.m=m;renderMap()})}
+function renderMap(){if(!SYNC||!MAPBOX)return;var m=S.m||{},st=SYNC.stats(m);
+  $$('.ms-in',MAPBOX).forEach(function(inp){var on=!!m[inp.dataset.pin];inp.checked=on;inp.closest('.ms-row').classList.toggle('is-done',on)});
+  Object.keys(st.by).forEach(function(k){var b=st.by[k],n=$('[data-mc="'+k+'"]',MAPBOX),bar=$('[data-mb="'+k+'"]',MAPBOX);if(n)n.textContent=b.done+'/'+b.total;if(bar)bar.style.transform='scaleX('+(b.total?b.done/b.total:0)+')'});
+  var pct=st.total?st.done/st.total*100:0;$$('[data-ring="map"]').forEach(function(el){setRing(el,pct)});var sm=$('[data-sum="map"]');if(sm)sm.textContent=st.done+' of '+st.total;
+  var pill=$('#ms-pill');if(pill)pill.textContent=st.done+' / '+st.total+' found'}
+
 /* ---------- boot ---------- */
-build();renderAll();checkHash();
+build();buildMap();renderAll();checkHash();
 if(!Object.keys(S.d).length&&oldChapters().length){var ob=$('#tk-oldbar');ob.hidden=false;ob.querySelector('p').textContent='You ticked '+oldChapters().map(function(n){return 'Chapter '+n}).join(', ')+' on the old 100% checklist. Tick those missions here too?'}
 var hdr=document.querySelector('header.pills');function top(){document.documentElement.style.setProperty('--tk-top',(hdr?Math.round(hdr.getBoundingClientRect().height):64)+'px')}top();addEventListener('resize',top,{passive:true});
 root.classList.add('is-ready');

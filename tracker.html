@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://gatorlinehq.com/tracker.html#app","name":"GTA 6 100% Completion Tracker","url":"https://gatorlinehq.com/tracker.html","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free GTA 6 100% tracker: tick off 91 story missions, 55 PS5 trophies, the 100% checklist, side missions and collectibles. Spoiler-safe, saved on your device.","image":"https://gatorlinehq.com/assets/img/v2/og/tracker-v3.jpg","dateModified":"2026-12-10","publisher":{"@type":"Organization","@id":"https://gatorlinehq.com/#org","name":"Gatorline","url":"https://gatorlinehq.com/"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI","gamePlatform":["PlayStation 5","Xbox Series X|S"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gatorlinehq.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://gatorlinehq.com/tools.html"},{"@type":"ListItem","position":3,"name":"100% Completion Tracker","item":"https://gatorlinehq.com/tracker.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the 100% checklist in GTA 6?","acceptedAnswer":{"@type":"Answer","text":"It only shows up after the credits, at Progress › Stats › 100% Completion. Everything you do during the story already counts, and nothing on the list is missable (PowerPyx)."}},{"@type":"Question","name":"How many missions are in GTA 6?","acceptedAnswer":{"@type":"Answer","text":"PC Gamer counts 91 story missions across five chapters: 22, 11, 26, 25 and 7. Other sites list up to 119 because they count phone calls and optional steps as missions too."}},{"@type":"Question","name":"Are there missable trophies in GTA 6?","acceptedAnswer":{"@type":"Answer","text":"No. PowerPyx lists 0 missable trophies. The Chapter 1 balcony meditation was flagged early on, but it isn't needed for Positive Mental Attitude. A few optional side missions can be missed, and the tracker flags them."}},{"@type":"Question","name":"Is my progress saved online?","acceptedAnswer":{"@type":"Answer","text":"No. Your ticks are saved in this browser on this device only. There's no account and nothing is sent anywhere. Use Export or a share code to move your progress to another device."}}]}]}</script>
 <link rel="preload" href="assets/fonts/BigShouldersDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="tracker.css?v=4">
+<link rel="stylesheet" href="tracker.css?v=4"><link rel="stylesheet" href="css/map-sync.css?v=1">
 <style>.tk-page{background:#0a0a0d}</style>
 </head>
 <body class="hub-tools tk-page" data-page="tracker">
@@ -78,20 +78,26 @@
   <div class="tk-cats" id="tk-cats"></div>
   <p class="tk-nores" id="tk-nores" hidden>No matches. Try another word, or <button type="button" class="tk-link" data-f="all">show everything</button>.</p>
 
+  <section class="tk-save ms-finds" id="map-finds" aria-labelledby="ms-h">
+    <div class="ms-head"><div><p class="tk-eyebrow">Synced with the map</p><h2 class="tk-h2" id="ms-h">Map finds</h2></div><div class="ms-headr"><span class="ms-pill" id="ms-pill" aria-live="polite">0 / 0 found</span><button type="button" class="tk-btn tk-btn-pri" id="ms-copy">Copy<span class="ms-hm"> save</span> code</button><a class="tk-btn" href="map.html#explore">Open map</a></div></div>
+    <p class="tk-note">Tick a weapon, car, secret, money spot, animal or photo spot here or tap <b>Mark found</b> in its pin on the <a href="map.html">interactive map</a>. Both pages share one save, so it shows up on the other straight away. Stores and clothing shops aren't counted.</p>
+    <div class="ms-cats" id="map-finds-list"></div>
+  </section>
+
   <section class="tk-save" id="save" aria-labelledby="tk-save-h">
     <p class="tk-eyebrow">Your save</p><h2 class="tk-h2" id="tk-save-h">Back up &amp; share</h2>
     <p class="tk-note">Your progress lives in this browser only. Clearing site data wipes it, so grab a backup now and then.</p>
     <div class="tk-save-grid">
       <div class="tk-panel"><h3>Backup file</h3><p>Download your progress as a small file, or load one back in.</p><div class="tk-btns"><button type="button" class="tk-btn tk-btn-pri" id="tk-export">Export</button><button type="button" class="tk-btn" id="tk-import">Import</button></div><input aria-label="Load a tracker backup file" type="file" id="tk-file" accept="application/json,.json" hidden></div>
-      <div class="tk-panel"><h3>Share code</h3><p>Copy a link to open your progress on your phone or send to a friend.</p><label class="tk-sr" for="tk-code">Share code</label><input class="tk-code" id="tk-code" placeholder="Paste a GL1 code here" autocomplete="off" spellcheck="false"><div class="tk-btns"><button type="button" class="tk-btn tk-btn-pri" id="tk-copy">Copy share link</button><button type="button" class="tk-btn" id="tk-load">Load code</button></div></div>
-      <div class="tk-panel"><h3>Start over</h3><p>Clears every tick and count on this device. Export first if you might want it back.</p><button type="button" class="tk-btn tk-btn-danger" id="tk-reset">Reset tracker</button></div>
+      <div class="tk-panel"><h3>Save code</h3><p>One short code with your ticks, counts and map finds. Copy the link, open it on your phone or PC, done. No login.</p><label class="tk-sr" for="tk-code">Save code</label><input class="tk-code" id="tk-code" placeholder="Paste a GL1 code here" autocomplete="off" spellcheck="false"><div class="tk-btns"><button type="button" class="tk-btn tk-btn-pri" id="tk-copy">Copy share link</button><button type="button" class="tk-btn" id="tk-load">Load code</button></div></div>
+      <div class="tk-panel"><h3>Start over</h3><p>Clears every tick, count and map find on this device. Export first if you might want it back.</p><button type="button" class="tk-btn tk-btn-danger" id="tk-reset">Reset tracker</button></div>
     </div>
   </section>
 
   <section class="tk-save" id="faq" aria-labelledby="tk-faq-h"><p class="tk-eyebrow">Questions</p><h2 class="tk-h2" id="tk-faq-h">FAQ</h2><div class="tk-faqs"><details class="tk-faq"><summary><span>Where is the 100% checklist in GTA 6?</span><i aria-hidden="true"></i></summary><p>It only shows up after the credits, at Progress › Stats › 100% Completion. Everything you do during the story already counts, and nothing on the list is missable (PowerPyx).</p></details><details class="tk-faq"><summary><span>How many missions are in GTA 6?</span><i aria-hidden="true"></i></summary><p>PC Gamer counts 91 story missions across five chapters: 22, 11, 26, 25 and 7. Other sites list up to 119 because they count phone calls and optional steps as missions too.</p></details><details class="tk-faq"><summary><span>Are there missable trophies in GTA 6?</span><i aria-hidden="true"></i></summary><p>No. PowerPyx lists 0 missable trophies. The Chapter 1 balcony meditation was flagged early on, but it isn&#x27;t needed for Positive Mental Attitude. A few optional side missions can be missed, and the tracker flags them.</p></details><details class="tk-faq"><summary><span>Is my progress saved online?</span><i aria-hidden="true"></i></summary><p>No. Your ticks are saved in this browser on this device only. There&#x27;s no account and nothing is sent anywhere. Use Export or a share code to move your progress to another device.</p></details></div></section>
 </div>
 
-<dialog class="tk-dlg" id="tk-dlg" aria-labelledby="tk-dlg-h"><h2 id="tk-dlg-h">Reset everything?</h2><p>This clears all 91 missions, 55 trophies, your 100% counts and side missions on this device. It can't be undone.</p><div class="tk-btns"><button type="button" class="tk-btn" data-cancel>Keep my progress</button><button type="button" class="tk-btn tk-btn-danger" data-confirm>Reset</button></div></dialog>
+<dialog class="tk-dlg" id="tk-dlg" aria-labelledby="tk-dlg-h"><h2 id="tk-dlg-h">Reset everything?</h2><p>This clears all 91 missions, 55 trophies, your 100% counts, side missions and map finds on this device. It can't be undone.</p><div class="tk-btns"><button type="button" class="tk-btn" data-cancel>Keep my progress</button><button type="button" class="tk-btn tk-btn-danger" data-confirm>Reset</button></div></dialog>
 <div class="tk-sr" id="tk-live" aria-live="polite" aria-atomic="true"></div>
 <div class="tk-toast" id="tk-toast" role="status"></div>
 </div>
@@ -107,7 +113,7 @@
 </footer>
 <a class="totop" href="#main" aria-label="Back to top">↑</a>
 <script src="js/hq-data.js" defer></script><script src="app.js" defer></script>
-<script src="js/tracker-data.js" defer></script><script src="tracker.js?v=4" defer></script>
+<script src="js/tracker-data.js" defer></script><script src="js/map-data.js" defer></script><script src="js/map-sync.js?v=1" defer></script><script src="tracker.js?v=5" defer></script>
 <script data-goatcounter="https://gatorline.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
