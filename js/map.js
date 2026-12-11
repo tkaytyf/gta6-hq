@@ -78,8 +78,8 @@ draw();
 /* slug aliases for links from outfits.html whose wording differs from the pin's name */
 const ALIAS={'billiesgiftshop':"billieskeylentogiftshop"};
 let toastT;function toast(msg){let t=document.querySelector('.mp-toast');if(!t){t=document.createElement('div');t.className='mp-toast';t.setAttribute('role','status');el.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
-/* deep link: map.html#store=ferruccio-tucci (brand) or #store=ferruccio-tucci-capri (one branch) */
-function deep(){const m=/[#&]store=([^&]+)/.exec(location.hash);if(!m)return;const q=slug(decodeURIComponent(m[1]));let k=q.replace(/-/g,'');k=ALIAS[k]||k;
+/* deep link: map.html#store=ferruccio-tucci (brand) or #store=ferruccio-tucci-capri (one branch); #pin=SLUG opens any pin by its name slug, e.g. #pin=snapmatic-black-bear-south-of-hamlet */
+function deep(){const m=/[#&](?:store|pin)=([^&]+)/.exec(location.hash);if(!m)return;const q=slug(decodeURIComponent(m[1]));let k=q.replace(/-/g,'');k=ALIAS[k]||k;
  let hit=mk.filter(o=>slug(o.p.n).replace(/-/g,'')===k);if(!hit.length)hit=mk.filter(o=>bslug(o.p).replace(/-/g,'')===k);if(!hit.length){toast('Location not confirmed yet');return}
  on[hit[0].p.c]=true;chips.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',on[b.dataset.c]);b.setAttribute('aria-pressed',on[b.dataset.c])});qEl.value='';draw();
  const wrap=el.closest('.mp-stage')||el;wrap.scrollIntoView({block:'center'});map.closePopup();hit.forEach(o=>{if(!group.hasLayer(o.m))group.addLayer(o.m)});
