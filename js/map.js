@@ -75,9 +75,12 @@ jump.innerHTML=Object.keys(RG).map(n=>'<button type="button" data-r="'+esc(n)+'"
 jump.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const r=RG[b.dataset.r];map.closePopup();
  if(!r)map.flyTo(bounds.getCenter(),fz,{duration:.6});else map.flyToBounds(L.latLngBounds(ll(r[0],r[3]),ll(r[2],r[1])),{duration:.7,padding:[10,10],maxZoom:2.75})});
 draw();
+/* slug aliases for links from outfits.html whose wording differs from the pin's name */
+const ALIAS={'billiesgiftshop':"billieskeylentogiftshop"};
+let toastT;function toast(msg){let t=document.querySelector('.mp-toast');if(!t){t=document.createElement('div');t.className='mp-toast';t.setAttribute('role','status');el.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
 /* deep link: map.html#store=ferruccio-tucci (brand) or #store=ferruccio-tucci-capri (one branch) */
-function deep(){const m=/[#&]store=([^&]+)/.exec(location.hash);if(!m)return;const q=slug(decodeURIComponent(m[1])),k=q.replace(/-/g,'');
- let hit=mk.filter(o=>slug(o.p.n).replace(/-/g,'')===k);if(!hit.length)hit=mk.filter(o=>bslug(o.p).replace(/-/g,'')===k);if(!hit.length)return;
+function deep(){const m=/[#&]store=([^&]+)/.exec(location.hash);if(!m)return;const q=slug(decodeURIComponent(m[1]));let k=q.replace(/-/g,'');k=ALIAS[k]||k;
+ let hit=mk.filter(o=>slug(o.p.n).replace(/-/g,'')===k);if(!hit.length)hit=mk.filter(o=>bslug(o.p).replace(/-/g,'')===k);if(!hit.length){toast('Location not confirmed yet');return}
  on[hit[0].p.c]=true;chips.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',on[b.dataset.c]);b.setAttribute('aria-pressed',on[b.dataset.c])});qEl.value='';draw();
  const wrap=el.closest('.mp-stage')||el;wrap.scrollIntoView({block:'center'});map.closePopup();hit.forEach(o=>{if(!group.hasLayer(o.m))group.addLayer(o.m)});
  const first=hit[0];map._mpBusy=true;
