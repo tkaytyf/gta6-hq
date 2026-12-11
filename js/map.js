@@ -7,7 +7,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const U=8,W=2805,H=3840;
 const ll=(x,y)=>L.latLng(-y/U,x/U);
 const bounds=L.latLngBounds(ll(0,H),ll(W,0));
-const CAT={weapon:['#ff4d6d','Weapons'],car:['#ff9a4a','Cars'],secret:['#b07cff','Secrets'],store:['#ffffff','Stores'],money:['#ffe14d','Money'],clothing:['#ff6fd8','Clothing'],wildlife:['#a6ff5c','Wildlife']};
+const CAT={weapon:['#ff4d6d','Weapons'],car:['#ff9a4a','Cars'],secret:['#b07cff','Secrets'],store:['#ffffff','Stores'],money:['#ffe14d','Money'],clothing:['#ff6fd8','Clothing'],wildlife:['#a6ff5c','Wildlife'],photo:['#4dd8ff','Photo Spots']};
 const ST={sourced:['Sourced','ok'],disputed:['Disputed: sources differ','dis'],reported:['Unverified report','rep']};
 const map=L.map(el,{crs:L.CRS.Simple,minZoom:-1,maxZoom:3.75,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:110,maxBoundsViscosity:.85,attributionControl:true,zoomControl:true,bounceAtZoomLimits:false});
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');

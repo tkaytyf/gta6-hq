@@ -1,0 +1,5 @@
+/* Best Photo Spots (photo-spots.html). Reuses the Wildlife Guide card and filter styles from wildlife.css. */
+.ps-card .wl-row p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.ps-filters{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr)}
+.ps-group[hidden],.ps-card[hidden]{display:none}
+@media (max-width:640px){.ps-filters{grid-template-columns:1fr}}
