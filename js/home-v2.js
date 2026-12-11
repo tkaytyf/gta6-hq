@@ -28,10 +28,10 @@ function hl(text,ts){var out=esc(text);ts.forEach(function(w){if(w.length<2)retu
 var hero=D.querySelector('.hv-hero');
 function open(){if(hero)hero.classList.add('hv-open');if(drop.hidden){drop.hidden=false;inp.setAttribute('aria-expanded','true')}}
 function close(){if(hero)hero.classList.remove('hv-open');if(!drop.hidden){drop.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');sel=-1}
-  var on=D.querySelectorAll('.hv-chip.on');for(var i=0;i<on.length;i++)on[i].classList.remove('on')}
+}
 function render(){var q=inp.value.trim();if(!q){close();return}
   if(!IDX){ul.innerHTML='<li class="hv-empty" role="presentation">Loading the index…</li>';cnt.textContent='';open();load().then(render);return}
-  var all=search(q),ts=terms(q),pc=D.querySelector('.hv-chip.on'),pin=pc&&pc.getAttribute('data-pin');if(pin){var pi=-1;all.forEach(function(r,i){if(pi<0&&r.e.it.u===pin)pi=i});if(pi>0)all.unshift(all.splice(pi,1)[0])}items=all.slice(0,8);sel=items.length?0:-1;
+  var all=search(q),ts=terms(q);items=all.slice(0,8);sel=items.length?0:-1;
   ul.innerHTML=items.length?items.map(function(r,i){var it=r.e.it,d=it.k==='Section'?(it.p||'')+(it.d?' · '+it.d:''):(it.d||'');
     return '<li role="option" id="hv-o'+i+'" aria-selected="'+(i===sel)+'"'+(i===sel?' class="sel"':'')+'><a href="'+esc(it.u)+'" tabindex="-1"><span class="hv-rk">'+esc(LABEL[it.k]||it.k)+'</span><b>'+hl(it.t,ts)+'</b>'+AR+(d?'<small>'+hl(d.slice(0,140),ts)+'</small>':'')+'</a></li>'}).join('')
    :'<li class="hv-empty" role="presentation">No matches for “'+esc(q)+'”. <a href="ask.html?q='+encodeURIComponent(q)+'">Ask Gatorline instead</a>.</li>';
@@ -45,26 +45,39 @@ inp.addEventListener('keydown',function(e){
   if(e.key==='Escape'){if(!drop.hidden){e.preventDefault();e.stopPropagation();close()}else inp.blur();return}
   if(e.key==='Enter'&&sel>-1&&items[sel]&&!drop.hidden){e.preventDefault();location.assign(items[sel].e.it.u)}});
 form.addEventListener('submit',function(e){if(!inp.value.trim()){e.preventDefault();inp.focus()}});
-D.addEventListener('click',function(e){if(!form.contains(e.target)&&!e.target.closest('.hv-chip'))close()});
+D.addEventListener('click',function(e){if(!form.contains(e.target))close()});
 /* "/" focuses the hero field while it is on screen (otherwise Spotlight opens as usual) */
 W.addEventListener('keydown',function(e){if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;var a=D.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
   var r=form.getBoundingClientRect();if(r.bottom>0&&r.top<W.innerHeight){e.preventDefault();e.stopImmediatePropagation();inp.focus()}},true);
-D.addEventListener('click',function(e){var c=e.target.closest('.hv-chip');if(!c)return;e.preventDefault();
-  var was=c.classList.contains('on');close();if(was){inp.value='';return}
-  inp.value=c.getAttribute('data-q');c.classList.add('on');load().then(function(){render()});inp.focus({preventScroll:true})});
-/* secondary links inside bento cards (span, so the card stays one link) */
-D.addEventListener('click',function(e){var s=e.target.closest('.hv-sub[data-href]');if(!s)return;e.preventDefault();e.stopPropagation();location.assign(s.getAttribute('data-href'))},true);
-if(W.matchMedia&&W.matchMedia('(max-width:480px)').matches)inp.setAttribute('placeholder','Search 450+ cars, weapons, patches…');
+if(W.matchMedia&&W.matchMedia('(max-width:480px)').matches)inp.setAttribute('placeholder','Search cars, weapons, patches…');
 if('requestIdleCallback' in W)requestIdleCallback(function(){load()},{timeout:2500});else setTimeout(load,1200);
 
-/* ---------- My Gatorline quick strip ---------- */
+/* ---------- tabs: Hubs / Tools / News / My HQ (no-JS: all panels stay visible, tab links jump to them) ---------- */
+var tabs=[].slice.call(D.querySelectorAll('.hv-tab')),panels=[].slice.call(D.querySelectorAll('.hv-panel'));
+function ids(){return tabs.map(function(t){return t.getAttribute('href').slice(1)})}
+function show(id,focus,push){if(ids().indexOf(id)<0)id='hubs';
+  tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+  panels.forEach(function(p){p.hidden=p.id!==id});
+  if(push&&W.history&&history.replaceState)history.replaceState(null,'','#'+id);
+  if(id==='hq')paintMe()}
+if(tabs.length&&panels.length){D.documentElement.classList.add('hv-js');
+  tabs.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();show(t.getAttribute('href').slice(1),false,true)});
+    t.addEventListener('keydown',function(e){var i=tabs.indexOf(t),n=tabs.length,j=-1;
+      if(e.key==='ArrowRight')j=(i+1)%n;else if(e.key==='ArrowLeft')j=(i-1+n)%n;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;
+      if(j>-1){e.preventDefault();show(tabs[j].getAttribute('href').slice(1),true,true)}})});
+  panels.forEach(function(p){p.setAttribute('tabindex','-1')});
+  var h=(location.hash||'').slice(1);show(ids().indexOf(h)>-1?h:'hubs',false,false);
+  W.addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(ids().indexOf(h)>-1)show(h,false,false)})}
+
+/* ---------- My HQ tab: bookmarks, tools in progress, recently visited (same localStorage as the My Gatorline drawer) ---------- */
+function paintMe(){var g=W.GLUX;if(!g||!g.summary)return;var s;try{s=g.summary()}catch(e){return}
+  var bm=$('#hv-me-bm'),tl=$('#hv-me-tools');if(!bm)return;bm.textContent=s.bookmarks.length;tl.textContent=s.started;$('#hv-me-of').textContent='of '+s.total+' tools';
+  var rec=s.recent.filter(function(x){return x&&x.u&&x.u!=='index.html'}).slice(0,4),b=s.bookmarks.slice(0,4),lst=$('#hv-me-list'),h='';
+  function rows(a){return a.map(function(x){return '<li><a href="'+esc(x.u)+'"><span>'+esc(x.t||x.u)+'</span><small>'+esc(String(x.u).replace(/\.html.*$/,''))+'</small></a></li>'}).join('')}
+  if(rec.length){h+=rows(rec)}
+  if(b.length){h+=(rec.length?'<li class="hv-sep"></li>':'')+rows(b)}
+  if(h){lst.innerHTML=h;$('#hv-me-lab').textContent=rec.length?'Recently visited'+(b.length?' · Bookmarks':''):'Your bookmarks'}}
 var me=$('#hv-me');
-function paintMe(){if(!W.GLUX||!W.GLUX.summary)return;var s;try{s=W.GLUX.summary()}catch(e){return}
-  $('#hv-me-bm').textContent=s.bookmarks.length;$('#hv-me-tools').textContent=s.started;
-  var rec=s.recent.filter(function(x){return x&&x.u&&x.u!=='index.html'}).slice(0,3),bm=s.bookmarks.slice(0,3),lst=$('#hv-me-list'),lab=$('#hv-me-recent small');
-  var pick=rec.length?rec:bm;
-  if(pick.length){lst.innerHTML=pick.map(function(x){return '<i>'+esc(x.t||x.u)+'</i>'}).join('');lab.lastChild.textContent=rec.length?' Recently visited':' Your bookmarks'}
-  me.setAttribute('aria-label','Open My Gatorline: '+s.bookmarks.length+' bookmarks, '+s.started+' of '+s.total+' tools in progress')}
 if(me){me.addEventListener('click',function(){if(W.GLUX&&W.GLUX.openDrawer)W.GLUX.openDrawer();else location.href='dashboard.html'});
   if(W.GLUX)paintMe();W.addEventListener('glux:ready',paintMe);W.addEventListener('storage',paintMe);W.addEventListener('pageshow',paintMe)}
 })();
