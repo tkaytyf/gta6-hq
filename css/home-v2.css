@@ -221,3 +221,7 @@ html:has(.breaking) .hv-hero.hv-dash{padding-top:calc(var(--hdr,64px) + 44px + 3
  .home-qj-pill:hover svg,.home-qj-pill:focus-visible svg{transform:translateX(2px)}
  .home-qj-pill:focus-visible{outline:2px solid var(--hv-gold);outline-offset:2px}
 }
+
+/* Photo upgrade: keep Jason and Cal inside the 100% Tracker (fishing) tile crop */
+.tile[href="tracker.html"] img{object-position:50% 12%}
+@media (max-width:760px){.tile[href="tracker.html"] img{object-position:19% 20%}}
