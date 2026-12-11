@@ -1,0 +1,725 @@
+{
+ "updated": "2026-12-10",
+ "note": "Answers written only from what Gatorline's own pages say. Each links to its source page.",
+ "items": [
+  {
+   "id": "carry-over",
+   "q": "What carries over to Chapter 2?",
+   "a": "Only Family Savings carries past Tourist Trap, up to $5,000. When Chapter 1 ends you lose your pocket cash, your BuckMe checking balance, the cash under Jason's floorboards, the Key Lento house and every personal vehicle. Before Tourist Trap, deposit at an ATM, then use Buck Yourself in the BuckMe app to move money into Family Savings. You can never withdraw it.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "carry over carries over carryover keep transfer survive chapter 2 chapter two tourist trap point of no return family savings lose money",
+   "label": "spoiler"
+  },
+  {
+   "id": "buck-yourself",
+   "q": "How do I put money in Family Savings?",
+   "a": "Before Tourist Trap, deposit at an ATM, then in the BuckMe app use Buck Yourself to move money into Family Savings. Only Family Savings carries over to Chapter 2, up to $5,000, and you can never withdraw it.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "family savings buck yourself buckme savings deposit atm move money save money"
+  },
+  {
+   "id": "guns-chapter-1",
+   "q": "Do you lose your guns after Chapter 1?",
+   "a": "Store your guns in the gun locker or your own vehicle. You can get them back cheaply at Gellhorn Outfitters in Chapter 2. Sources disagree on the details: GTA6.house says unique weapons you've collected carry over, and player reports on Reddit say weapon purchases and upgrades do too, so storing guns is the safe choice either way.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "guns weapons lose lost gun locker store guns chapter 1 chapter 2 gellhorn outfitters buy back",
+   "label": "disputed"
+  },
+  {
+   "id": "clothes-chapter-1",
+   "q": "Do bought clothes stay after Chapter 1?",
+   "a": "Yes. Clothes you buy stay in your wardrobe after Chapter 1.",
+   "u": "shops.html#outfits",
+   "p": "Shops, outfits & mods",
+   "k": "clothes clothing outfits wardrobe stay keep chapter 1 chapter 2"
+  },
+  {
+   "id": "chapter-2-cash",
+   "q": "How much money do you start Chapter 2 with?",
+   "a": "Expect to start Chapter 2 with just a few hundred dollars. Only Family Savings carries over, up to $5,000.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "start chapter 2 money cash broke few hundred dollars"
+  },
+  {
+   "id": "mission-replay",
+   "q": "Can you replay missions in GTA 6?",
+   "a": "No. There's no mission replay or chapter select. The game has 15 save slots, so keep a manual save at the start and end of every chapter. You can't save during a mission, in combat or in a chase.",
+   "u": "first-10-hours.html#habits",
+   "p": "First 10 hours",
+   "k": "replay missions mission replay chapter select redo redo mission go back previous mission"
+  },
+  {
+   "id": "save-slots",
+   "q": "How many save slots does GTA 6 have?",
+   "a": "The game has 15 save slots. Because there's no mission replay or chapter select, keep a manual save at the start and end of every chapter. You can't save during a mission, in combat or in a chase.",
+   "u": "first-10-hours.html#habits",
+   "p": "First 10 hours",
+   "k": "save slots manual save how to save saving save game autosave"
+  },
+  {
+   "id": "trophies-count",
+   "q": "How many trophies does GTA 6 have?",
+   "a": "55 trophies: 1 platinum, 2 gold, 6 silver and 46 bronze. All are single-player, and platinum takes about 200 hours.",
+   "u": "trophies.html",
+   "p": "PS5 trophy guide",
+   "k": "trophies achievements platinum how many trophy list"
+  },
+  {
+   "id": "missable-trophies",
+   "q": "Are there missable trophies?",
+   "a": "PowerPyx lists no missable trophies. Lucia's Chapter 1 balcony meditation isn't needed for Positive Mental Attitude, but it's gone after Chapter 1 and takes a minute, so do the balcony anyway. GTABase also warns that the Irredeemable criminal profile is permanent, so keep it in mind on a trophy run.",
+   "u": "trophies.html#roadmap",
+   "p": "PS5 trophy guide",
+   "k": "missable trophies miss trophy positive mental attitude balcony meditation irredeemable"
+  },
+  {
+   "id": "cheats",
+   "q": "Do cheats turn off trophies?",
+   "a": "Yes. Cheats turn off trophies and saving.",
+   "u": "trophies.html#roadmap",
+   "p": "PS5 trophy guide",
+   "k": "cheats cheat codes disable trophies saving"
+  },
+  {
+   "id": "properties-income",
+   "q": "Do properties make money in GTA 6?",
+   "a": "No. You can't buy houses or businesses. No property pays an income, and garages are just parking spaces, so the return is convenience, not cash.",
+   "u": "properties.html#roi",
+   "p": "Properties & garages",
+   "k": "properties property income passive money businesses buy house houses real estate roi"
+  },
+  {
+   "id": "buy-garage",
+   "q": "Can you buy garages, and how much do they cost?",
+   "a": "Yes. There are 8 garages to buy through the Vice City Real Estate app after Daily Driver in Chapter 2. Each holds one car and costs $4,000 to $40,000. The cheapest is Mitchell Auto Center in Kelly County at $4,000, listed as the one to buy first.",
+   "u": "properties.html#garages",
+   "p": "Properties & garages",
+   "k": "buy garage garages cost price cheapest garage real estate app mitchell auto"
+  },
+  {
+   "id": "little-boxes",
+   "q": "How do you get the Little Boxes trophy?",
+   "a": "Buy all eight garages (about $160,000). Story garages don't count.",
+   "u": "properties.html#roi",
+   "p": "Properties & garages",
+   "k": "little boxes trophy all garages"
+  },
+  {
+   "id": "safehouses",
+   "q": "What safehouses do you get in each chapter?",
+   "a": "Jason's house in Key Lento (Chapter 1, lost at Tourist Trap), the Starlet Motel room in Kelly County (Chapter 2), Apartment 201 in Bayside, Vice City (Chapter 3), The Y Hotel Room 701 in Ocean Beach (Chapter 4) and the Penthouse at Tequesta Retreat (Chapter 5).",
+   "u": "properties.html#safehouses",
+   "p": "Properties & garages",
+   "k": "safehouse safehouses house home apartment hotel where do you live base",
+   "label": "spoiler"
+  },
+  {
+   "id": "marked-bills",
+   "q": "Why can't I sell bank cash to a fence?",
+   "a": "Banks pay in marked bills with dye packs, and without the jammer the marked bills are ruined when you leave the area. You need the Dye Pack Jammer from the Chapter 3 mission Credit Check before a fence will buy them. Fence marked bills with Yasmani in Little Cuba.",
+   "u": "heists.html#unlock",
+   "p": "Banks & heists",
+   "k": "marked bills dye pack jammer fence sell bank cash bank money ruined"
+  },
+  {
+   "id": "banks-unlock",
+   "q": "When can you rob banks?",
+   "a": "The 14 small banks open after the Chapter 3 mission Credit Check, which also gives you the Dye Pack Jammer. The 8 vaults open at the end of Chapter 4 with That's Where The Money Is…: follow an armored van and slip in while the vault is open.",
+   "u": "heists.html#unlock",
+   "p": "Banks & heists",
+   "k": "rob banks bank robbery heist vaults unlock when banks open credit check",
+   "label": "spoiler"
+  },
+  {
+   "id": "bank-payouts",
+   "q": "How much do banks pay?",
+   "a": "Small banks pay $5,000 to $45,000 depending on the bank, and you must empty both the drawer and the safe or the job stays incomplete. Bank vaults at the end of Chapter 4 pay $65,000 to $205,000.",
+   "u": "heists.html#small-banks",
+   "p": "Banks & heists",
+   "k": "bank payout pay banks worth lombank fleeca shorefront vault money"
+  },
+  {
+   "id": "vault-escape",
+   "q": "How do you escape after a bank vault?",
+   "a": "A vault gives you four stars at once. Take a fast motorbike, which threads traffic better than a car. Once out of sight, switch vehicles and change your outfit to clear heat icons. Bring your partner too: one person can't carry a full vault, so hand bags to your partner.",
+   "u": "heists.html#escape",
+   "p": "Banks & heists",
+   "k": "escape vault getaway four stars motorbike bank escape police"
+  },
+  {
+   "id": "dime-on-the-dollar",
+   "q": "How do you get Dime on the Dollar?",
+   "a": "Fence marked bills with Yasmani in Little Cuba. Laundering $250,000 unlocks Dime on the Dollar.",
+   "u": "heists.html#unlock",
+   "p": "Banks & heists",
+   "k": "dime on the dollar trophy yasmani launder laundering"
+  },
+  {
+   "id": "hurricanes",
+   "q": "How do you unlock hurricanes?",
+   "a": "Hurricanes are locked behind Freddie's secret mission at a prepper bunker in North Leonard County. Break in once, wait for his text, then beat his upgraded defenses. After that, hurricanes can hit at any time.",
+   "u": "secrets.html#weather",
+   "p": "Secrets & easter eggs",
+   "k": "hurricane hurricanes unlock weather storm freddie bunker prepper"
+  },
+  {
+   "id": "ufo",
+   "q": "When does the UFO appear?",
+   "a": "Late at night, after 2 AM, on the road north-west of the Starlet Motel in Kelly County. Go alone and keep trying if nothing shows. The abduction unlocks the trophy The Truth Is Out There. Earliest: Chapter 2.",
+   "u": "secrets.html#weather",
+   "p": "Secrets & easter eggs",
+   "k": "ufo alien aliens abduction starlet motel kelly county truth is out there spaceship"
+  },
+  {
+   "id": "police-description",
+   "q": "How do you lose the police description fast?",
+   "a": "A cap and sunglasses can clear the police's description of you, so keep a set handy. Police track your face, clothes, car, weapon and whether you travel as a couple, and a spare outfit in your trunk clears those fast.",
+   "u": "answers.html#how-do-you-lose-the-police-description-fast",
+   "p": "Quick answers",
+   "k": "police description cap sunglasses disguise lose cops heat fast wanted"
+  },
+  {
+   "id": "lose-wanted",
+   "q": "How do you lose the cops?",
+   "a": "First break line of sight and get out of the red search area; forests, bridges and buildings help. Then clear each heat icon, because clearing one icon doesn't clear the others. Gray stars mean they lost sight of you but are still searching, so change clothes, car or look now.",
+   "u": "wanted.html#escape",
+   "p": "Cops & wanted level",
+   "k": "lose cops police wanted level escape get away stars search area"
+  },
+  {
+   "id": "heat-icons",
+   "q": "What do the heat icons mean?",
+   "a": "They show what the police know about you. Head: your appearance (clear with a cap and sunglasses, a haircut, or a mask put on before the crime). Hanger: your outfit (change your whole outfit, including a spare from your trunk). Camera: CCTV footage (destroy the footage inside the building). Car: your vehicle (ditch it, or respray at Pay 'n' Spray). Couple: two suspects together (split Jason and Lucia up). Gun: your weapon (hide or drop it).",
+   "u": "wanted.html#heat",
+   "p": "Cops & wanted level",
+   "k": "heat icons heat indicator outfit recognized cctv pay n spray respray what police know"
+  },
+  {
+   "id": "stars",
+   "q": "What do the wanted stars mean?",
+   "a": "Transparent: a crime was reported, but the suspect is unknown. White: police see you and know who you are. Flashing: you're losing them. Gray: they lost sight of you but are still searching. Red: you're wanted inside the red area on the map. One star sends one car, two stars several, and three brings an armed helicopter. Six is the maximum.",
+   "u": "wanted.html#stars",
+   "p": "Cops & wanted level",
+   "k": "stars wanted stars colors gray grey red flashing transparent helicopter max stars"
+  },
+  {
+   "id": "vault-radio",
+   "q": "Where is the hidden Vault Radio station?",
+   "a": "Once you reach Vice City, find The Vault nightclub and scan the pink gas-mask poster inside.",
+   "u": "radio.html#hidden",
+   "p": "Radio stations",
+   "k": "vault radio hidden station nightclub gas mask poster secret radio"
+  },
+  {
+   "id": "sniper-of-la-perle",
+   "q": "How do you unlock The Sniper of La Perle?",
+   "a": "The Sniper of La Perle is a hidden playlist hosted by Kodak Black and Michael Brun. Scan four albums: the Jack of Hearts studio, Aunt Zola's Soul Food, Twa Ponya Tattoo and the Drip Drops store.",
+   "u": "radio.html#hidden",
+   "p": "Radio stations",
+   "k": "sniper of la perle hidden playlist kodak black michael brun albums"
+  },
+  {
+   "id": "radio-count",
+   "q": "How many radio stations are there?",
+   "a": "GameSpot counts 22 stations; OpenLeonida and others count 23.",
+   "u": "radio.html#search",
+   "p": "Radio stations",
+   "k": "radio stations how many songs music stations count",
+   "label": "disputed"
+  },
+  {
+   "id": "meteorites",
+   "q": "When should you look for meteorite chunks?",
+   "a": "At night. Meteorite chunks glow in the dark. There are 69 meteorite fragments on the GTADB map.",
+   "u": "collectibles.html#clues",
+   "p": "Collectibles",
+   "k": "meteorite meteorites chunks fragments glow night"
+  },
+  {
+   "id": "collectible-counts",
+   "q": "How many collectibles are there?",
+   "a": "PowerPyx and Mobalytics count 480 collectible cards across 18 sets, while the GTADB map pins 400. The GTADB map also lists 130 stunt jumps, 202 Under the bridge, 69 meteorite fragments, 56 Ahol street art, 90 magazines and 13 luxury watches, and Mobalytics lists 125 Cocaine Flamingos and 18 meditation spots. Counts differ between guides.",
+   "u": "collectibles.html#counts",
+   "p": "Collectibles",
+   "k": "collectibles how many cards collectible cards stunt jumps flamingos counts 100 percent",
+   "label": "disputed"
+  },
+  {
+   "id": "pawn-shops",
+   "q": "Where can you sell collectibles?",
+   "a": "Pawn shops buy collectible cards, meteorites and doubloons. Hamlet has the closest early one.",
+   "u": "collectibles.html#clues",
+   "p": "Collectibles",
+   "k": "pawn shop sell cards meteorites doubloons hamlet"
+  },
+  {
+   "id": "parrot",
+   "q": "What does the parrot tell you?",
+   "a": "At the Exotic Animals Front behind a liquor store, the parrot tells you where the cash stash is.",
+   "u": "collectibles.html#clues",
+   "p": "Collectibles",
+   "k": "parrot exotic animals liquor store cash stash"
+  },
+  {
+   "id": "map-colors",
+   "q": "What do dark blue buildings on the map mean?",
+   "a": "Dark blue buildings on the map can be entered. Rotate and zoom to spot the doors.",
+   "u": "collectibles.html#clues",
+   "p": "Collectibles",
+   "k": "dark blue buildings map enter enterable doors"
+  },
+  {
+   "id": "carry-cash",
+   "q": "How much cash can you carry, and what happens if you die?",
+   "a": "You can carry up to $20,000. If you're Wasted or Busted, you can lose the cash you're carrying: IGN and Push Square say you lose all of it, while PC Gamer says a few hundred dollars. Shops take pocket cash only for buys up to $999, and BuckMe pays for anything bigger.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "carry cash limit wasted busted die death lose money 20000 pocket cash 999",
+   "label": "disputed"
+  },
+  {
+   "id": "mailbox",
+   "q": "Where does early mission pay go before BuckMe unlocks?",
+   "a": "Before BuckMe unlocks, early mission pay lands in the mailbox outside Jason's house and you can stash cash under his floorboards.",
+   "u": "first-10-hours.html#habits",
+   "p": "First 10 hours",
+   "k": "mailbox mission pay floorboards stash jason's house early money"
+  },
+  {
+   "id": "checking-cap",
+   "q": "Why isn't my pay coming in?",
+   "a": "Once BuckMe checking hits its cap, new pay is held back, so move money into Family Savings to keep it coming in. Family Savings goals raise the checking cap: $5,000 saved raises it to $15,000, $10,000 to $100,000, $100,000 to $500,000, and $500,000 or $1,000,000 to $2,000,000.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "checking cap pay held back buckme limit savings goals not getting paid"
+  },
+  {
+   "id": "make-money",
+   "q": "What's the best way to make money?",
+   "a": "Early on: raid gang hideouts (Illegal Operations) from Gone Fishing and fence the loot, sell narcotics to Donnie or Brian, and do Kenton's treasure dives from Island Dreams. Robbing crews fleeing a crime pays $1,000 to $15,000. Later: sell cars to Moses (Chapter 2) and Randy (Chapter 3), back-door store robberies with the snap gun (Chapter 3, $6,000 to $15,000), small banks after Credit Check, and Pilot Pete's drop runs in Chapter 4 ($10,000 to $20,000).",
+   "u": "money.html#methods",
+   "p": "Money guide",
+   "k": "make money earn cash fast rich get rich quick get money best money method grind farming"
+  },
+  {
+   "id": "donnie-brian",
+   "q": "Who should I sell stolen goods to, Donnie or Brian?",
+   "a": "Donnie pays more than Brian for narcotics, and neither fence lasts the whole story. Donnie stops buying once Clear Skies starts. Brian is at his Key Lento lockup.",
+   "u": "first-10-hours.html#chapter1",
+   "p": "First 10 hours",
+   "k": "donnie brian fence sell narcotics drugs stolen goods",
+   "label": "spoiler"
+  },
+  {
+   "id": "sell-cars",
+   "q": "Who buys stolen cars?",
+   "a": "From Chapter 2, Moses buys older cars without trackers; VGC reports an average of $1,000 to $5,000, with a cooldown between sales. From Chapter 3, Randy pays more for flashy cars. PC Gamer reports $1,000 to $20,000 overall.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "sell cars stolen cars moses randy fence cars car dealer export"
+  },
+  {
+   "id": "waink",
+   "q": "What does the WAiNK app do?",
+   "a": "Hold up on the D-pad to open WAiNK. It scans cars and shows a car's value, lock, alarm, tracker and registration cost. Scanning 200 vehicles with WAiNK is on the 100% list.",
+   "u": "first-10-hours.html#early-money",
+   "p": "First 10 hours",
+   "k": "waink app scan cars phone tracker value registration"
+  },
+  {
+   "id": "phone-apps",
+   "q": "What phone apps are in GTA 6?",
+   "a": "WhatUp (messages and calls), Camera/Gallery, Snapmatic (a social feed; no public posts, because Jason and Lucia are on the run), WAiNK (car scans), Fitness, BuckMe (banking), RydeMe (taxi rides usable as fast travel), Scooter Bros (paid delivery of your registered car, from Moses' quest in Chapter 2) and Vice City Real Estate (buy garages, after Daily Driver in Chapter 2). LifeInvader and Bleeter from GTA V aren't phone apps in GTA 6.",
+   "u": "shops.html#apps",
+   "p": "Shops, outfits & mods",
+   "k": "phone apps smartphone rydeme scooter bros snapmatic whatup fast travel taxi"
+  },
+  {
+   "id": "demolition-derby",
+   "q": "How much does the Demolition Derby pay?",
+   "a": "Ambrosia Raceway pays over $3,000 for a win on the oval and about double on the figure-eight, and you can repeat it. PC Gamer reports $3,800 to $6,300 per win.",
+   "u": "money.html#rules",
+   "p": "Money guide",
+   "k": "demolition derby ambrosia raceway race pays repeatable"
+  },
+  {
+   "id": "chapter-1-optionals",
+   "q": "Which optional missions are Chapter 1 only?",
+   "a": "Get Shirley's Rum, Ring the Bell! and Find the Lost Drugs (four packages worth about $900 each) are only offered in Chapter 1. Overall, four optional missions can be missed for good, though none is needed for a trophy.",
+   "u": "first-10-hours.html#chapter1",
+   "p": "First 10 hours",
+   "k": "chapter 1 only optionals optional missions missable shirley's rum ring the bell lost drugs",
+   "label": "spoiler"
+  },
+  {
+   "id": "missions-count",
+   "q": "How many story missions are there?",
+   "a": "PC Gamer lists 91 story missions. Counts vary by site: Previously has 115 and CutsceneWire has 119, because the bigger totals count phone calls, payments and optional steps as missions too.",
+   "u": "missions.html#chapters-list",
+   "p": "Missions",
+   "k": "how many missions story missions chapters mission count length",
+   "label": "disputed"
+  },
+  {
+   "id": "stuck-call",
+   "q": "I'm stuck waiting for a mission call. What do I do?",
+   "a": "Some story calls only come after time passes. Patch 01.002.002 fixed story and mission calls that didn't trigger, so update the game, then pass time with side activities.",
+   "u": "missions.html#tips",
+   "p": "Missions",
+   "k": "stuck waiting call mission not triggering story progression phone call bug"
+  },
+  {
+   "id": "latest-patch",
+   "q": "What's the latest GTA 6 patch?",
+   "a": "Update 01.003.001, released December 8, 2026. Rockstar's notes: it fixes mission-blocking issues in Fully Catered, Power Play and The Cartel Heist, improves autosaves, and fixes the heat haze effect, merged or invisible player models, getting stuck in Joey's Mod Shop, map clipping when using the in-game phone, Wanted levels not applied correctly, Store Page tile links, LOD pops and in-game text. About 612 MB on PS5 and 1.77 GB on Xbox Series X|S.",
+   "u": "news.html#patches",
+   "p": "News, patches & glitches",
+   "k": "latest patch update patch notes newest version 01.003.001 current update"
+  },
+  {
+   "id": "stash-bag-glitch",
+   "q": "Does the stash-bag infinite money glitch still work?",
+   "a": "IGN, GamesRadar+ and Vice report that the stash-bag duplication glitch no longer works after update 01.003.001 (December 8, 2026). Rockstar's patch notes do not list this fix.",
+   "u": "news.html#stash-bag-glitch",
+   "p": "News, patches & glitches",
+   "k": "stash bag glitch infinite money duplication exploit money glitch still work patched",
+   "label": "reported"
+  },
+  {
+   "id": "autosave-bug",
+   "q": "Is the autosave bug fixed?",
+   "a": "Patch 01.002.002 fixed autosave, and update 01.003.001 (December 8, 2026) says it improved autosaves that had still been failing for some players.",
+   "u": "news.html#glitches",
+   "p": "News, patches & glitches",
+   "k": "autosave bug not working fixed saving bug"
+  },
+  {
+   "id": "online",
+   "q": "Is GTA 6 Online out?",
+   "a": "No. Rockstar calls GTA VI \"a single-player experience\" and hasn't announced an online mode or date, so it's TBA. On December 9, 2026, Kotaku reported, citing unnamed sources, that the online mode is likely to arrive around summer 2027 or later. Rockstar has not announced this, so treat it as an unconfirmed report.",
+   "u": "dlc.html#online",
+   "p": "DLC & GTA Online",
+   "k": "online multiplayer gta online out release date when online coming",
+   "label": "unconfirmed"
+  },
+  {
+   "id": "pc-version",
+   "q": "Is GTA 6 coming to PC?",
+   "a": "Not announced. Rockstar hasn't announced a PC version or date. Polygon has a report claiming a date in early 2027, but that is a report, not an announcement. A December 4, 2026 Take-Two takedown notice mentioned a PC build \"prior to Take-Two's commercial release\"; TheGamer reads that as confirmation of a PC port, while other outlets call it a hint.",
+   "u": "news.html#pc-version-not-announced",
+   "p": "News, patches & glitches",
+   "k": "pc version windows computer steam pc release port",
+   "label": "unconfirmed"
+  },
+  {
+   "id": "platforms",
+   "q": "What platforms is GTA 6 on?",
+   "a": "GTA VI launched single-player on PS5 and Xbox Series X|S on November 19, 2026. A PC version hasn't been announced.",
+   "u": "dlc.html#online",
+   "p": "DLC & GTA Online",
+   "k": "platforms consoles ps5 xbox switch release date launch out now"
+  },
+  {
+   "id": "price",
+   "q": "How much does GTA 6 cost?",
+   "a": "US prices are $79.99 for Standard and $99.99 for Ultimate.",
+   "u": "news.html#gta-vi-is-out-on-ps5-and-xbox-series-x-s",
+   "p": "News, patches & glitches",
+   "k": "price cost how much buy standard ultimate edition dollars"
+  },
+  {
+   "id": "story-dlc",
+   "q": "Will GTA 6 get story DLC?",
+   "a": "No story expansion has been announced (checked November 24, 2026). Rockstar's Stephen Donkin told Kotaku a few map areas leave \"options in the future\", which is a comment on design, not an announcement.",
+   "u": "dlc.html#dlc",
+   "p": "DLC & GTA Online",
+   "k": "dlc story expansion expansions dlc coming add on"
+  },
+  {
+   "id": "vintage-pack",
+   "q": "What is the Vintage Vice City Pack?",
+   "a": "A '55 Vapid Stanier with a garage on Ocean Beach, plus '80s outfits, hairstyles and a palm-print pattern that nods to Tommy Vercetti's shirt. It came free with pre-orders and now costs $5 on its own.",
+   "u": "dlc.html#dlc",
+   "p": "DLC & GTA Online",
+   "k": "vintage vice city pack pre order preorder bonus stanier"
+  },
+  {
+   "id": "ultimate-edition",
+   "q": "What does the Ultimate Edition include?",
+   "a": "Outfits, vehicles and weapons spread across the story, plus two extra activities: the PTT Youngin$ compound raid and Wyman's Classic Car Collection. Sources mention the '95 Grotti Cheetah unlocking in Chapter 5 and Wyman's collection opening in Chapter 2.",
+   "u": "dlc.html#dlc",
+   "p": "DLC & GTA Online",
+   "k": "ultimate edition extras bonus wyman classic car collection"
+  },
+  {
+   "id": "bigfoot",
+   "q": "Is Bigfoot in GTA 6?",
+   "a": "Yes, confirmed, as the Skunk Ape in the Grassrivers swamps. Follow it to an effigy and you black out. Outlets list the location as disputed.",
+   "u": "secrets.html#myths",
+   "p": "Secrets & easter eggs",
+   "k": "bigfoot skunk ape sasquatch swamp grassrivers",
+   "label": "disputed"
+  },
+  {
+   "id": "skunk-ape-quest",
+   "q": "How does the Skunk Apeology quest work?",
+   "a": "Skunk Apeology 101 is Kirk's night-only quest line. It starts in Chapter 1 and finishes in Chapter 2.",
+   "u": "secrets.html#eggs",
+   "p": "Secrets & easter eggs",
+   "k": "skunk apeology kirk quest night only",
+   "label": "spoiler"
+  },
+  {
+   "id": "circles-of-hell",
+   "q": "How do you find the Circles of Hell?",
+   "a": "Between midnight and 4 AM, two metalheads in a northern Port Gellhorn garage take you on a trip that ends with the Hellspawn Comshot 12 and a max-health boost.",
+   "u": "secrets.html#weather",
+   "p": "Secrets & easter eggs",
+   "k": "circles of hell hellspawn comshot port gellhorn metalheads midnight max health"
+  },
+  {
+   "id": "cool-dog",
+   "q": "What is the Cool Dog easter egg?",
+   "a": "Drift at sea for about 5 minutes and a dog on a jet ski rescues you. Also called Lucky Dog.",
+   "u": "secrets.html#eggs",
+   "p": "Secrets & easter eggs",
+   "k": "cool dog lucky dog jet ski drift sea ocean rescue"
+  },
+  {
+   "id": "arthur-hat",
+   "q": "Where is Arthur Morgan's hat?",
+   "a": "At a yard sale in southern Port Gellhorn, from Chapter 2.",
+   "u": "secrets.html#eggs",
+   "p": "Secrets & easter eggs",
+   "k": "arthur morgan hat red dead yard sale port gellhorn cowboy"
+  },
+  {
+   "id": "easter-egg-nest",
+   "q": "Where is the easter egg nest?",
+   "a": "Climb a giant tower to a nest of painted eggs and throw one off. Outlets disagree on which tower.",
+   "u": "secrets.html#eggs",
+   "p": "Secrets & easter eggs",
+   "k": "easter egg nest painted eggs tower",
+   "label": "disputed"
+  },
+  {
+   "id": "parachute-myth",
+   "q": "Do you get a parachute when you jump off a building?",
+   "a": "No, that's debunked. You only get one bailing from an aircraft or picking one up.",
+   "u": "secrets.html#myths",
+   "p": "Secrets & easter eggs",
+   "k": "parachute jump building myth skydive"
+  },
+  {
+   "id": "casino",
+   "q": "Is there a casino you can play in?",
+   "a": "No. That myth is debunked: the doors are shut at launch.",
+   "u": "secrets.html#myths",
+   "p": "Secrets & easter eggs",
+   "k": "casino gambling play gamble"
+  },
+  {
+   "id": "sail-off-map",
+   "q": "Can you sail off the map?",
+   "a": "No, that's debunked. You run out of fuel or the engine fails at the edge.",
+   "u": "secrets.html#myths",
+   "p": "Secrets & easter eggs",
+   "k": "sail off the map edge of map boat ocean leave map"
+  },
+  {
+   "id": "kalaga-code",
+   "q": "What is the Mount Kalaga tower code?",
+   "a": "Code 69185 opens a shed at the Mount Kalaga fire-watch tower with a logbook. It comes from a single outlet and is listed as unsolved; one account says the logbook mentions UFOs, which is unverified.",
+   "u": "secrets.html#myths",
+   "p": "Secrets & easter eggs",
+   "k": "mount kalaga code 69185 fire watch tower shed logbook",
+   "label": "unverified"
+  },
+  {
+   "id": "alien-lab",
+   "q": "What is the alien lab keypad code?",
+   "a": "Code 2314 in an empty lab south of Hamlet, shown but never completed on video. It's listed as unsolved and unverified.",
+   "u": "secrets.html#board",
+   "p": "Secrets & easter eggs",
+   "k": "alien lab keypad 2314 baby alien hamlet code",
+   "label": "unverified"
+  },
+  {
+   "id": "animals",
+   "q": "How many animals are there, and how do you study them?",
+   "a": "255 animals in 8 tabs: 61 hunting, 35 fishing, 18 mammals, 34 cats & dogs, 6 reptiles, 60 birds, 18 aquatic and 23 other. Studying 100 animals counts toward 100%, and you never have to kill anything to do it. Study through binoculars or a rifle scope; fish must be caught.",
+   "u": "activities.html#wildlife",
+   "p": "Fishing, hunting & wildlife",
+   "k": "animals wildlife how many study binoculars animal log 100 percent"
+  },
+  {
+   "id": "hunting",
+   "q": "How do you unlock hunting?",
+   "a": "Hunting jobs come from Bret Vogel near Mount Kalaga. He texts Jason after Coffee Break in Chapter 2, and his first job teaches hunting. A single shot to the head or heart keeps the carcass pristine.",
+   "u": "activities.html#hunting",
+   "p": "Fishing, hunting & wildlife",
+   "k": "hunting hunt bret vogel unlock rifle pristine carcass",
+   "label": "spoiler"
+  },
+  {
+   "id": "fishing",
+   "q": "How does fishing work?",
+   "a": "Cast, reel slowly to tempt a bite, then tire the fish by pulling against it. Each catch goes in your log. Beat Cal's fishing challenge to unlock Baited My Tackle.",
+   "u": "activities.html#hunting",
+   "p": "Fishing, hunting & wildlife",
+   "k": "fishing fish rod reel cast baited my tackle cal challenge"
+  },
+  {
+   "id": "gators",
+   "q": "Where can you find alligators?",
+   "a": "American Alligators are in the Grassrivers wetlands and Buckskin Swamp. The rare Albino American Alligator is near the Hamlet fishing spot (Clean Up After Donnie). Alligators attack if you get close, so study them from a distance.",
+   "u": "activities.html#gators",
+   "p": "Fishing, hunting & wildlife",
+   "k": "alligator alligators gator gators crocodile croc albino grassrivers"
+  },
+  {
+   "id": "side-activities",
+   "q": "What side activities are there?",
+   "a": "5 golf courses, 100 basketball hoops, 7 pool opponents, 40 unique races, 14 shooting ranges, 14 drone race spots, 4 arcade games and 18 meditation spots.",
+   "u": "activities.html#side",
+   "p": "Fishing, hunting & wildlife",
+   "k": "side activities golf basketball pool races shooting range drone arcade meditation things to do"
+  },
+  {
+   "id": "switch-characters",
+   "q": "How do you switch between Jason and Lucia?",
+   "a": "Yes, but not right away. You play Lucia in the Prologue, then mostly Jason in Chapter 1. Free switching (Partner Freeroam) unlocks in Chapter 2 after the mission Coffee Break, according to Eurogamer and Rock Paper Shotgun; a couple of guides name the neighboring mission Breakfast Run, so the exact trigger is not fully agreed. On PS5, hold Right on the D-pad and press R1. Some story missions are marked J or L and lock you to that character.",
+   "u": "characters.html#faq",
+   "p": "Characters",
+   "k": "switch characters jason lucia change character partner freeroam swap",
+   "label": "disputed"
+  },
+  {
+   "id": "play-first",
+   "q": "Who do you play first in GTA 6?",
+   "a": "Lucia. The game opens with her Prologue in prison, then Jason's first mission, Gone Fishing, follows straight after.",
+   "u": "characters.html#faq",
+   "p": "Characters",
+   "k": "who do you play first start prologue lucia jason beginning"
+  },
+  {
+   "id": "main-characters",
+   "q": "Who are the main characters?",
+   "a": "Jason Duval and Lucia Caminos are the two playable leads. Rockstar's official site also profiles six more: Cal Hampton, Brian Heder, Raul Bautista, Boobie Ike, Dre'Quan Priest and the rap duo Real Dimez (Bae-Luxe and Roxy).",
+   "u": "characters.html#faq",
+   "p": "Characters",
+   "k": "main characters cast who is in gta 6 protagonists leads"
+  },
+  {
+   "id": "voice-actors",
+   "q": "Who voices Jason and Lucia?",
+   "a": "Dylan Rourke plays Jason Duval and Manni L. Perez plays Lucia Caminos, according to the cast list Rockstar published with the game's credits (as reported by VGC and GameSpot).",
+   "u": "characters.html#faq",
+   "p": "Characters",
+   "k": "voice actor actors voices who plays jason lucia cast"
+  },
+  {
+   "id": "map-size",
+   "q": "How big is the GTA 6 map?",
+   "a": "Rockstar told Edge the landmass is nearly as big as GTA IV, GTA V and Red Dead Redemption 2 combined. \"Twice GTA V\" is second-hand, and no official area has been published. Rockstar told The New York Times that Vice City is twice the size of Los Santos.",
+   "u": "compare.html#gta5",
+   "p": "GTA 5 vs GTA 6 & Miami",
+   "k": "map size how big bigger than gta 5 square miles landmass vice city los santos"
+  },
+  {
+   "id": "regions",
+   "q": "What are the regions of Leonida?",
+   "a": "Six regions: Vice City (the big city; the story moves here in Chapter 3), the Leonida Keys (where the game begins), Grassrivers (wetlands of gators, mangroves and airboats), Port Gellhorn (the Chapter 2 base), Ambrosia (the industrial heart, with Ambrosia Raceway Park) and Mount Kalaga (a national park for hunting, fishing and off-road trails).",
+   "u": "map.html#regions",
+   "p": "Interactive map",
+   "k": "regions areas map leonida vice city keys grassrivers port gellhorn ambrosia mount kalaga counties"
+  },
+  {
+   "id": "map-pins",
+   "q": "Is there an interactive GTA 6 map?",
+   "a": "Yes. Gatorline's map uses Rockstar's official Leonida map poster with sourced pins for weapons, cars, secrets, stores, money and wildlife. A pin with a ring is an approximate location.",
+   "u": "map.html#explore",
+   "p": "Interactive map",
+   "k": "interactive map pins locations find on map"
+  },
+  {
+   "id": "fastest-car",
+   "q": "What's the fastest car in GTA 6?",
+   "a": "On the car finder's 0–10 speed bars, the top listed cars are the Progen Emerus (8.3), the Pegassi Vitello (8.2), and the Bravado Gauntlet Hellfire and Piccia Furia (7.8 each). The Emerus is a cheat unlocked by finishing every vehicle challenge, and cheats turn off trophies and saving. These are in-game stat bars, not measured top speeds.",
+   "u": "car-finder.html",
+   "p": "Car finder",
+   "k": "fastest car cars speed top speed quickest supercar emerus vitello"
+  },
+  {
+   "id": "car-locations",
+   "q": "Where can I find cars?",
+   "a": "The cars database lists 101 standout vehicles by area. An area tells you where to look, not a guaranteed parking spot, and spawns can change with time of day and story progress.",
+   "u": "cars.html#cars-db",
+   "p": "Cars",
+   "k": "car locations spawn where find cars rare cars vehicles"
+  },
+  {
+   "id": "weapon-locations",
+   "q": "Where are the unique weapons?",
+   "a": "The weapons database lists 73 free named weapons with where to find them. GTA Town says story-mission weapons can be missed because there's no mission replay. Counts differ: gta6map.io tracks 102 unique-weapon locations.",
+   "u": "weapons.html#weapons-db",
+   "p": "Weapons",
+   "k": "weapons weapon locations unique guns find guns rocket launcher sniper"
+  },
+  {
+   "id": "outfits-saved",
+   "q": "How many outfits can you save?",
+   "a": "Everything you buy or earn is stored in the safehouse wardrobe, and you can save up to 15 outfits. Guides say a personal car's trunk holds five outfits (unverified report: one guide says 3 accessories per type instead).",
+   "u": "outfits.html#basics",
+   "p": "GTA 6 Outfits",
+   "k": "save outfits saved outfits wardrobe trunk how many outfits"
+  },
+  {
+   "id": "change-clothes",
+   "q": "Where can you change clothes?",
+   "a": "Clothing stores with fitting rooms, Ammu-Nations with lockers, safehouse wardrobes or your trunk. Changing your whole outfit clears the police's clothing description.",
+   "u": "shops.html#outfits",
+   "p": "Shops, outfits & mods",
+   "k": "change clothes outfit fitting room wardrobe ammu nation locker trunk"
+  },
+  {
+   "id": "clothing-stores",
+   "q": "How many clothing stores are there?",
+   "a": "Mobalytics counts 67 clothing stores, 17 footwear, 18 hair & beauty, 11 tattoo studios, 24 Ammu-Nation, 14 mod shops, 19 Pay 'n' Spray and 57 gas stations. GTADB's map lists different totals for some of these.",
+   "u": "shops.html#stores",
+   "p": "Shops, outfits & mods",
+   "k": "clothing stores how many shops barber tattoo mod shops gas stations",
+   "label": "disputed"
+  },
+  {
+   "id": "clothing-100",
+   "q": "Do clothes count toward 100%?",
+   "a": "Clothes are for style and heat only, and are not needed for 100% completion. Separately, 79 styles (magazine styles for Jason and Lucia, magazine tattoos and luxury watches) count for 100%.",
+   "u": "outfits.html#basics",
+   "p": "GTA 6 Outfits",
+   "k": "clothes 100 percent completion styles outfits needed"
+  },
+  {
+   "id": "narcos-merch",
+   "q": "How do you get the free Narcos Challenge outfit?",
+   "a": "Score at 100 different basketball hoops, then claim the free jersey and shorts outfit at Eris (reported).",
+   "u": "outfits.html#unlock",
+   "p": "GTA 6 Outfits",
+   "k": "narcos challenge merch free outfit basketball hoops eris jersey",
+   "label": "reported"
+  },
+  {
+   "id": "tommy-shirt",
+   "q": "How do you get the Tommy Vercetti Hawaiian shirt?",
+   "a": "The Teal Palms Hawaiian shirt unlocks after finding the old Vice City easter egg (reported).",
+   "u": "outfits.html#unlock",
+   "p": "GTA 6 Outfits",
+   "k": "tommy vercetti shirt hawaiian teal palms vice city easter egg outfit",
+   "label": "reported"
+  }
+ ]
+}

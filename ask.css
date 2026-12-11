@@ -1,0 +1,17 @@
+/* Ask Gatorline question helper (ask.html). Separate file so styles.css is untouched. */
+.aq-intro{max-width:760px;margin:0 0 var(--s3);color:var(--ink2);font-size:15px;line-height:1.55}
+.aq-intro b{color:var(--ink)}
+.aq-chips-h{margin:var(--s3) 0 0;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+#askq-chips{margin-top:var(--s1)}
+#askq-chips .chip{min-height:40px}
+.aq-a{font-size:17px;line-height:1.6}
+.aq-note{color:var(--ink2);font-size:14px}
+.aq-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font:700 11px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);color:var(--ink2)}
+.aq-spoiler{background:rgba(242,196,107,.14);color:#f6d89a;border-color:rgba(242,196,107,.6)}
+.aq-disputed,.aq-reported{background:#ffffff0d;color:var(--ink)}
+.aq-unconfirmed,.aq-unverified{background:rgba(239,138,111,.16);color:#ffc9b8;border-color:rgba(239,138,111,.7)}
+.aq-partial{border-left-color:var(--c-warn)}
+.aq-none{border-left-color:var(--line2)}
+.aq-linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}
+.aq-rel{max-width:760px}
+@media (min-width:760px){.aq-rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
