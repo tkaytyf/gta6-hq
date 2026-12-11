@@ -55,7 +55,7 @@
 .tk-catring .tk-rnum{font-size:17px}
 
 /* ---------- dashboard ---------- */
-.tk-dash{position:relative;margin-top:-92px;display:grid;gap:14px}
+.tk-dash{position:relative;margin-top:20px;display:grid;gap:14px}
 .tk-panel{min-width:0;border-radius:var(--tk-r);background:var(--tk-card);border:1px solid var(--tk-line);box-shadow:0 18px 40px rgba(0,0,0,.35);padding:16px}
 .tk-rings{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tk-mini{display:flex;align-items:center;gap:10px;min-height:72px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--tk-line);color:var(--tk-txt)!important;text-decoration:none;transition:transform .2s ease}
