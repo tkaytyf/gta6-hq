@@ -268,9 +268,10 @@ const sov=$('#sov'),sq=$('#sov-q'),sres=$('#sov-res');let IDX=null,sel=-1,lastFo
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 async function load(){if(IDX)return IDX;try{const r=await fetch('search-index.json');IDX=await r.json()}catch(e){IDX=[]}return IDX}
-function score(it,terms){const t=norm(it.t),d=norm(it.d||''),x=norm(it.x||'');let s=0;for(const w of terms){if(t===w)s+=12;else if(t.startsWith(w))s+=8;else if(t.includes(w))s+=5;else if(d.includes(w))s+=2;else if(x.includes(w))s+=1;else return 0}
+function score(it,terms){const t=norm(it.t),d=norm(it.d||''),g=norm(it.g||''),x=norm(it.x||'');let s=0;for(const w of terms){if(t===w)s+=12;else if(t.startsWith(w))s+=8;else if(t.includes(w))s+=5;else if(g.includes(w))s+=3;else if(d.includes(w))s+=2;else if(x.includes(w))s+=1;else return 0}
   return s+({Guides:3,Tools:3,Database:3,Community:2,Home:2,Section:1}[it.k]||0)}
-function render(q){const terms=norm(q).trim().split(/\s+/).filter(Boolean);sel=-1;
+const SKIPW=new Set(['gta','6','vi','gta6','grand','theft','auto']);
+function render(q){let terms=norm(q).trim().split(/\s+/).filter(Boolean);const kept=terms.filter(w=>!SKIPW.has(w));if(kept.length)terms=kept;sel=-1;
   if(!terms.length){sres.innerHTML='<li class="sov-empty">Try “bigfoot”, “infernus”, “family savings” or “trophy”.</li>';return}
   const r=IDX.map(it=>[score(it,terms),it]).filter(a=>a[0]&&(!a[1].s||q.length>2)).sort((a,b)=>b[0]-a[0]).slice(0,24);
   sres.innerHTML=r.length?r.map(([_,it],i)=>`<li role="option" id="sr${i}"><a href="${esc(it.u)}"><span class="sk">${esc(it.k==='Section'?'Section · '+(it.p||''):it.k)}${it.s?' · spoiler':''}</span><b>${esc(it.t)}</b><small>${esc((it.d||'').slice(0,120))}</small></a></li>`).join(''):`<li class="sov-empty">No results for “${esc(q)}”.</li>`}

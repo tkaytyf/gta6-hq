@@ -58,10 +58,10 @@ function build(){
     if(/^ask\.html/.test(x.u)) return;                 // don't answer with this page itself
     if(x.t==='Related pages') return;
     if(kind==='Car'||kind==='Weapon'||kind==='Mission'){
-      addDoc({type:kind.toLowerCase(),t:x.t,body:x.d||'',u:x.u,p:kind,spoiler:!!x.s}); return;
+      addDoc({type:kind.toLowerCase(),t:x.t,body:x.d||'',k:x.g||'',u:x.u,p:kind,spoiler:!!x.s}); return;
     }
     var body=(x.x||x.d||'');
-    addDoc({type:kind==='Section'?'section':'page',t:x.t,body:body,u:x.u,p:x.p||x.t,kind:kind});
+    addDoc({type:kind==='Section'?'section':'page',t:x.t,body:body,k:x.g||'',u:x.u,p:x.p||x.t,kind:kind});
   });
 }
 
