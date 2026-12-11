@@ -1,0 +1,81 @@
+/* Gatorline studio polish (gl-v68). Loaded last on every page: shared feel, numerics, focus, scroll rows, tap targets. */
+:root{color-scheme:dark;--sp-gold:216,184,120;--sp-ease:cubic-bezier(.2,.7,.2,1);--sp-t:150ms}
+
+/* 1. Numerics: live counters, KPIs, prices, stats and timers keep fixed-width digits so values never jump sideways */
+main:is(.wc,.tk,.pr,.pm,.oh,.mz,.mg,.lc,.hp,.gp,.rd,.cx,.cz,.sq,.ph) :is(b,strong,output,span,td,th,dd,small,em,i,label,div,p,li,button,a),
+table,input,output,select,time,progress,meter,.hv-hero,.leaflet-container,
+[class*="kpi"],[class*="stat"],[class*="count"],[class*="price"],[class*="pct"],[class*="ttk"],[class*="timer"],[class*="clock"]{font-variant-numeric:tabular-nums}
+
+/* 2. Typography: balanced headline breaks, cleaner paragraph rag, tighter optical tracking on display heads */
+h1,h2,h3{text-wrap:balance}
+main p,main li{text-wrap:pretty}
+h1{font-kerning:normal;text-rendering:optimizeLegibility}
+
+/* 3. Micro-interactions: crisp 150ms transitions on every control, gold hairline rim on hover, zero layout shift */
+main :is(button,.btn,[role=tab],[role=button],select,input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea),
+.tabbar a,header a,.pills a,.toc a{transition:border-color var(--sp-t) var(--sp-ease),background-color var(--sp-t) var(--sp-ease),color var(--sp-t) var(--sp-ease),box-shadow var(--sp-t) var(--sp-ease),opacity var(--sp-t) var(--sp-ease)}
+@media (hover:hover){
+ main button:not(:disabled):not([aria-pressed=true]):not(.on):not(.is-on):not([aria-selected=true]):hover{box-shadow:inset 0 0 0 1px rgba(var(--sp-gold),.28)}
+ main :is(select,input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea):hover{border-color:rgba(var(--sp-gold),.32)}
+}
+main button:not(:disabled):active{transform:translateY(.5px)}
+:focus-visible{outline:2px solid rgba(var(--sp-gold),.9)!important;outline-offset:2px}
+main :is(input,select,textarea):focus-visible{outline:none!important;border-color:rgba(var(--sp-gold),.7)!important;box-shadow:0 0 0 3px rgba(var(--sp-gold),.16)!important}
+:focus:not(:focus-visible){outline:none}
+input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:rgb(var(--sp-gold))}
+::selection{background:rgba(var(--sp-gold),.85);color:#120d05}
+
+/* 4. Scrollbars: thin obsidian rails with a gold-tinted thumb everywhere (page, tables, lists, dropdown panels) */
+html{scrollbar-color:#3a352c #0b0b0c;scrollbar-width:thin}
+*{scrollbar-color:#3a352c transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#3a352c;border:2px solid #0b0b0c;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgba(var(--sp-gold),.55)}
+
+/* 5. Horizontal filter rows: hidden rails, soft edge fade that clears when you reach either end (app.js toggles .sp-l/.sp-r) */
+.sp-row{scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.sp-row::-webkit-scrollbar{display:none}
+.sp-row.sp-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.sp-row.sp-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.sp-row.sp-l.sp-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+
+/* 6. Images: crisp framing, no flash of broken alt text, no layout jump */
+main img{image-rendering:auto}
+main picture>img,main figure img,.phero-media img,.hx picture img{object-fit:cover}
+
+/* 7. One studio grid: every flagship tool shares the homepage's 1180px content column so page edges line up as you navigate */
+@media (min-width:1100px){
+ .wc-wrap,.hp-wrap,.gp-wrap,.mg-wrap,.oh-wrap,.pr-wrap,.mz-wrap{max-width:1228px!important;padding-left:24px!important;padding-right:24px!important}
+ .wc-head,.hp-head,.gp-head,.mg-head,.oh-head,.pr-head,.mz-head{max-width:none!important;padding-left:0!important;padding-right:0!important}
+}
+
+/* 8. Weapon Comparator desktop: equal-width action row edge to edge; verdict range tiles grow into KPI cards (label top, winner centre, TTK bottom) so both result columns end on the same baseline */
+@media (min-width:900px){
+ .wc-acts{grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-content:stretch!important}
+ .wc-res{grid-template-rows:1fr auto!important;align-items:stretch!important}
+ .wc-verdict{display:flex;flex-direction:column}
+ .wc-bands{flex:1 1 auto;align-items:stretch}
+ .wc-band{grid-template-rows:auto 1fr auto;align-items:center;padding:12px 14px;gap:8px}
+ .wc-band b{font-size:15px;gap:7px}
+ .wc-band b i{width:20px;height:20px;font-size:11px}
+ .wc-band em{font-size:12.5px}
+ .wc-find{align-self:end;margin:0}
+}
+
+/* 9. Heist Planner: job detail strip had a border but no inner padding, so text sat on the hairline */
+@media (min-width:960px){ .hp-wrap .hp-meta{padding:10px 14px!important} .hp-wrap .hp-tip{padding:7px 14px 10px!important} }
+
+/* 9b. Online Hub: status line kept on one row at the shared 1180px column */
+@media (min-width:1100px){ .oh-status{flex-wrap:nowrap!important} .oh-status>*{flex:none!important;white-space:nowrap} }
+
+/* 10. Mobile: >=40px tap targets on pills, chips, segments and crumbs; breadcrumbs grow hit area without moving layout */
+@media (max-width:760px){
+ main :is([class$="-pills"],[class*="-pills "],[class$="-chips"],[class$="-seg"],[class$="-mode"],[class$="-filters"],[class$="-jobs"],[role=tablist]) :is(button,a),
+ main :is(.wc-chip,.gp-slot,.pin-filters button,.mp-jump a,.mp-jump button){min-height:40px}
+ main :is([class*="crumb"],.bc,nav[aria-label=Breadcrumb]) a{position:relative}
+ main :is([class*="crumb"],.bc,nav[aria-label=Breadcrumb]) a::before{content:"";position:absolute;inset:-7px -6px}
+ main :is(.hp-seg button,.pr-own,.pr-reset,.mz-reset,.mz-map,.ms-go,.tk-src a){min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+ .toc-t{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}

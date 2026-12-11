@@ -465,3 +465,17 @@ if(toc){const links=$$('.toc-links a'),cur=$('.toc-cur'),tg=$('.toc-t');
 (function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/app\.js(\?.*)?$/,'js/ux-polish.js'):'js/ux-polish.js',s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s)})();
 /* ===== holiday loader: December-only Santa hat, snow and holiday links (js/holiday.js). Does nothing outside December. ===== */
 (function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/app\.js(\?.*)?$/,'js/holiday.js'):'js/holiday.js',s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s)})();
+
+/* Studio polish: horizontal filter rows get snap + edge fades that clear at either end */
+(function(){
+  const rows=new Set();
+  const upd=e=>{const max=e.scrollWidth-e.clientWidth;e.classList.toggle('sp-l',e.scrollLeft>4);e.classList.toggle('sp-r',e.scrollLeft<max-4)};
+  const scan=()=>{document.querySelectorAll('main div,main ul,main nav').forEach(e=>{
+    if(rows.has(e))return upd(e);
+    const s=getComputedStyle(e);
+    if(!/auto|scroll/.test(s.overflowX)||e.scrollWidth<=e.clientWidth+4||e.clientHeight>90||e.closest('.leaflet-container,table'))return;
+    rows.add(e);e.classList.add('sp-row');e.addEventListener('scroll',()=>upd(e),{passive:true});upd(e)})};
+  const go=()=>{scan();setTimeout(scan,900)};
+  if(document.readyState==='complete')go();else addEventListener('load',go);
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(scan,150)},{passive:true});
+})();
