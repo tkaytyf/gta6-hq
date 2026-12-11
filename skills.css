@@ -1,0 +1,51 @@
+/* Skills & Stats guide (skills.html). Separate from styles.css so the css-src build is untouched. Uses .ob/.o-card/.o-two from outfits.css and .wl-* table/FAQ styles. */
+.ob-ok{background:rgba(166,255,92,.12);color:#d3ffb0;border-color:rgba(166,255,92,.55)}
+.ob-miss{background:rgba(255,154,74,.14);color:#ffd2a3;border-color:rgba(255,154,74,.6)}
+.ob{white-space:normal}
+.wl-note{margin:var(--s3) 0 0;font-size:14.5px;color:var(--ink2);border-left:2px solid var(--acc);padding-left:12px;line-height:1.5}
+.wl-note b{color:var(--ink)}
+.wl-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.wl-table{width:100%;border-collapse:collapse;font-size:15px}
+.wl-table th{text-align:left;font:700 12px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);padding:8px 10px;border-bottom:1px solid var(--line)}
+.wl-table td{padding:12px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+.wl-table td b{color:var(--ink)}
+.wl-q-d{margin:0 0 10px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r);background:#00000038}
+.wl-q-d summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font:600 17px var(--body)}
+.wl-q-d p{margin:0 0 var(--s2);color:var(--ink2);line-height:1.55}
+.wl-srcs{margin:0 0 var(--s2);padding-left:18px;display:grid;gap:8px;color:var(--ink2)}
+.wl-srcs a{color:var(--ink)}
+.sk-tldr,.sk-steps{margin:var(--s3) 0 0;padding-left:22px;display:grid;gap:10px;color:var(--ink2);line-height:1.55}
+.sk-tldr b,.sk-steps b{color:var(--ink)}
+.sk-tldr li::marker,.sk-steps li::marker{color:var(--acc);font-weight:700}
+.o-two{margin-top:var(--s3)}
+.sk-src{margin:var(--s3) 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.sk-src a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+.sk-ic{display:block;font-size:12.5px;color:var(--ink2);font-weight:500}
+.sk-h3{margin:var(--s4) 0 var(--s2);font-size:clamp(24px,2.4vw,32px)}
+.sk-p{margin:0 0 var(--s2);color:var(--ink2);line-height:1.55}
+.sk-boosts td .ob{margin-top:4px}
+/* checklist */
+.sk-ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.sk-ck-col{border:1px solid var(--line);border-radius:var(--r);background:#00000038;padding:var(--s3);min-width:0}
+.sk-ck-col h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font-size:clamp(26px,2.6vw,34px)}
+.sk-ck-n{font:600 14px var(--body);color:var(--ink2);text-transform:none}
+.sk-bar{height:6px;border-radius:999px;background:#ffffff14;overflow:hidden;margin-bottom:var(--s2)}
+.sk-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.sk-ck-list{display:grid;gap:2px}
+.sk-ck-g{margin:12px 0 4px;font:700 12px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.sk-ck-list label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 4px;cursor:pointer;color:var(--ink2);line-height:1.4;font-size:15px}
+.sk-ck-list input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc)}
+.sk-ck-list input:focus-visible,.sk-reset:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sk-ck-list input:checked+span{color:var(--ink);text-decoration:line-through;text-decoration-color:#ffffff66}
+.sk-ck-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:var(--s3) 0 0;color:var(--ink2);font-size:14.5px}
+.sk-reset{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:600 14px var(--body);cursor:pointer}
+@media (max-width:760px){.sk-ck{grid-template-columns:1fr}}
+@media (max-width:640px){
+.wl-table thead{display:none}
+.wl-table,.wl-table tbody,.wl-table tr,.wl-table td{display:block;width:100%}
+.wl-table tr{padding:10px 0;border-bottom:1px solid var(--line)}
+.wl-table td{border:0;padding:4px 0}
+.wl-table td::before{content:attr(data-l);display:block;font:700 11px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.sk-ck-col{padding:var(--s2)}
+.wl-q-d{padding:0 var(--s2)}
+}

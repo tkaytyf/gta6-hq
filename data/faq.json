@@ -760,6 +760,47 @@
    "u": "ps5-settings.html",
    "p": "Best PS5 Settings",
    "k": "fov field of view camera height zoom"
+  },
+  {
+   "id": "stats-list",
+   "q": "What stats can you level up in GTA 6?",
+   "a": "Three: Strength (maximum health), Cardio (maximum stamina) and Focus (how long Combat Focus slow motion lasts). Each goes up to Level 4, and Jason and Lucia each have their own levels. GTA 5's driving, shooting and stealth skill stats are not listed for GTA 6.",
+   "u": "skills.html#stats",
+   "p": "Skills & Stats guide",
+   "k": "stats skills level up strength cardio focus health stamina character stats driving skill shooting skill"
+  },
+  {
+   "id": "stats-shared",
+   "q": "Do Jason and Lucia share stats?",
+   "a": "No. Each has their own levels and workout windows. But if you bring your partner to a gym, they join in, so one session trains both.",
+   "u": "skills.html#stats",
+   "p": "Skills & Stats guide",
+   "k": "share stats shared jason lucia together workout partner gym both characters"
+  },
+  {
+   "id": "focus-fast",
+   "q": "How do you level up Focus fast in GTA 6?",
+   "a": "Play Market Range on Beginner at Rodgers Ranch & Shooting Range in Kelly County. Buy the $5 waiver pass, finish the roughly five-second course, quit and restart. Golf, pool, fishing, basketball and meditation also raise Focus, and Focus never drops.",
+   "u": "skills.html#focus",
+   "p": "Skills & Stats guide",
+   "k": "focus fast level up increase grind shooting range market range rodgers ranch slow motion combat focus"
+  },
+  {
+   "id": "stats-decay",
+   "q": "Can stats go down in GTA 6?",
+   "a": "Strength and Cardio can. Missing workout windows costs progress, and skipping workouts regularly can drop a level. Focus never goes down.",
+   "u": "skills.html#windows",
+   "p": "Skills & Stats guide",
+   "k": "stats go down decrease decay lose strength cardio focus workout window skipped"
+  },
+  {
+   "id": "perm-boosts",
+   "q": "Where are the permanent stat boosts in GTA 6?",
+   "a": "Hidden missions give them: Get Shirley's Rum (Focus, missable before Tourist Trap), The Final Flush and the Mushroom Trip (Stamina), Kyle's mutated strawberry (Stamina), Circles of Hell (Health), the UFO Abduction (all three) and Project Rumba (Focus). Some are spoiler-y; the guide lists how to start each.",
+   "u": "skills.html#boosts",
+   "p": "Skills & Stats guide",
+   "k": "permanent stat boost boosts max health stamina focus hidden missions shirley rum final flush mushroom trip strawberry ufo circles of hell project rumba",
+   "label": "spoiler"
   }
  ]
 }
