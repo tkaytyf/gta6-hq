@@ -277,3 +277,13 @@ body:not(:has(.header)) main:has(.w-word){padding:clamp(72px,18vh,160px) 20px 40
 @media(max-width:480px){.mp-popup .pp h4{font-size:16px;margin:2px 0}.mp-popup .pp p{margin:0 0 6px}.mp-popup .pp-d{font-size:13px;line-height:1.4}.mp-popup .leaflet-popup-content{margin:10px 12px}}
 .mp-popup .pp a{font-size:inherit}
 .mp-stage{position:relative}.mp-toast{position:absolute;left:50%;bottom:46px;z-index:1200;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);padding:9px 16px;border-radius:999px;background:rgba(10,10,11,.94);border:1px solid var(--c-acc);color:var(--c-text);font:600 13.5px var(--f-sans);box-shadow:0 8px 24px rgba(0,0,0,.55);text-align:center}.mp-toast.on{opacity:1;transform:translate(-50%,0)}
+/* ===== header fix (Dec 10 2026): keep the top bar pinned on iPhone Safari =====
+   The header used position:fixed. iOS Safari places fixed elements against the layout
+   viewport, which can drift from the visible (visual) viewport while the page is
+   scrolling with momentum, during rubber-band overscroll, or when the toolbars
+   expand/collapse. The bar (logo + search + menu) then shows up partway down the
+   screen over the article while the sticky "On this page" bar sits at the very top.
+   position:sticky is laid out with the page itself, so it stays at the top of the
+   visible area. The negative margin keeps the header out of the layout, exactly as
+   when it was fixed, so every page looks the same. */
+header.pills{position:-webkit-sticky;position:sticky;top:0;margin-bottom:calc(-1 * var(--hdr))}
