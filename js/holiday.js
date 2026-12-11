@@ -148,6 +148,7 @@
   }
   function apply(){
     root.classList.toggle('gl-hol-off',off);
+    root.classList.toggle('gl-hol-hero',!off); // homepage December hero (css/home-v2.css); the head script in index.html sets it before first paint
     syncLabels();
     if(off)snowStop();else snowStart();
   }

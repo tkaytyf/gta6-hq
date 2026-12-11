@@ -169,3 +169,22 @@ a.hv-spot:hover .hv-spot-img img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.hv-box,.hv-spot-img img,.hv-drop,.hv-panel,.hv-cta svg,.hv-ar{transition:none!important;animation:none!important}.hv-live-dot{animation:none}a.hv-box:hover{transform:none}}
 .hv-note{max-width:none;width:100%}
 .hv-patch .hv-t{max-width:34ch}.hv-patch .hv-s{max-width:64ch}
+
+/* ---------- December holiday hero (annual; html.gl-hol-hero is set by the head script in index.html + js/holiday.js, off on Jan 1 or when Holiday Mode is turned off) ---------- */
+.hv-hero .hv-hero-hol{display:none}
+.gl-hol-hero .hv-hero .hv-hero-hol{display:block}
+.gl-hol-hero .hv-hero .hv-hero-norm{display:none}
+.gl-hol-hero .hv-hero .hv-hero-hol .hv-hero-img{object-position:58% 50%}
+/* the snowy daytime photo is far brighter than the Gas Station night shot: obsidian scrim keeps the kicker, title, search and stats sharp while murals, lights, palm and the blue car stay visible up top */
+.gl-hol-hero .hv-scrim{background:
+ linear-gradient(90deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.8) 26%,rgba(5,5,6,.5) 44%,rgba(5,5,6,.12) 60%,rgba(5,5,6,0) 74%),
+ linear-gradient(180deg,rgba(5,5,6,.6) 0%,rgba(5,5,6,.05) 20%,rgba(5,5,6,0) 62%,rgba(8,8,9,.72) 86%,#0a0a0b 100%)}
+.gl-hol-hero .hv-kick{text-shadow:0 1px 3px rgba(0,0,0,.9),0 1px 16px rgba(0,0,0,.8)}
+.gl-hol-hero .homev2 .hv-h1{text-shadow:0 2px 4px rgba(0,0,0,.55),0 2px 36px rgba(0,0,0,.7)}
+.gl-hol-hero .hv-meta{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+@media (max-width:640px){
+ /* phones: the hero is portrait, so the photo sits as a banner across the top and fades into obsidian before the title block (keeps the palm, murals and blue car in frame instead of hiding them behind the text) */
+ .gl-hol-hero .hv-hero .hv-hero-hol{bottom:auto;height:400px;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.5) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.5) 84%,transparent 100%)}
+ .gl-hol-hero .hv-hero .hv-hero-hol .hv-hero-img{object-position:56% 50%}
+ .gl-hol-hero .hv-scrim{background:linear-gradient(180deg,rgba(5,5,6,.55) 0%,rgba(5,5,6,.02) 22%,rgba(5,5,6,.05) 40%,rgba(6,6,7,.5) 62%,rgba(8,8,9,.9) 80%,#0a0a0b 100%)}
+}
