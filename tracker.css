@@ -302,3 +302,43 @@
 .tk-kicker{color:var(--c-acc)!important;letter-spacing:.18em!important;font:600 12px/1 var(--f-sans)!important}
 .tk-crumb a{color:var(--c-text-2)!important}
 .tk-cred{position:absolute;right:var(--side,20px);bottom:12px;font-size:11px;color:rgba(255,255,255,.55);z-index:1}
+
+/* v3 hero (Dec 11): framed glass card over a wide photo, aligned breadcrumb, full-width OVERALL card */
+.tk-hero{display:block!important;min-height:0!important;padding:calc(var(--hdr,64px) + 40px) 0 48px!important;background:#0a0a0b!important}
+.tk-hero-art{z-index:-1}
+.tk-hero-art{bottom:auto!important;height:400px;overflow:hidden}
+.tk-hero-art img{object-position:60% 45%}
+.tk-hero-art::after{background:linear-gradient(180deg,rgba(10,10,11,.6) 0,rgba(10,10,11,.1) 26%,rgba(10,10,11,.35) 60%,#0a0a0b 100%)!important}
+.tk-hero-in{gap:14px}
+.tk-hero-card{margin-top:150px;padding:18px 18px 16px;border-radius:22px;background:rgba(10,10,11,.78);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tk-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0 0 12px;font-size:13px;line-height:1;color:var(--c-text-2,#b9b5ae)}
+.tk-crumb>*{display:inline-flex;align-items:center;min-height:28px;line-height:1}
+.tk-crumb a{padding:0!important;color:var(--c-text-2,#b9b5ae)!important;text-decoration:none}
+.tk-crumb a:hover{color:#fff!important}
+.tk-crumb span[aria-hidden]{color:rgba(255,255,255,.35)}
+.tk-crumb [aria-current]{color:#fff}
+.tk-kicker{margin-bottom:8px!important}
+.tk-h1{font-size:clamp(52px,15vw,104px)!important;margin-bottom:12px!important}
+.tk-lead{max-width:30em;font-size:15.5px;line-height:1.5;color:#e9e6e0}
+.tk-priv{margin-top:12px;padding:7px 12px;font-size:13px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.tk-upd{margin-top:10px;font-size:12.5px;color:var(--c-text-2,#b9b5ae)}
+.tk-hring{justify-self:stretch!important;width:100%;gap:18px;padding:16px 20px 16px 16px;border-radius:22px;background:linear-gradient(135deg,rgba(255,154,74,.14),rgba(10,10,11,.82) 55%),rgba(10,10,11,.82);border:1px solid rgba(255,154,74,.35);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.tk-hring .tk-ring{width:104px;height:104px}
+.tk-hring .tk-rnum{font-size:32px}
+.tk-hring-t b{font-size:30px;letter-spacing:.05em}
+.tk-hring-t span{margin-top:6px;font-size:15px;color:var(--c-text-2,#b9b5ae)}
+.tk-dash{margin-top:8px!important}
+.tk-cred{right:16px;bottom:14px}
+@media (min-width:700px){
+  .tk-hero-art{height:auto;bottom:0!important;overflow:hidden}
+  .tk-hero{padding-top:calc(var(--hdr,64px) + 90px)!important}
+  .tk-hero-card{margin-top:0;padding:26px 28px 22px}
+}
+@media (min-width:1000px){
+  .tk-hero{padding-top:calc(var(--hdr,64px) + 130px)!important;padding-bottom:56px!important}
+  .tk-hero-in{grid-template-columns:minmax(0,660px) 240px;justify-content:space-between;align-items:end}
+  .tk-hero-art img{object-position:70% 50%}
+  .tk-hring{flex-direction:column;text-align:center;padding:22px 22px 20px;gap:12px}
+  .tk-hring .tk-ring{width:150px;height:150px}
+  .tk-hring .tk-rnum{font-size:44px}
+}
